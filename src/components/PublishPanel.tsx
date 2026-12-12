@@ -1,7 +1,6 @@
-"use client";
-
 import { useState } from "react";
-import { PRICES, type Currency } from "@/lib/pricing";
+import { PRICES, type Currency } from "@shared/model";
+import { api } from "@/lib/api";
 
 declare global {
   interface Window {
@@ -51,9 +50,7 @@ export default function PublishPanel({ inviteId, slug, paid, appUrl, defaultCurr
     setErr("");
     setBusy(true);
     try {
-      const res = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ inviteId, currency }) });
-      const o = await res.json();
-      if (!res.ok) throw new Error(o.error || "Could not start payment");
+      const o = await api<{ alreadyPaid?: boolean; keyId: string; orderId: string; amount: number; currency: string; prefill: Record<string, string> }>("/api/checkout", { method: "POST", json: { inviteId, currency } });
       if (o.alreadyPaid) {
         onPaid();
         return;
@@ -64,12 +61,12 @@ export default function PublishPanel({ inviteId, slug, paid, appUrl, defaultCurr
         order_id: o.orderId,
         amount: o.amount,
         currency: o.currency,
-        name: process.env.NEXT_PUBLIC_APP_NAME || "Vowvite",
-        description: `Wedding invitation · ${couple}`,
+        name: "Vowvite",
+        description: `Invitation · ${couple}`,
         prefill: o.prefill,
         theme: { color: "#6e1a26" },
         handler: async (r: Record<string, string>) => {
-          const v = await fetch("/api/checkout/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(r) });
+          const v = await fetch("/api/checkout/verify", { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(r) });
           if (v.ok) onPaid();
           else setErr("Payment received but verification failed. It will be confirmed automatically in a minute; refresh to check.");
         },
@@ -99,7 +96,7 @@ export default function PublishPanel({ inviteId, slug, paid, appUrl, defaultCurr
     setSlugMsg(e || "Saved ✓");
   };
 
-  const shareText = `You're invited to the wedding of ${couple}! 💍\n${guestUrl}`;
+  const shareText = `You're invited! ${couple} 💌\n${guestUrl}`;
 
   return (
     <div className="ed-fields">
@@ -117,7 +114,7 @@ export default function PublishPanel({ inviteId, slug, paid, appUrl, defaultCurr
         <div className="publish-box">
           <strong>Publish your invitation</strong>
           <p className="hint">
-            Designing is free. Publish once to switch on your link, guest RSVPs, wishes and photo album. You can keep editing after publishing.
+            Designing is free. Publish once to switch on your link, RSVPs, wishes and the photo album. You can keep editing after publishing.
           </p>
           <div className="currency-toggle" style={{ alignSelf: "flex-start", marginBottom: 0 }}>
             {(Object.keys(PRICES) as Currency[]).map((c) => (

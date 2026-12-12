@@ -1,0 +1,15 @@
+/* Every rule is scoped to .tpl-rajwada and uses palette variables so users can recolour it. */
+.tpl-rajwada .rj-page { position: absolute; inset: 0; background:
+  radial-gradient(circle at 20% 10%, color-mix(in srgb, var(--c-accent) 14%, transparent), transparent 40%),
+  radial-gradient(circle at 80% 90%, color-mix(in srgb, var(--c-primary) 10%, transparent), transparent 45%); }
+.tpl-rajwada .card { border: 1px solid color-mix(in srgb, var(--c-accent) 35%, transparent); }
+.tpl-rajwada .card::after { content: ""; position: absolute; inset: 8px; border: 1px solid color-mix(in srgb, var(--c-accent) 30%, transparent); border-radius: 10px; pointer-events: none; }
+.tpl-rajwada .rj-arch { position: absolute; top: 10px; left: 4%; width: 92%; height: 60px; }
+.tpl-rajwada .rj-mandala { position: absolute; width: 220px; height: 220px; right: -80px; bottom: -80px; opacity: .45; animation: rjSpin 90s linear infinite; }
+.tpl-rajwada .rj-garland { position: absolute; top: 0; left: 0; width: 100%; height: 54px; }
+.tpl-rajwada .rj-bells { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 18px; }
+.tpl-rajwada .rj-bell { width: 16px; height: 48px; transform-origin: top center; animation: rjSwing 3.2s ease-in-out infinite; }
+.tpl-rajwada .names { font-size: 48px; }
+.tpl-rajwada .card-hero .card-inner { padding-top: 84px; }
+@keyframes rjSpin { to { transform: rotate(360deg); } }
+@keyframes rjSwing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }

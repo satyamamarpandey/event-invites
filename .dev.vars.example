@@ -1,0 +1,11 @@
+APP_URL=http://localhost:8787
+SESSION_SECRET=change-me-to-a-long-random-string
+# 32 random bytes, base64: openssl rand -base64 32
+TOKEN_ENC_KEY=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+RAZORPAY_WEBHOOK_SECRET=
+# Local testing only: publish without paying (ignored unless APP_URL is localhost)
+DEV_BYPASS_PAYMENT=false

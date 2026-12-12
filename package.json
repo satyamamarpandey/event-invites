@@ -1,32 +1,32 @@
 {
   "name": "wedding-invites",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "prisma generate && next build",
-    "start": "next start",
-    "lint": "next lint",
-    "db:push": "prisma db push",
-    "db:migrate": "prisma migrate deploy",
-    "postinstall": "prisma generate"
+    "dev": "vite",
+    "dev:worker": "npm run build && wrangler dev",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "db:migrate:local": "wrangler d1 migrations apply invites-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply invites-db --remote",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1189.0",
-    "@prisma/client": "^6.19.3",
-    "nanoid": "^5.1.16",
-    "next": "^15.5.29",
-    "next-auth": "^4.24.15",
+    "fflate": "^0.8.4",
+    "hono": "^4.13.24",
+    "jose": "^6.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sharp": "^0.35.6",
-    "zod": "^3.25.76"
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
-    "@types/node": "^26.6.12",
+    "@cloudflare/workers-types": "^5.20261210.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "prisma": "^6.19.3",
-    "typescript": "^5.9.3"
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2",
+    "wrangler": "^4.173.1"
   }
 }
