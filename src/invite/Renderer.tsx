@@ -134,7 +134,7 @@ export default function Renderer(props: RendererProps) {
         ))}
         {!thumb && (
           <p className="invite-footer-credit">
-            Made with love on <a href="/">Vowvite</a>
+            Made with love on <a href="/">Event Invites</a>
           </p>
         )}
       </div>

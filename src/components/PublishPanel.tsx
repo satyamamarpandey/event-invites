@@ -61,7 +61,7 @@ export default function PublishPanel({ inviteId, slug, paid, appUrl, defaultCurr
         order_id: o.orderId,
         amount: o.amount,
         currency: o.currency,
-        name: "Vowvite",
+        name: "Event Invites",
         description: `Invitation · ${couple}`,
         prefill: o.prefill,
         theme: { color: "#6e1a26" },

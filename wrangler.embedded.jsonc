@@ -1,7 +1,7 @@
 // Same as wrangler.jsonc but with the site bundled into the Worker (see worker/embedded.ts).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "wedding-invites",
+  "name": "event-invites",
   "main": "worker/embedded.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
@@ -15,7 +15,7 @@
     }
   ],
   "vars": {
-    "APP_NAME": "Vowvite",
+    "APP_NAME": "Event Invites",
     "SUPPORT_EMAIL": "hello@example.com"
   }
   // Secrets (set with `npx wrangler secret put NAME`):

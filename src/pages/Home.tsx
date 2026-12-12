@@ -219,7 +219,7 @@ export default function Home() {
         <Reveal as="header" className="sec-head">
           <p className="kicker">Everything inside</p>
           <h2>More than a pretty card. <em>A host&apos;s best friend.</em></h2>
-          <p className="sub">The invitation is the easy part. Vowvite also does the chasing, counting and collecting for you.</p>
+          <p className="sub">The invitation is the easy part. Event Invites also does the chasing, counting and collecting for you.</p>
         </Reveal>
 
         <div className="bento">
@@ -273,7 +273,7 @@ export default function Home() {
               <p>Pictures, music and everything guests upload are saved to a folder in your own Drive. We can only see files this app created, and you can delete them whenever you like.</p>
             </div>
             <div className="mock-drive" aria-hidden>
-              <div className="md-folder"><Icon name="drive" size={20} /> <span>My Drive / Vowvite / Aanya &amp; Rohan</span></div>
+              <div className="md-folder"><Icon name="drive" size={20} /> <span>My Drive / Event Invites / Aanya &amp; Rohan</span></div>
               <div className="md-grid">{["#e7c9b9", "#c9d6c0", "#e9d7a8", "#d7c2d9", "#bfd3e2", "#e8bcb9"].map((c, i) => <i key={i} style={{ background: `linear-gradient(140deg, ${c}, #fff8)` }} />)}</div>
             </div>
           </Reveal>
@@ -306,14 +306,14 @@ export default function Home() {
       {/* ---------- why vowvite ---------- */}
       <section className="l-section l-compare" id="why">
         <Reveal as="header" className="sec-head">
-          <p className="kicker">Why Vowvite</p>
+          <p className="kicker">Why Event Invites</p>
           <h2>More invitation, <em>for less.</em></h2>
           <p className="sub">How we compare with what you will usually find when you look for a digital invitation.</p>
         </Reveal>
-        <Reveal className="compare" kind="scale" role="table" aria-label="Vowvite compared with typical invite sites">
+        <Reveal className="compare" kind="scale" role="table" aria-label="Event Invites compared with typical invite sites">
           <div className="compare-row compare-head" role="row">
             <span role="columnheader" />
-            <span role="columnheader" className="compare-us"><BrandMark size={18} /> Vowvite</span>
+            <span role="columnheader" className="compare-us"><BrandMark size={18} /> Event Invites</span>
             <span role="columnheader">Typical invite sites</span>
           </div>
           {COMPARE.map(([label, us, them]) => (

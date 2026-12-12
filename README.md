@@ -1,4 +1,4 @@
-# Vowvite: interactive digital invitations
+# Event Invites: interactive digital invitations
 
 A paid invitation website for weddings, engagements, birthdays, anniversaries, baby showers, housewarmings, office parties, festive parties, graduations and farewells.
 
@@ -95,3 +95,21 @@ Every push to `main` then typechecks, builds, applies D1 migrations and deploys.
 - **Sharing:** a custom link `/i/your-names`, a WhatsApp/iMessage preview built from the first photo, and personal links per guest (`?to=Name&ev=…` shows only the events they're invited to).
 - **Guests:** a countdown, add-to-calendar (Google, Apple/ICS, Outlook) in the right time zone, maps, RSVP with headcount, dietary needs and a custom question, wishes, and a photo album uploaded straight to the host's Drive.
 - **Dashboard:** RSVP list with search and filters, per-event headcounts, CSV/Excel download, a print-ready guest list, wish moderation, and photo management (delete, open in Drive, download all as zip).
+
+## Current deployment (handover notes)
+
+- **Live URL:** https://event-invites.vowvite.workers.dev (Cloudflare Worker `event-invites`, D1 database `invites-db`).
+- **Secrets already set on the Worker:** `APP_URL`, `SESSION_SECRET`, `TOKEN_ENC_KEY`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` (Razorpay keys are **test mode**).
+- **Still to add:** `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Use Workers & Pages → event-invites → Settings → Variables and Secrets.
+  - Google OAuth redirect URI: `https://event-invites.vowvite.workers.dev/api/auth/google/callback`
+  - JavaScript origin: `https://event-invites.vowvite.workers.dev`
+- **Razorpay webhook:** `https://event-invites.vowvite.workers.dev/api/webhooks/razorpay`, events `payment.captured` and `order.paid`, using the same secret as `RAZORPAY_WEBHOOK_SECRET`.
+- **Two ways to deploy:**
+  - `npm run deploy` uses Workers Static Assets. This is the normal way, and it is what GitHub Actions runs once the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repo secrets exist.
+  - `npm run deploy:embedded` bundles the built site into the Worker (`wrangler.embedded.jsonc`, `worker/embedded.ts`). Use it where the asset-upload API can't be reached; the current deployment was made this way.
+  - Both deploy to the same Worker name, so you can use either.
+- **Before going live:**
+  - switch Razorpay to live keys (and regenerate the test keys that were shared in chat)
+  - publish the Google OAuth app
+  - set `SUPPORT_EMAIL` in `wrangler.jsonc`
+  - optionally add a custom domain, then update `APP_URL` and the Google/Razorpay URLs

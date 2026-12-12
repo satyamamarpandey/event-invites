@@ -26,7 +26,7 @@ export type Me = {
 let meCache: Me | null = null;
 let mePromise: Promise<Me> | null = null;
 const listeners = new Set<() => void>();
-const FALLBACK: Me = { user: null, country: null, currency: Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Calcutta" || Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Kolkata" ? "INR" : "USD", appName: "Vowvite", supportEmail: "hello@example.com", razorpay: false };
+const FALLBACK: Me = { user: null, country: null, currency: Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Calcutta" || Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Kolkata" ? "INR" : "USD", appName: "Event Invites", supportEmail: "hello@example.com", razorpay: false };
 
 export function refreshMe() {
   mePromise = api<Me>("/api/me").catch(() => FALLBACK).then((m) => {
@@ -55,4 +55,4 @@ export async function signOut() {
   location.href = "/";
 }
 
-export const APP_NAME = "Vowvite";
+export const APP_NAME = "Event Invites";

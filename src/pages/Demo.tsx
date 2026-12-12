@@ -60,7 +60,7 @@ export default function Demo() {
       <div className="demo-backdrop" aria-hidden />
 
       <aside className="demo-side">
-        <Link to="/" className="brand"><BrandMark /> <span>Vowvite</span></Link>
+        <Link to="/" className="brand"><BrandMark /> <span>Event Invites</span></Link>
         <div className="demo-info">
           <Link to={`/templates/${t.occasion}`} className="demo-back"><Icon name="back" size={16} /> {occ.label} designs</Link>
           <p className="kicker">{occ.label} invitation{t.badge ? ` · ${t.badge}` : ""}</p>

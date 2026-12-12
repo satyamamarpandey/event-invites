@@ -18,7 +18,7 @@ export function SiteHeader() {
   useEffect(() => setOpen(false), [pathname]);
   return (
     <header className={`site-header no-print ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}>
-      <Link to="/" className="brand" aria-label="Vowvite home"><BrandMark /> <span>Vowvite</span></Link>
+      <Link to="/" className="brand" aria-label="Event Invites home"><BrandMark /> <span>Event Invites</span></Link>
       <nav className="site-nav" aria-label="Main">
         <NavLink to="/templates" className="nav-link">Templates</NavLink>
         <Link to="/#occasions" className="nav-link hide-sm">Occasions</Link>
@@ -54,7 +54,7 @@ export function SiteFooter() {
     <footer className="site-footer no-print">
       <div className="footer-inner">
         <div className="footer-brand">
-          <Link to="/" className="brand"><BrandMark /> <span>Vowvite</span></Link>
+          <Link to="/" className="brand"><BrandMark /> <span>Event Invites</span></Link>
           <p>Interactive invitations for weddings and every celebration, for India, the US, the UK and everywhere in between.</p>
         </div>
         <nav aria-label="Occasions">
@@ -66,7 +66,7 @@ export function SiteFooter() {
           {OCCASIONS.slice(5).map((o) => <Link key={o.id} to={`/templates/${o.id}`}>{o.label}</Link>)}
         </nav>
         <nav aria-label="Company">
-          <h4>Vowvite</h4>
+          <h4>Event Invites</h4>
           <Link to="/templates">Templates</Link>
           <Link to="/#pricing">Pricing</Link>
           <Link to="/legal/terms">Terms</Link>
@@ -76,7 +76,7 @@ export function SiteFooter() {
           <a href={`mailto:${email}`}>{email}</a>
         </nav>
       </div>
-      <p className="tiny footer-legal">© {new Date().getFullYear()} Vowvite. Payments secured by Razorpay. Your photos stay in your own Google Drive.</p>
+      <p className="tiny footer-legal">© {new Date().getFullYear()} Event Invites. Payments secured by Razorpay. Your photos stay in your own Google Drive.</p>
     </footer>
   );
 }
