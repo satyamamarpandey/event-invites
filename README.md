@@ -1,75 +1,94 @@
-# Vowvite: interactive wedding invitations (SaaS)
+# Vowvite: interactive digital invitations
 
-Couples sign in with Google, pick a template, customise it (palette, fonts, pages, events, photos, music) and pay once to publish a shareable link like `https://yourdomain.com/i/vivek-weds-tanya`. Guests can tap, scroll, RSVP, send wishes and add photos to a shared album.
+A paid invitation website for weddings, engagements, birthdays, anniversaries, baby showers, housewarmings, office parties, festive parties, graduations and farewells.
 
-**Price:** ₹499 in India or US$6 everywhere else, charged through Razorpay. The currency is picked from the visitor's country and the couple can switch it.
+Hosts pick an occasion, choose a template and customise everything: colours, fonts, opening animation, falling effects, sections and text. They then pay once (₹499 or $6) and share one link. Guests get an animated invite with a countdown, add-to-calendar, events with dress codes, maps, RSVP, a wishes wall and a shared photo album.
+
+**Privacy by design.** Photos never sit on our servers. Each host connects their own Google Drive, and every upload (their photos, guests' album photos, music, the link-preview image) goes into a folder in *their* Drive. Hosts can delete photos one by one, open the folder in Drive, or download everything as a zip.
+
+## Stack
+
+| Piece | Tech |
+| --- | --- |
+| Frontend | Vite + React 19 + TypeScript (`src/`) |
+| API, auth, link previews | Cloudflare Worker with Hono (`worker/`) |
+| Database | Cloudflare D1 (SQLite), migrations in `migrations/` |
+| Photos | The host's Google Drive (`drive.file` scope), streamed through `/media/:id` |
+| Sign-in | Google OAuth (authorization code flow, ID token verified against Google's keys) |
+| Payments | Razorpay Orders + Checkout + webhook (INR for India, USD everywhere else) |
+| Deploy | GitHub Actions → `wrangler deploy` (`.github/workflows/deploy.yml`) |
+
+GitHub Pages alone can't host this: payments, sign-in, the database and per-invite WhatsApp previews all need a server. Cloudflare's free tier covers the Worker, static assets and D1.
+
+### Templates
+
+Every template is a single file at `src/templates/<occasion>/<id>.tsx` (plus optional CSS), discovered automatically. See `src/templates/types.ts` for the contract. CSS is scoped to `.tpl-<id>` and reads colours from CSS variables, so the palette editor recolours any template.
+
+## Local development
+
+```bash
+npm install
+cp .dev.vars.example .dev.vars        # fill in values (see below)
+npm run db:migrate:local
+npm run dev:worker                    # builds the app and serves everything on http://localhost:8787
+# or, for hot reload on the UI, run in a second terminal:
+npm run dev                           # http://localhost:5173 (proxies /api and /media to :8787)
+```
+
+Set `DEV_BYPASS_PAYMENT=true` in `.dev.vars` to publish without paying. It only works while `APP_URL` is localhost.
+
+## Production setup (one-time)
+
+### 1. Cloudflare
+
+```bash
+npx wrangler login
+npx wrangler d1 create invites-db     # copy the database_id into wrangler.jsonc
+npm run db:migrate:remote
+```
+
+Set the secrets. Generate random values with `openssl rand -base64 32`.
+
+```bash
+npx wrangler secret put APP_URL                # e.g. https://vowvite.com (no trailing slash)
+npx wrangler secret put SESSION_SECRET
+npx wrangler secret put TOKEN_ENC_KEY          # 32 bytes, base64: encrypts Drive refresh tokens
+npx wrangler secret put GOOGLE_CLIENT_ID
+npx wrangler secret put GOOGLE_CLIENT_SECRET
+npx wrangler secret put RAZORPAY_KEY_ID
+npx wrangler secret put RAZORPAY_KEY_SECRET
+npx wrangler secret put RAZORPAY_WEBHOOK_SECRET
+```
+
+Also edit `APP_NAME` and `SUPPORT_EMAIL` in `wrangler.jsonc`, and add your custom domain under *Workers → Settings → Domains*.
+
+### 2. Google Cloud (sign-in + Drive)
+
+1. Create a project at console.cloud.google.com and enable the **Google Drive API**.
+2. **OAuth consent screen:** External. Scopes: `openid`, `email`, `profile`, `.../auth/drive.file`. `drive.file` only lets the app see files it created, so it is not a restricted scope. Add your privacy policy (`/legal/privacy`) and terms (`/legal/terms`) URLs, then publish the app.
+3. **Credentials → OAuth client ID → Web application.** Authorised redirect URI: `https://YOUR_DOMAIN/api/auth/google/callback` (add `http://localhost:8787/api/auth/google/callback` for local dev).
+
+### 3. Razorpay
+
+1. Enable **International payments** in the dashboard so cards from the US, UK and elsewhere are charged in USD.
+2. *Settings → Webhooks:* URL `https://YOUR_DOMAIN/api/webhooks/razorpay`, event `payment.captured` (and `order.paid`). Use the same secret as `RAZORPAY_WEBHOOK_SECRET`.
+
+Prices live in `shared/model.ts` (`PRICES`).
+
+### 4. Deploy from GitHub
+
+In the repo, go to *Settings → Secrets and variables → Actions* and add:
+
+- `CLOUDFLARE_API_TOKEN`: a token from the "Edit Cloudflare Workers" template, plus *D1: Edit*
+- `CLOUDFLARE_ACCOUNT_ID`
+
+Every push to `main` then typechecks, builds, applies D1 migrations and deploys.
 
 ## Features
 
-**Couple (editor)**
-- 6 original templates: Rajwada, Marigold, Garden Party, Modern Ivory, Starlit and Chapel Blue. Templates can be filtered by tradition (Hindu, Sikh, Muslim, Christian, South Indian, Western, Civil).
-- Live phone preview with autosave.
-- Palette presets plus 6 custom colours, 9 fonts, 4 ornament styles, an opening animation (scroll, envelope, monogram fade or none) and falling petals.
-- **Keep, remove, reorder and rename any page:** blessing, names and date, countdown, families, our story, celebrations, gallery, wishes, album, venue, RSVP, FAQ and closing.
-- Events with date and time, venue, dress code and colour-theme swatches.
-- Pre-wedding photo gallery. **The first photo becomes the link preview** (`og:image`): the server makes a 1200×630 JPEG under 280 KB so WhatsApp shows it.
-- Background music upload, blessing symbols for each tradition, and a "larger text for elders" option.
-- Date formats for India, the US, the UK, Canada, Australia, the UAE and Singapore, a 12h/24h clock, and any IANA timezone. Calendar entries and the countdown are timezone-correct.
-- Personal guest links: `?to=Sharma%20family` adds a greeting, and `&ev=<ids>` shows only the chosen functions (for example, bride's-side guests only).
-- Dashboard with views, head-count, per-event counts, RSVP search and filter, CSV export, and wish and photo moderation.
-
-**Guests**
-- Tap-to-open animation, then petals fall.
-- Add to Google Calendar, Apple Calendar (.ics) or Outlook.
-- Swipeable gallery, wishes (saved, or sent to the couple on WhatsApp) and a shared photo album.
-- Google Maps and Apple Maps buttons plus an embedded map.
-- RSVP form: party size, events, dietary needs and the couple's own question.
-
-## Stack
-Next.js 15 (App Router) · React 19 · NextAuth (Google) · Prisma + PostgreSQL · Razorpay Orders + Checkout + webhooks · S3-compatible storage (Cloudflare R2, AWS S3) · sharp.
-
-## Run locally
-```bash
-cp .env.example .env            # fill in Google + Razorpay test keys
-docker compose up -d            # Postgres
-npm install
-npx prisma db push
-npm run dev                     # http://localhost:3000
-```
-`DEV_BYPASS_PAYMENT=true` lets you publish without paying, but only under `npm run dev` (it is ignored in production builds).
-
-## Go live
-
-1. **Database:** create a Postgres database (Neon, Supabase, Railway), set `DATABASE_URL` and run `npx prisma db push`.
-2. **Storage:** create a Cloudflare R2 (or S3) bucket with public read access through a custom domain. Set the `S3_*` variables. Local-disk uploads only work in development.
-3. **Google sign-in:**
-   - In Google Cloud Console, go to APIs & Services, then Credentials, and create an OAuth client ID of type "Web".
-   - Add the redirect URI `https://YOURDOMAIN/api/auth/callback/google`.
-   - Publish the OAuth consent screen.
-   - Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `NEXTAUTH_URL=https://YOURDOMAIN` and `NEXTAUTH_SECRET` (generate it with `openssl rand -base64 32`).
-4. **Razorpay:**
-   - Complete KYC. The site already has the Terms, Privacy, Refund and Contact pages Razorpay checks; add your business address to `/contact`.
-   - Create live API keys and set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`.
-   - **Enable International Payments** (Settings, then Payment methods) so US$ card payments from the US, UK and elsewhere work.
-   - Add a webhook at `https://YOURDOMAIN/api/webhooks/razorpay` with the events `payment.captured`, `order.paid` and `payment.failed`, and set `RAZORPAY_WEBHOOK_SECRET`.
-5. **Deploy** to Vercel: import the repo, add the env vars and set `NEXT_PUBLIC_APP_URL=https://YOURDOMAIN`. On Vercel, the visitor's country comes from `x-vercel-ip-country`. On Cloudflare it comes from `cf-ipcountry`.
-
-## How payment works
-1. `POST /api/checkout` creates a Razorpay order on the server. The price comes from `src/lib/pricing.ts`; the client only chooses INR or USD.
-2. Razorpay Checkout opens. On success, `POST /api/checkout/verify` checks the HMAC signature and marks the invite as paid.
-3. The webhook is a backup in case the tab closes. Both paths are idempotent.
-
-To add a currency, such as GBP or EUR, add it to `PRICES` in `src/lib/pricing.ts`.
-
-## Project map
-```
-src/lib/invite.ts            invite data model, templates, palettes, sample content
-src/components/InviteRenderer.tsx   the guest-facing invite (used by editor, demo and live page)
-src/components/Editor.tsx    the editor
-src/app/i/[slug]/page.tsx    public invite + Open Graph tags
-src/lib/share-image.ts       WhatsApp-safe preview image from the first photo
-src/app/api/...              invites, uploads, checkout, webhook, guest endpoints
-```
-
-## Ideas for later
-Hindi/regional-language UI strings, custom domains, QR codes for printed cards, WhatsApp reminders to non-responders, per-guest RSVP limits, more templates, Save-the-Date and reception-only invite types.
+- **Occasions:** 10 occasions, each with its own sample text, section titles, name layout (couple / single / group) and templates.
+- **Templates:** 25 wedding templates across Indian, Western and faith traditions, plus templates for every other occasion.
+- **Editor:** palette presets and custom colours, fonts, opener (scroll, envelope, curtain, gift box, fade), effects (petals, roses, marigold, bubbles, stars, confetti, balloons, lanterns, snow…), sections you can show, hide and rename, and a large-text mode for elders.
+- **Sharing:** a custom link `/i/your-names`, a WhatsApp/iMessage preview built from the first photo, and personal links per guest (`?to=Name&ev=…` shows only the events they're invited to).
+- **Guests:** a countdown, add-to-calendar (Google, Apple/ICS, Outlook) in the right time zone, maps, RSVP with headcount, dietary needs and a custom question, wishes, and a photo album uploaded straight to the host's Drive.
+- **Dashboard:** RSVP list with search and filters, per-event headcounts, CSV/Excel download, a print-ready guest list, wish moderation, and photo management (delete, open in Drive, download all as zip).

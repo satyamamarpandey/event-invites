@@ -341,9 +341,10 @@ app.get("/api/invites/:id/rsvps.csv", async (c) => {
   const o = await ownedInvite(c);
   if ("error" in o) return o.error;
   const { results } = await c.env.DB.prepare("SELECT * FROM rsvps WHERE invite_id = ? ORDER BY created_at ASC").bind(o.inv.id).all<Record<string, unknown>>();
+  const evTitle = new Map(parseData(o.inv).events.map((e) => [e.id, e.name] as const));
   const header = ["Name", "Contact", "Attending", "Guests", "Events", "Dietary", "Answer", "Note", "Received"];
   const lines = results.map((r) =>
-    [r.name, r.contact, r.attending ? "Yes" : "No", r.attending ? r.guests : 0, (JSON.parse(String(r.events || "[]")) as string[]).join("; "), r.dietary, r.answer, r.note, new Date(Number(r.created_at)).toISOString()]
+    [r.name, r.contact, r.attending ? "Yes" : "No", r.attending ? r.guests : 0, (JSON.parse(String(r.events || "[]")) as string[]).map((id) => evTitle.get(id) ?? id).join("; "), r.dietary, r.answer, r.note, new Date(Number(r.created_at)).toISOString()]
       .map(csvCell)
       .join(","),
   );
@@ -523,7 +524,7 @@ app.get("/i/:slug", async (c) => {
   if (!inv || !inv.paid) return new Response(page.body, page);
   const d = parseData(inv);
   const occ = getOccasion(d.occasion);
-  const title = `${displayTitle(d)} · ${d.hero.eyebrow || occ.label}`;
+  const title = `${displayTitle(d)} · ${occ.label}`;
   const when = d.date ? new Intl.DateTimeFormat(d.locale, { timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date(`${d.date}T12:00:00Z`)) : "";
   const desc = [when, d.venueName].filter(Boolean).join(" · ") + ". You're invited! Tap to open.";
   const image = d.shareImage || d.gallery.photos[0];
