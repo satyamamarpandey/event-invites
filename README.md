@@ -2,7 +2,7 @@
 
 A paid invitation website for weddings, engagements, birthdays, anniversaries, baby showers, housewarmings, office parties, festive parties, graduations and farewells.
 
-Hosts pick an occasion, choose a template and customise everything: colours, fonts, opening animation, falling effects, sections and text. They then pay once (₹499 or $6) and share one link. Guests get an animated invite with a countdown, add-to-calendar, events with dress codes, maps, RSVP, a wishes wall and a shared photo album.
+Hosts pick an occasion, choose a template and customise everything: colours, fonts, opening animation, falling effects, sections and text. They then pay once (₹199 or $3) and share one link. Guests get an animated invite with a countdown, add-to-calendar, events with dress codes, maps, RSVP, a wishes wall and a shared photo album.
 
 **Privacy by design.** Photos never sit on our servers. Each host connects their own Google Drive, and every upload (their photos, guests' album photos, music, the link-preview image) goes into a folder in *their* Drive. Hosts can delete photos one by one, open the folder in Drive, or download everything as a zip.
 
@@ -87,7 +87,10 @@ Every push to `main` then typechecks, builds, applies D1 migrations and deploys.
 ## Features
 
 - **Occasions:** 10 occasions, each with its own sample text, section titles, name layout (couple / single / group) and templates.
-- **Templates:** 25 wedding templates across Indian, Western and faith traditions, plus templates for every other occasion.
+- **Templates:** 52 templates. 25 weddings cover Hindu (North and South Indian, Bengali), Muslim, Sikh, Christian, Jewish and modern/Western styles, and every other occasion has 3. Demos use names and functions that match the tradition.
+- **Personalised logo:** a vector monogram from the hosts' initials ("P & L") in 10 frames: botanical interlock, wreath, crest, temple arch, floral, wax seal, diamond, Art Deco, interlocked and minimal. It shows on the opener, hero, closing and the browser tab, and downloads as PNG or SVG with fonts embedded.
+- **Openers and reveals:** palace doors, book cover, envelope, scroll, curtain, gift box. Also scratch-to-reveal date, names that type themselves, and 17 particle effects.
+- **Guest tools:** "Plan your day" tiles (save the date, directions, WhatsApp group, RSVP), per-function locations with directions, RSVP with a people stepper (the host sets the max) and RSVP via WhatsApp, elders' blessings and a note from the kids.
 - **Editor:** palette presets and custom colours, fonts, opener (scroll, envelope, curtain, gift box, fade), effects (petals, roses, marigold, bubbles, stars, confetti, balloons, lanterns, snow…), sections you can show, hide and rename, and a large-text mode for elders.
 - **Sharing:** a custom link `/i/your-names`, a WhatsApp/iMessage preview built from the first photo, and personal links per guest (`?to=Name&ev=…` shows only the events they're invited to).
 - **Guests:** a countdown, add-to-calendar (Google, Apple/ICS, Outlook) in the right time zone, maps, RSVP with headcount, dietary needs and a custom question, wishes, and a photo album uploaded straight to the host's Drive.

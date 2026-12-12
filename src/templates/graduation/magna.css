@@ -1,0 +1,73 @@
+.tpl-magna { font-size: 19px; }
+.tpl-magna .muted { color: inherit; }
+.tpl-magna a.pill-strong { color: var(--c-bg); }
+.tpl-magna .mg-page { position: absolute; inset: 0; background:
+  radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--c-accent) 20%, transparent), transparent 55%),
+  radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--c-surface) 80%, transparent), transparent 60%),
+  repeating-linear-gradient(135deg, color-mix(in srgb, var(--c-accent) 6%, transparent) 0 1px, transparent 1px 9px); }
+.tpl-magna .card { border-radius: 3px; background: linear-gradient(170deg, color-mix(in srgb, var(--c-accent) 9%, var(--c-surface)), var(--c-surface) 50%);
+  box-shadow: 0 30px 60px -28px #000, inset 0 0 0 1px color-mix(in srgb, var(--c-accent) 45%, transparent); }
+.tpl-magna .mg-curl { position: absolute; width: 56px; height: 56px; }
+.tpl-magna .mg-curl-tl { top: 9px; left: 9px; }
+.tpl-magna .mg-curl-tr { top: 9px; right: 9px; transform: scaleX(-1); }
+.tpl-magna .mg-curl-bl { bottom: 9px; left: 9px; transform: scaleY(-1); }
+.tpl-magna .mg-curl-br { bottom: 9px; right: 9px; transform: scale(-1); }
+.tpl-magna .mg-olive { position: absolute; }
+.tpl-magna .mg-olive-bg { width: 130px; height: 150px; right: -22px; bottom: -18px; opacity: .22; transform: scaleX(-1) rotate(8deg); }
+.tpl-magna .mg-olive-bgr { right: auto; left: -22px; transform: rotate(8deg); }
+
+.tpl-magna .eyebrow { font-family: var(--f-body); font-weight: 600; letter-spacing: .36em; font-size: 11px; }
+.tpl-magna .h-section { font-size: 34px; letter-spacing: .06em; }
+.tpl-magna .h-item { font-size: 25px; letter-spacing: .04em; }
+
+/* hero */
+.tpl-magna.hero-framed .card-hero .card-inner { margin: 0; border: 0; padding: 212px 28px 60px; }
+.tpl-magna .mg-crest { position: absolute; top: 40px; left: 50%; width: 120px; height: 140px; margin-left: -60px; filter: drop-shadow(0 0 18px color-mix(in srgb, var(--c-accent) 45%, transparent)); }
+.tpl-magna .mg-olive-l { width: 92px; height: 106px; top: 76px; left: 50%; margin-left: -150px; transform: rotate(-8deg); animation: mgSway 7s ease-in-out infinite; transform-origin: 90% 100%; }
+.tpl-magna .mg-olive-r { width: 92px; height: 106px; top: 76px; left: 50%; margin-left: 58px; transform: scaleX(-1) rotate(-8deg); }
+.tpl-magna .mg-tassel { position: absolute; top: 0; right: 34px; width: 28px; height: 106px; transform-origin: 50% 0; animation: mgSwing 5s ease-in-out infinite; }
+.tpl-magna .monogram-lg, .tpl-magna .invite-logo-hero { display: none; }
+.tpl-magna .mg-mono { font-family: var(--f-heading); position: absolute; top: 62px; left: 50%; width: 76px; margin-left: -38px; text-align: center; font-size: 58px; line-height: 1.2; color: var(--c-primary); }
+.tpl-magna .hero-eyebrow { letter-spacing: .44em; }
+.tpl-magna .names { font-size: 52px; text-transform: uppercase; letter-spacing: .12em; margin: 10px 0 0; text-shadow: 0 0 30px color-mix(in srgb, var(--c-accent) 50%, transparent); }
+.tpl-magna .names-single .name-1 { font-size: 1.12em; }
+.tpl-magna .tagline { font-size: 40px; color: var(--c-accent); filter: brightness(1.15); }
+.tpl-magna .hero-venue { font-family: var(--f-heading); letter-spacing: .12em; font-size: 20px; color: var(--c-primary); }
+
+/* details */
+.tpl-magna .pill { border-radius: 2px; background: transparent; letter-spacing: .03em; }
+.tpl-magna .pill-date { white-space: nowrap; font-size: 16.5px; padding: 10px 16px; }
+.tpl-magna .pill-strong { background: var(--c-primary); border-color: var(--c-primary); color: var(--c-bg); font-weight: 600; }
+.tpl-magna .seg { border-radius: 2px; }
+.tpl-magna .seg button.on { background: var(--c-primary); color: var(--c-bg); font-weight: 600; }
+.tpl-magna .field { border-radius: 2px; }
+.tpl-magna .cd-unit { border: 0; border-radius: 0; border-top: 1px solid var(--c-accent); border-bottom: 1px solid var(--c-accent); padding: 14px 0; }
+.tpl-magna .cd-num { font-size: 38px; }
+.tpl-magna .cd-label { font-size: 10px; letter-spacing: .22em; }
+.tpl-magna .story { border-left-color: color-mix(in srgb, var(--c-accent) 60%, transparent); }
+.tpl-magna .story li::before { background: var(--c-surface); border: 1px solid var(--c-accent); box-sizing: border-box; transform: rotate(45deg); border-radius: 0; }
+.tpl-magna .story-when { letter-spacing: .3em; font-weight: 600; }
+.tpl-magna .event { border-radius: 2px; background: color-mix(in srgb, var(--c-bg) 55%, var(--c-surface)); border-color: color-mix(in srgb, var(--c-accent) 55%, transparent); padding: 30px 18px; }
+.tpl-magna .event-day { color: var(--c-primary); }
+.tpl-magna .dresscode { background: color-mix(in srgb, var(--c-surface) 86%, white 6%); }
+.tpl-magna .wish { background: color-mix(in srgb, var(--c-bg) 50%, var(--c-surface)); }
+.tpl-magna .map { border-radius: 2px; filter: saturate(.6) brightness(.9); }
+.tpl-magna .card-closing .card-inner { padding: 84px 40px; }
+.tpl-magna .mg-olive-cl { width: 100px; height: 116px; left: 4px; bottom: 26px; opacity: .55; transform: rotate(-4deg); }
+.tpl-magna .mg-olive-cr { width: 100px; height: 116px; right: 4px; bottom: 26px; opacity: .55; transform: scaleX(-1) rotate(-4deg); }
+.tpl-magna .orn-divider.mg-div { width: 200px; height: 20px; }
+
+/* opener */
+.tpl-magna .opener { background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--c-surface) 80%, var(--c-accent)), var(--c-bg) 68%); }
+.tpl-magna .env-back { background: color-mix(in srgb, var(--c-surface) 70%, black); }
+.tpl-magna .env-front { background: color-mix(in srgb, var(--c-surface) 62%, var(--c-accent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-accent) 50%, transparent); }
+.tpl-magna .env-flap { background: color-mix(in srgb, var(--c-surface) 50%, var(--c-accent)); filter: drop-shadow(0 3px 4px rgba(0,0,0,.4)); }
+.tpl-magna .env-letter { background: var(--c-primary); }
+.tpl-magna .env-letter .monogram { color: var(--c-bg); font-size: 44px; }
+.tpl-magna .env-seal { color: var(--c-bg); }
+.tpl-magna .opener-hint { letter-spacing: .06em; }
+
+@keyframes mgSwing { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes mgSway { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(-5deg); } }
+@media (prefers-reduced-motion: reduce) { .tpl-magna .mg-tassel, .tpl-magna .mg-olive-l { animation: none; } }
+.tpl-magna .pill-date svg { flex: none; }

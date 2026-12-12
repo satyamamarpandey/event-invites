@@ -1,0 +1,59 @@
+/* Anand Karaj: all rules scoped to .tpl-anand-karaj; colours come from the palette variables. */
+.tpl-anand-karaj { font-size: 15.5px; }
+.tpl-anand-karaj .muted { color: var(--c-text); }
+.tpl-anand-karaj .ak-page { position: absolute; inset: 0; background:
+  radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--c-accent) 30%, transparent), transparent 55%),
+  linear-gradient(180deg, transparent 60%, color-mix(in srgb, var(--c-accent) 18%, transparent)); }
+.tpl-anand-karaj .ak-field { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .13; }
+
+.tpl-anand-karaj .card { border-radius: 5px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-primary) 30%, transparent), 0 18px 34px -18px color-mix(in srgb, var(--c-primary) 70%, transparent); }
+.tpl-anand-karaj .card::after { content: ""; position: absolute; inset: 22px 8px; border: 1px solid color-mix(in srgb, var(--c-accent) 55%, transparent); pointer-events: none; }
+.tpl-anand-karaj .ak-band { position: absolute; left: 0; width: 100%; height: 16px; }
+.tpl-anand-karaj .ak-band-t { top: 0; }
+.tpl-anand-karaj .ak-band-b { bottom: 0; }
+.tpl-anand-karaj .ak-butti { position: absolute; width: 34px; height: 34px; opacity: .8; }
+.tpl-anand-karaj .ak-b1 { top: 30px; left: 16px; }
+.tpl-anand-karaj .ak-b2 { top: 30px; right: 16px; }
+
+/* hero */
+.tpl-anand-karaj .card-hero { background: linear-gradient(180deg, color-mix(in srgb, var(--c-accent) 20%, var(--c-surface)), var(--c-surface) 42%, var(--c-surface) 70%, color-mix(in srgb, var(--c-primary) 9%, var(--c-surface))); }
+.tpl-anand-karaj .card-hero .card-inner { padding: 196px 24px 190px; }
+.tpl-anand-karaj .ak-sun { position: absolute; top: 28px; left: 50%; width: 180px; height: 180px; margin-left: -90px; display: flex; align-items: center; justify-content: center; }
+.tpl-anand-karaj .ak-rays { position: absolute; inset: 0; width: 100%; height: 100%; animation: akSpin 70s linear infinite; }
+.tpl-anand-karaj .ak-onkar { position: relative; font-family: "Noto Serif Gurmukhi", "Noto Sans Gurmukhi", "Gurmukhi MN", "Raavi", "Mukta Mahee", serif; font-size: 52px; line-height: 1; color: var(--c-primary); text-shadow: 0 0 18px var(--c-surface), 0 0 6px var(--c-surface); }
+.tpl-anand-karaj .ak-gurdwara { position: absolute; left: 22px; right: 22px; bottom: 26px; width: calc(100% - 44px); height: 170px; opacity: .9; }
+.tpl-anand-karaj .ak-ripples { animation: akRipple 5s ease-in-out infinite; }
+
+.tpl-anand-karaj .monogram-lg { display: none; }
+.tpl-anand-karaj .names { font-size: 52px; line-height: 1; }
+.tpl-anand-karaj .names .and { font-family: var(--f-script); font-size: 34px; letter-spacing: 0; text-transform: none; margin: 0; line-height: 1.1; }
+.tpl-anand-karaj .tagline { font-size: 27px; }
+.tpl-anand-karaj .pill-date { font-size: 13.5px; padding: 10px 14px; white-space: nowrap; }
+.tpl-anand-karaj.hero-split .hero .hero-date { margin: 8px 0 2px; color: var(--c-primary); }
+.tpl-anand-karaj.hero-split .hd-weekday, .tpl-anand-karaj.hero-split .hd-month { border-color: var(--c-accent); font-family: var(--f-body); font-size: 11px; font-weight: 700; padding: 8px 0; }
+.tpl-anand-karaj.hero-split .hd-day { font-size: 56px; color: var(--c-accent); }
+.tpl-anand-karaj .eyebrow { font-family: var(--f-body); font-weight: 700; font-size: 10.5px; letter-spacing: .26em; }
+.tpl-anand-karaj .h-section { font-size: 32px; }
+.tpl-anand-karaj .ak-divider { width: 190px; height: 16px; }
+.tpl-anand-karaj .hero-venue { font-family: var(--f-heading); color: var(--c-primary); font-size: 20px; }
+
+.tpl-anand-karaj .pill { border-radius: 6px; font-size: 14.5px; }
+.tpl-anand-karaj .cd-unit { background: var(--c-primary); border: 0; border-radius: 6px; box-shadow: inset 0 -4px 0 var(--c-accent); padding: 12px 0 14px; }
+.tpl-anand-karaj .cd-num { color: var(--c-surface); font-size: 30px; }
+.tpl-anand-karaj .cd-label { color: var(--c-surface); opacity: .85; font-size: 9.5px; }
+.tpl-anand-karaj .event { border-radius: 6px; border-top: 5px solid var(--c-primary); box-shadow: inset 0 3px 0 var(--c-accent); background: color-mix(in srgb, var(--c-accent) 7%, var(--c-surface)); }
+.tpl-anand-karaj .event-day { font-size: 28px; }
+.tpl-anand-karaj .field, .tpl-anand-karaj .seg, .tpl-anand-karaj .map, .tpl-anand-karaj .dropzone { border-radius: 6px; }
+.tpl-anand-karaj .story { border-left: 2px dotted var(--c-accent); }
+.tpl-anand-karaj .story li::before { border-radius: 0; transform: rotate(45deg); left: -28.5px; background: var(--c-primary); box-shadow: 0 0 0 2px var(--c-surface), 0 0 0 3px var(--c-accent); }
+
+.tpl-anand-karaj .ak-opener { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tpl-anand-karaj .ak-opener .monogram { font-size: 42px; }
+.tpl-anand-karaj .ak-opener .ak-divider { width: 150px; }
+.tpl-anand-karaj .scroll-paper { background: var(--c-surface); border-left: 8px solid var(--c-primary); border-right: 8px solid var(--c-primary); box-sizing: border-box; }
+
+@keyframes akSpin { to { transform: rotate(360deg); } }
+@keyframes akRipple { 50% { transform: translateX(6px); opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .tpl-anand-karaj .ak-rays, .tpl-anand-karaj .ak-ripples { animation: none; } }
+.tpl-anand-karaj .opener { background: radial-gradient(ellipse at 50% 45%, var(--c-surface), var(--c-bg) 65%, color-mix(in srgb, var(--c-accent) 35%, var(--c-bg))); }
+.tpl-anand-karaj .wish { background: color-mix(in srgb, var(--c-accent) 8%, var(--c-surface)); }

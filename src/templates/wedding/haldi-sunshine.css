@@ -1,0 +1,83 @@
+/* Haldi Sunshine: turmeric + marigold, playful. Scoped to .tpl-haldi-sunshine; colours from palette variables. */
+.tpl-haldi-sunshine .hs-page { position: absolute; inset: 0; background: radial-gradient(circle at 50% 18%, color-mix(in srgb, var(--c-surface) 70%, transparent), transparent 55%); }
+.tpl-haldi-sunshine .hs-page i { position: absolute; left: 50%; top: 18%; width: 240vmax; height: 240vmax; margin: -120vmax 0 0 -120vmax; background: repeating-conic-gradient(color-mix(in srgb, var(--c-petal) 26%, transparent) 0 6deg, transparent 6deg 15deg); animation: hsSpin 160s linear infinite; }
+.tpl-haldi-sunshine .muted { color: inherit; }
+.tpl-haldi-sunshine.invite { font-size: 15.5px; }
+
+.tpl-haldi-sunshine .card { border-radius: 26px; border: 2px solid var(--c-primary); box-shadow: 0 8px 0 color-mix(in srgb, var(--c-primary) 85%, black), 0 26px 30px -14px color-mix(in srgb, var(--c-primary) 60%, transparent); }
+.tpl-haldi-sunshine .card-inner { padding-top: 104px; }
+.tpl-haldi-sunshine .card-wide .card-inner { padding-top: 98px; }
+.tpl-haldi-sunshine .hs-toran { position: absolute; top: -2px; left: 0; width: 100%; }
+.tpl-haldi-sunshine .hs-hang { transform-box: fill-box; transform-origin: 50% 0; animation: hsSway 4.2s ease-in-out infinite; }
+.tpl-haldi-sunshine .hs-splash { position: absolute; width: 190px; height: 170px; border-radius: 58% 42% 63% 37% / 45% 58% 42% 55%; background: color-mix(in srgb, var(--c-bg) 38%, transparent); right: -60px; bottom: -60px; }
+.tpl-haldi-sunshine .hs-splash::after { content: ""; position: absolute; width: 22px; height: 22px; border-radius: 50%; background: inherit; left: -26px; top: 40px; box-shadow: 18px -34px 0 -5px color-mix(in srgb, var(--c-bg) 38%, transparent), -14px 34px 0 -7px color-mix(in srgb, var(--c-bg) 38%, transparent); }
+.tpl-haldi-sunshine .hs-splash-1 { right: auto; left: -70px; transform: scaleX(-1) rotate(20deg); }
+.tpl-haldi-sunshine .hs-splash-2 { bottom: auto; top: 30%; right: -110px; transform: rotate(70deg); }
+.tpl-haldi-sunshine .hs-divider { width: 190px; display: block; margin: 6px auto; }
+
+.tpl-haldi-sunshine .eyebrow { font-family: var(--f-body); font-weight: 600; font-size: 11px; letter-spacing: .24em; color: color-mix(in srgb, var(--c-accent) 70%, var(--c-primary)); }
+.tpl-haldi-sunshine .h-section { font-size: 30px; }
+.tpl-haldi-sunshine .h-item { font-weight: 400; }
+.tpl-haldi-sunshine .blessing-symbol { color: var(--c-primary); }
+
+/* hero */
+.tpl-haldi-sunshine .card-hero { background: radial-gradient(circle at 50% 300px, color-mix(in srgb, var(--c-bg) 60%, var(--c-surface)) 0 150px, var(--c-surface) 151px); }
+.tpl-haldi-sunshine .card-hero .card-inner { padding-top: 132px; }
+.tpl-haldi-sunshine .hs-sun { position: absolute; left: 50%; top: 300px; width: 430px; height: 430px; margin: -215px 0 0 -215px; }
+.tpl-haldi-sunshine .hs-rays { width: 100%; height: 100%; opacity: .5; animation: hsSpin 70s linear infinite; }
+.tpl-haldi-sunshine .monogram-lg { display: none; }
+.tpl-haldi-sunshine .hero-eyebrow { background: var(--c-primary); color: var(--c-surface); padding: 6px 14px 5px; border-radius: 99px; transform: rotate(-3deg); letter-spacing: .2em; }
+.tpl-haldi-sunshine .names { font-size: 54px; line-height: .98; margin: 14px 0 8px; text-shadow: 3px 3px 0 color-mix(in srgb, var(--c-bg) 90%, white); }
+.tpl-haldi-sunshine .names .and { font-family: var(--f-script); font-size: 40px; letter-spacing: 0; text-transform: none; margin: -4px 0 -2px; color: color-mix(in srgb, var(--c-accent) 60%, var(--c-primary)); text-shadow: none; transform: rotate(-6deg); }
+.tpl-haldi-sunshine.invite .tagline { font-size: 27px; color: var(--c-primary); }
+.tpl-haldi-sunshine .hero-date { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 112px; height: 112px; border-radius: 50%; background: var(--c-primary); color: var(--c-surface); transform: rotate(8deg); margin: 6px 0; box-shadow: 0 0 0 4px var(--c-surface), 0 0 0 6px var(--c-primary), 0 10px 18px -6px color-mix(in srgb, var(--c-primary) 70%, transparent); animation: hsBob 3.6s ease-in-out infinite; }
+.tpl-haldi-sunshine .hd-weekday, .tpl-haldi-sunshine .hd-month { font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+.tpl-haldi-sunshine .hd-day { font-family: var(--f-heading); font-size: 38px; line-height: 1; }
+.tpl-haldi-sunshine .hero-venue { font-family: var(--f-heading); color: var(--c-primary); }
+.tpl-haldi-sunshine .card-hero.in-view .names .name { animation: hsPop .8s cubic-bezier(.2,1.5,.4,1) both; }
+.tpl-haldi-sunshine .card-hero.in-view .names .name-2 { animation-delay: .25s; }
+.tpl-haldi-sunshine.mode-thumb .names .name, .tpl-haldi-sunshine.mode-thumb .hero-date { animation: none !important; }
+
+.tpl-haldi-sunshine .pill { border: 2px solid var(--c-primary); background: var(--c-surface); font-weight: 500; font-size: 14px; box-shadow: 0 4px 0 var(--c-primary); }
+.tpl-haldi-sunshine .pill:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--c-primary); }
+.tpl-haldi-sunshine .pill-date { font-size: 13px; padding: 10px 14px; white-space: nowrap; background: color-mix(in srgb, var(--c-bg) 50%, var(--c-surface)); }
+.tpl-haldi-sunshine .pill-strong { background: var(--c-primary); color: var(--c-surface); box-shadow: 0 4px 0 color-mix(in srgb, var(--c-primary) 60%, black); }
+.tpl-haldi-sunshine .pill-wa { box-shadow: 0 4px 0 #128c43; border-color: #128c43; }
+.tpl-haldi-sunshine .cd-unit { border: 2px solid var(--c-primary); border-radius: 18px; background: color-mix(in srgb, var(--c-bg) 55%, var(--c-surface)); box-shadow: 0 4px 0 var(--c-primary); }
+.tpl-haldi-sunshine .cd-unit:nth-child(even) { transform: rotate(2deg); background: var(--c-surface); }
+.tpl-haldi-sunshine .cd-unit:nth-child(odd) { transform: rotate(-2deg); }
+.tpl-haldi-sunshine .cd-label { font-size: 9px; font-weight: 600; opacity: .8; }
+.tpl-haldi-sunshine .event { border: 2px solid var(--c-primary); border-radius: 22px; background: var(--c-surface); box-shadow: 0 5px 0 var(--c-primary); padding-top: 0; overflow: hidden; }
+.tpl-haldi-sunshine .events { padding-bottom: 20px; }
+.tpl-haldi-sunshine .event-date { align-self: stretch; background: var(--c-bg); padding: 14px 0 10px; border-bottom: 2px solid var(--c-primary); margin: 0 -16px 8px; }
+.tpl-haldi-sunshine .event-day { color: var(--c-primary); }
+.tpl-haldi-sunshine .story { border-left: 3px dotted var(--c-accent); }
+.tpl-haldi-sunshine .story li::before { width: 15px; height: 15px; left: -31px; background: var(--c-petal); box-shadow: 0 0 0 3px var(--c-surface), 0 0 0 5px var(--c-primary); }
+.tpl-haldi-sunshine .story-when { font-weight: 600; color: var(--c-primary); }
+.tpl-haldi-sunshine .field { border: 2px solid color-mix(in srgb, var(--c-primary) 55%, transparent); border-radius: 14px; }
+.tpl-haldi-sunshine .seg { border: 2px solid var(--c-primary); }
+.tpl-haldi-sunshine .wish { border: 0; border-radius: 18px 18px 18px 4px; background: color-mix(in srgb, var(--c-bg) 40%, var(--c-surface)); }
+.tpl-haldi-sunshine .dropzone { border-width: 2px; border-radius: 20px; }
+.tpl-haldi-sunshine .faq summary { font-family: var(--f-body); font-weight: 600; font-size: 16px; }
+.tpl-haldi-sunshine .names-sm { font-size: 28px; }
+.tpl-haldi-sunshine .swipe-dots button { background: var(--c-primary); }
+
+/* opener */
+.tpl-haldi-sunshine .opener { overflow: hidden; }
+.tpl-haldi-sunshine .opener::before { content: ""; position: absolute; left: 50%; top: 46%; width: 240vmax; height: 240vmax; margin: -120vmax 0 0 -120vmax; background: repeating-conic-gradient(color-mix(in srgb, var(--c-petal) 34%, transparent) 0 7.5deg, transparent 7.5deg 15deg); animation: hsSpin 90s linear infinite; }
+.tpl-haldi-sunshine .giftbox { animation: hsBob 2.4s ease-in-out infinite; filter: drop-shadow(0 18px 14px color-mix(in srgb, var(--c-primary) 45%, transparent)); }
+.tpl-haldi-sunshine .gb-body { border-radius: 12px; }
+.tpl-haldi-sunshine .gb-body::before, .tpl-haldi-sunshine .gb-lid::before { background: var(--c-bg); }
+.tpl-haldi-sunshine .gb-lid { border-radius: 10px; background: color-mix(in srgb, var(--c-primary) 86%, white); }
+.tpl-haldi-sunshine .gb-bow::before, .tpl-haldi-sunshine .gb-bow::after { border-color: var(--c-bg); }
+.tpl-haldi-sunshine .opener-hint { position: relative; font-weight: 600; font-style: normal; background: var(--c-surface); padding: 6px 16px; border-radius: 99px; border: 2px solid var(--c-primary); }
+
+.tpl-haldi-sunshine .dresscode .eyebrow { letter-spacing: .1em; font-size: 10px; white-space: nowrap; }
+.tpl-haldi-sunshine .invite-logo-hero { width: 96px; }
+@keyframes hsSpin { to { transform: rotate(360deg); } }
+@keyframes hsSway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes hsBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes hsPop { from { opacity: 0; transform: scale(.6) rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .tpl-haldi-sunshine .hs-page i, .tpl-haldi-sunshine .hs-hang, .tpl-haldi-sunshine .hs-rays, .tpl-haldi-sunshine .hero-date, .tpl-haldi-sunshine .opener::before, .tpl-haldi-sunshine .giftbox, .tpl-haldi-sunshine .card-hero.in-view .names .name { animation: none; }
+}

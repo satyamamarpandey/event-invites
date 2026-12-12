@@ -1,0 +1,78 @@
+/* Gulabi Pastel: blush + sage watercolour. Scoped to .tpl-gulabi-pastel; colours come from palette variables. */
+.tpl-gulabi-pastel .gp-page { position: absolute; inset: 0; }
+.tpl-gulabi-pastel .gp-page i { position: absolute; border-radius: 50%; filter: blur(50px); animation: gpDrift 22s ease-in-out infinite alternate; }
+.tpl-gulabi-pastel .gp-page i:nth-child(1) { width: 70vw; height: 70vw; max-width: 520px; max-height: 520px; left: -20%; top: -8%; background: color-mix(in srgb, var(--c-petal) 50%, transparent); }
+.tpl-gulabi-pastel .gp-page i:nth-child(2) { width: 60vw; height: 60vw; max-width: 460px; max-height: 460px; right: -18%; top: 38%; background: color-mix(in srgb, var(--c-accent) 34%, transparent); animation-delay: -8s; }
+.tpl-gulabi-pastel .gp-page i:nth-child(3) { width: 64vw; height: 64vw; max-width: 480px; max-height: 480px; left: -10%; bottom: -12%; background: color-mix(in srgb, var(--c-surface) 80%, transparent); animation-delay: -14s; }
+
+.tpl-gulabi-pastel .card { border-radius: 30px; box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 22px 44px -22px color-mix(in srgb, var(--c-primary) 55%, transparent); }
+.tpl-gulabi-pastel .card-inner { padding-top: 92px; }
+.tpl-gulabi-pastel .card-wide .card-inner { padding-top: 84px; }
+.tpl-gulabi-pastel .gp-wash { position: absolute; inset: 0; background:
+  radial-gradient(ellipse 70% 34% at 50% 0%, color-mix(in srgb, var(--c-petal) 26%, transparent), transparent),
+  radial-gradient(ellipse 50% 26% at 100% 100%, color-mix(in srgb, var(--c-accent) 16%, transparent), transparent); }
+.tpl-gulabi-pastel .gp-bq { position: absolute; width: 62%; top: -14px; left: -22px; }
+.tpl-gulabi-pastel .gp-bq-br { top: auto; left: auto; bottom: -14px; right: -22px; transform: rotate(180deg); }
+.tpl-gulabi-pastel .gp-bq-sm { width: 40%; top: -12px; left: -16px; opacity: .9; }
+.tpl-gulabi-pastel .gp-bq-sm.gp-bq-tr { left: auto; right: -16px; transform: scaleX(-1); }
+.tpl-gulabi-pastel .gp-divider { width: 190px; display: block; margin: 6px auto; }
+
+.tpl-gulabi-pastel .eyebrow { font-family: var(--f-body); font-size: 11px; letter-spacing: .32em; font-weight: 500; }
+.tpl-gulabi-pastel .h-section { font-style: italic; font-size: 32px; letter-spacing: 0; }
+.tpl-gulabi-pastel .h-item { font-style: italic; }
+.tpl-gulabi-pastel.invite { font-size: 16px; font-weight: 300; }
+.tpl-gulabi-pastel .blessing-text { font-style: italic; }
+
+/* hero */
+.tpl-gulabi-pastel .card-hero { background: linear-gradient(180deg, var(--c-surface), color-mix(in srgb, var(--c-petal) 16%, var(--c-surface))); }
+.tpl-gulabi-pastel .gp-frame { position: absolute; inset: 14px; border: 1px solid color-mix(in srgb, var(--c-accent) 70%, transparent); border-radius: 20px; }
+.tpl-gulabi-pastel .gp-frame::after { content: ""; position: absolute; inset: 5px; border: 1px solid color-mix(in srgb, var(--c-petal) 80%, transparent); border-radius: 16px; }
+.tpl-gulabi-pastel .card-hero .card-inner { border: 0; padding: 132px 20px 120px; }
+.tpl-gulabi-pastel .card-hero .gp-bq { animation: gpBreath 7s ease-in-out infinite; transform-origin: 20% 20%; }
+.tpl-gulabi-pastel .card-hero .gp-bq-br { animation-name: gpBreath2; transform-origin: 50% 50%; }
+.tpl-gulabi-pastel .monogram-lg { display: none; }
+.tpl-gulabi-pastel .names { font-size: 38px; text-transform: uppercase; letter-spacing: .14em; line-height: 1.1; margin: 10px 0 6px; padding-left: .14em; }
+.tpl-gulabi-pastel .names .and { font-family: var(--f-script); font-size: 38px; letter-spacing: 0; text-transform: lowercase; line-height: .9; margin: 2px 0 6px; }
+.tpl-gulabi-pastel.invite .tagline { font-size: 25px; color: var(--c-primary); }
+.tpl-gulabi-pastel .hero-venue { font-family: var(--f-heading); font-style: italic; color: var(--c-primary); }
+.tpl-gulabi-pastel .card-hero.in-view .hero > * { animation: gpRise 1.1s both; }
+.tpl-gulabi-pastel .card-hero.in-view .hero > :nth-child(3) { animation-delay: .2s; }
+.tpl-gulabi-pastel .card-hero.in-view .hero > :nth-child(n+4) { animation-delay: .45s; }
+.tpl-gulabi-pastel.mode-thumb .hero > * { animation: none !important; }
+
+.tpl-gulabi-pastel .pill { border-color: color-mix(in srgb, var(--c-accent) 70%, transparent); background: color-mix(in srgb, var(--c-accent) 12%, var(--c-surface)); font-size: 15px; }
+.tpl-gulabi-pastel .pill-date { font-size: 14px; padding: 10px 14px; white-space: nowrap; }
+.tpl-gulabi-pastel .pill-strong { background: var(--c-primary); border-color: var(--c-primary); box-shadow: 0 10px 20px -10px var(--c-primary); }
+.tpl-gulabi-pastel .pill-ghost { background: transparent; }
+.tpl-gulabi-pastel .cd-unit { border: 0; border-radius: 50%; aspect-ratio: 1; justify-content: center; padding: 0; background: radial-gradient(circle at 35% 30%, var(--c-surface), color-mix(in srgb, var(--c-petal) 34%, var(--c-surface))); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-petal) 70%, transparent), 0 0 0 5px color-mix(in srgb, var(--c-petal) 16%, transparent); }
+.tpl-gulabi-pastel .cd-num { font-style: italic; font-size: 26px; line-height: 1.1; }
+.tpl-gulabi-pastel .cd-label { font-size: 9px; }
+.tpl-gulabi-pastel .event { border-radius: 26px; border: 1px solid color-mix(in srgb, var(--c-petal) 70%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--c-petal) 24%, var(--c-surface)), var(--c-surface) 46%); }
+.tpl-gulabi-pastel .event-day { color: var(--c-primary); font-style: italic; }
+.tpl-gulabi-pastel .story { border-left: 1px dashed var(--c-accent); }
+.tpl-gulabi-pastel .story li::before { background: var(--c-petal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-petal) 30%, transparent); }
+.tpl-gulabi-pastel .field { border-radius: 16px; border-color: color-mix(in srgb, var(--c-petal) 80%, transparent); }
+.tpl-gulabi-pastel .wish { border-left: 0; border-radius: 18px; background: color-mix(in srgb, var(--c-petal) 16%, var(--c-surface)); }
+.tpl-gulabi-pastel .dropzone { border-radius: 22px; }
+.tpl-gulabi-pastel .names-sm { font-family: var(--f-script); font-size: 40px; }
+
+/* opener */
+.tpl-gulabi-pastel .opener { background: radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--c-petal) 45%, var(--c-bg)), var(--c-bg) 55%), var(--c-bg); }
+.tpl-gulabi-pastel .gp-open { position: relative; width: 280px; height: 280px; display: flex; align-items: center; justify-content: center; }
+.tpl-gulabi-pastel .gp-wreath { position: absolute; inset: 0; animation: gpTurn 60s linear infinite; }
+.tpl-gulabi-pastel .gp-open .monogram { position: relative; font-family: var(--f-script); font-size: 50px; }
+.tpl-gulabi-pastel .fade-card .orn-divider, .tpl-gulabi-pastel .fade-card .gp-divider { display: none; }
+.tpl-gulabi-pastel .opener.is-opening .gp-open { transform: scale(1.5); opacity: 0; transition: transform .6s ease, opacity .5s ease; }
+
+.tpl-gulabi-pastel .muted { color: inherit; }
+.tpl-gulabi-pastel .dresscode .eyebrow { letter-spacing: .1em; font-size: 10px; white-space: nowrap; }
+.tpl-gulabi-pastel .pill-strong { color: var(--c-surface); }
+.tpl-gulabi-pastel .invite-logo-hero { width: 120px; }
+@keyframes gpDrift { to { transform: translate(6%, 5%) scale(1.12); } }
+@keyframes gpBreath { 50% { transform: rotate(1.6deg) scale(1.025); } }
+@keyframes gpBreath2 { 0%, 100% { transform: rotate(180deg); } 50% { transform: rotate(181.6deg) scale(1.025); } }
+@keyframes gpRise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes gpTurn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .tpl-gulabi-pastel .gp-page i, .tpl-gulabi-pastel .gp-bq, .tpl-gulabi-pastel .gp-wreath, .tpl-gulabi-pastel .card-hero.in-view .hero > * { animation: none; }
+}

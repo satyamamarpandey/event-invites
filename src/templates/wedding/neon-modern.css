@@ -1,0 +1,103 @@
+/* Neon Modern: all rules scoped to .tpl-neon-modern; colours come from the palette variables. */
+.tpl-neon-modern { font-size: 15.5px; --nm-violet: color-mix(in srgb, var(--c-primary) 45%, var(--c-accent)); }
+.tpl-neon-modern .muted { color: var(--c-text); }
+.tpl-neon-modern .nm-page { position: absolute; inset: 0; }
+.tpl-neon-modern .nm-blob { position: absolute; width: 340px; height: 340px; border-radius: 50%; filter: blur(70px); opacity: .5; animation: nmDrift 18s ease-in-out infinite alternate; }
+.tpl-neon-modern .nm-blob-1 { top: -90px; left: -120px; background: var(--c-primary); }
+.tpl-neon-modern .nm-blob-2 { top: 34%; right: -170px; background: var(--c-accent); opacity: .36; animation-delay: -6s; animation-duration: 22s; }
+.tpl-neon-modern .nm-blob-3 { bottom: -130px; left: -60px; background: var(--c-petal); opacity: .28; animation-delay: -11s; }
+.tpl-neon-modern .nm-grid { position: absolute; inset: 0; opacity: .5; background:
+  linear-gradient(color-mix(in srgb, var(--c-text) 6%, transparent) 1px, transparent 1px) 0 0 / 34px 34px,
+  linear-gradient(90deg, color-mix(in srgb, var(--c-text) 6%, transparent) 1px, transparent 1px) 0 0 / 34px 34px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000, transparent 75%); mask-image: radial-gradient(ellipse at 50% 30%, #000, transparent 75%); }
+
+.tpl-neon-modern .card { border-radius: 28px; border: 1.5px solid transparent;
+  background: linear-gradient(var(--c-surface), var(--c-surface)) padding-box, linear-gradient(140deg, var(--c-primary), var(--nm-violet) 35%, var(--c-accent) 65%, var(--c-petal)) border-box;
+  box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--c-primary) 70%, transparent), 0 0 0 1px rgba(0, 0, 0, .2); }
+.tpl-neon-modern .nm-wash { position: absolute; width: 260px; height: 260px; border-radius: 50%; filter: blur(60px); opacity: .3; }
+.tpl-neon-modern .nm-wash-0 { top: -120px; right: -100px; background: var(--c-primary); }
+.tpl-neon-modern .nm-wash-1 { top: -130px; left: -110px; background: var(--c-accent); opacity: .24; }
+.tpl-neon-modern .nm-wash-2 { bottom: -140px; right: -90px; background: var(--c-petal); opacity: .2; }
+.tpl-neon-modern .nm-st { position: absolute; }
+.tpl-neon-modern .nm-st-a { top: 22px; right: 26px; width: 26px; height: 26px; }
+.tpl-neon-modern .nm-st-b { bottom: 20px; left: 24px; width: 74px; height: 14px; transform: rotate(-6deg); }
+.tpl-neon-modern .nm-ring { top: 22px; left: 24px; width: 22px; height: 22px; border-radius: 50%; border: 5px solid var(--c-petal); box-sizing: border-box; }
+.tpl-neon-modern .nm-st-c { bottom: 20px; right: 26px; width: 22px; height: 22px; }
+.tpl-neon-modern .nm-st-d { top: 24px; right: 22px; width: 70px; height: 14px; transform: rotate(8deg); }
+.tpl-neon-modern .nm-st-e { bottom: 20px; left: 26px; width: 22px; height: 22px; }
+.tpl-neon-modern .nm-h1 { top: 118px; left: 30px; width: 22px; height: 22px; }
+.tpl-neon-modern .nm-h2 { top: 250px; right: 28px; width: 30px; height: 30px; animation-delay: -1.3s; }
+.tpl-neon-modern .nm-twinkle { animation: nmTwinkle 2.6s ease-in-out infinite; }
+
+/* hero */
+.tpl-neon-modern .card-hero .card-inner { padding: 112px 22px 150px; }
+.tpl-neon-modern .nm-tape { position: absolute; top: 34px; left: -20px; right: -20px; height: 30px; background: var(--c-petal); transform: rotate(-3deg); overflow: hidden; box-shadow: 0 6px 20px -6px color-mix(in srgb, var(--c-petal) 70%, transparent); }
+.tpl-neon-modern .nm-tape-run { display: flex; width: 960px; height: 100%; align-items: center; animation: nmTape 16s linear infinite; }
+.tpl-neon-modern .nm-tape-svg { width: 480px; height: 22px; flex: none; }
+.tpl-neon-modern .nm-burst { position: absolute; top: 74px; right: 14px; width: 78px; height: 78px; transform: rotate(10deg); }
+.tpl-neon-modern .nm-burst svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tpl-neon-modern .nm-burst-spin { animation: nmSpin 24s linear infinite; }
+.tpl-neon-modern .nm-burst-heart { animation: nmBeat 1.6s ease-in-out infinite; }
+.tpl-neon-modern .nm-skyline { position: absolute; left: 0; bottom: 0; width: 100%; height: 130px; -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
+.tpl-neon-modern .nm-blink { animation: nmBlink 3.4s steps(1) infinite; }
+
+.tpl-neon-modern .hero { align-items: flex-start; text-align: left; }
+.tpl-neon-modern .monogram-lg { display: none; }
+.tpl-neon-modern .eyebrow { font-family: var(--f-heading); font-weight: 700; font-size: 10.5px; letter-spacing: .16em; }
+.tpl-neon-modern .card-head .eyebrow, .tpl-neon-modern .hero .eyebrow { display: inline-block; background: var(--c-accent); color: var(--c-bg); padding: 5px 12px; border-radius: 999px; transform: rotate(-2deg); }
+.tpl-neon-modern .hero .eyebrow { align-self: flex-start; }
+.tpl-neon-modern .names { font-weight: 700; font-size: 64px; line-height: .92; letter-spacing: -.03em; text-transform: uppercase; margin: 12px 0 8px; align-items: flex-start; }
+.tpl-neon-modern.hero-stacked .names .name { font-size: 1em; line-height: .92; }
+.tpl-neon-modern .names .name-1 { color: var(--c-primary); text-shadow: 3px 3px 0 color-mix(in srgb, var(--c-primary) 35%, var(--c-bg)); }
+.tpl-neon-modern .names .name-2 { color: var(--c-accent); text-shadow: 3px 3px 0 color-mix(in srgb, var(--c-accent) 35%, var(--c-bg)); }
+.tpl-neon-modern .names .and { font-family: var(--f-script); font-weight: 400; font-size: 34px; letter-spacing: 0; text-transform: none; color: var(--c-petal); margin: 0 0 4px 8px; line-height: 1.1; transform: rotate(-6deg); }
+.tpl-neon-modern .tagline { font-family: var(--f-body); font-size: 18px; font-weight: 500; color: var(--c-text); }
+.tpl-neon-modern .hero .cal-wrap { align-items: flex-start; }
+.tpl-neon-modern .hero-venue { font-family: var(--f-heading); font-weight: 700; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--c-petal); }
+.tpl-neon-modern .h-section { font-weight: 700; font-size: 30px; letter-spacing: -.02em; line-height: 1.1; margin-top: 12px; color: var(--c-text); }
+.tpl-neon-modern .h-section::after { content: ""; display: block; width: 64px; height: 6px; margin: 12px auto 0; border-radius: 6px; background: linear-gradient(90deg, var(--c-primary), var(--c-petal)); }
+.tpl-neon-modern .h-item { font-weight: 700; font-size: 21px; color: var(--c-text); }
+.tpl-neon-modern .names-sm { font-weight: 700; text-transform: uppercase; letter-spacing: -.01em; }
+.tpl-neon-modern .nm-divider { width: 200px; height: 22px; }
+.tpl-neon-modern .venue-name { font-weight: 700; font-size: 28px; letter-spacing: -.02em; }
+.tpl-neon-modern .story-when { font-weight: 600; color: var(--c-petal); }
+.tpl-neon-modern .story { border-left: 3px solid var(--nm-violet); }
+.tpl-neon-modern .story li::before { left: -30.5px; width: 14px; height: 14px; background: var(--c-petal); box-shadow: 0 0 0 4px var(--c-surface); }
+
+.tpl-neon-modern .pill { font-family: var(--f-body); font-weight: 500; font-size: 14px; border-width: 1.5px; background: color-mix(in srgb, var(--c-accent) 10%, var(--c-surface)); }
+.tpl-neon-modern .pill-strong { background: linear-gradient(100deg, var(--c-primary), var(--c-petal)); color: var(--c-bg); border-color: transparent; font-weight: 600; box-shadow: 0 10px 24px -10px var(--c-primary); }
+.tpl-neon-modern .pill-strong:hover { background: linear-gradient(100deg, var(--c-petal), var(--c-primary)); }
+.tpl-neon-modern .pill-date { white-space: nowrap; font-size: 13.5px; padding: 10px 16px; }
+.tpl-neon-modern .seg button.on { background: var(--c-accent); color: var(--c-bg); font-weight: 600; }
+.tpl-neon-modern .cd-unit { border: 0; border-radius: 18px; padding: 14px 0 12px; background: var(--c-primary); }
+.tpl-neon-modern .cd-unit:nth-child(2) { background: var(--c-petal); transform: rotate(2deg); }
+.tpl-neon-modern .cd-unit:nth-child(3) { background: var(--c-accent); transform: rotate(-2deg); }
+.tpl-neon-modern .cd-unit:nth-child(4) { background: var(--nm-violet); }
+.tpl-neon-modern .cd-num { color: var(--c-bg); font-weight: 700; font-size: 30px; letter-spacing: -.03em; }
+.tpl-neon-modern .cd-label { color: var(--c-bg); opacity: .85; font-weight: 600; font-size: 9px; letter-spacing: .1em; }
+.tpl-neon-modern .event { border-radius: 22px; border: 1.5px solid var(--c-accent); background: color-mix(in srgb, var(--c-bg) 55%, var(--c-surface)); box-shadow: 5px 5px 0 var(--c-primary); margin-bottom: 6px; }
+.tpl-neon-modern .event:nth-child(even) { border-color: var(--c-petal); box-shadow: 5px 5px 0 var(--c-accent); }
+.tpl-neon-modern .event-day { font-weight: 700; color: var(--c-petal); letter-spacing: -.02em; }
+.tpl-neon-modern .dresscode { background: color-mix(in srgb, var(--c-text) 8%, var(--c-surface)); }
+.tpl-neon-modern .field { border-radius: 14px; font-size: 15px; }
+.tpl-neon-modern .wish { border-left: 0; border-radius: 4px 18px 18px 18px; background: color-mix(in srgb, var(--c-primary) 14%, var(--c-surface)); }
+.tpl-neon-modern .wish:nth-child(even) { border-radius: 18px 4px 18px 18px; background: color-mix(in srgb, var(--c-accent) 12%, var(--c-surface)); }
+.tpl-neon-modern .faq summary { font-weight: 600; font-size: 16px; color: var(--c-text); }
+.tpl-neon-modern .closing-text { font-weight: 500; }
+
+/* opener */
+.tpl-neon-modern .opener { background: radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--c-primary) 55%, transparent), transparent 45%), radial-gradient(circle at 90% 60%, color-mix(in srgb, var(--c-accent) 40%, transparent), transparent 45%), radial-gradient(circle at 30% 100%, color-mix(in srgb, var(--c-petal) 35%, transparent), transparent 45%), var(--c-bg); }
+.tpl-neon-modern .gb-body { border-radius: 18px; background: linear-gradient(135deg, var(--c-primary), var(--nm-violet)); }
+.tpl-neon-modern .gb-lid { border-radius: 12px; background: linear-gradient(135deg, color-mix(in srgb, var(--c-primary) 80%, white), var(--c-primary)); }
+.tpl-neon-modern .gb-body::before, .tpl-neon-modern .gb-lid::before { background: var(--c-petal); }
+.tpl-neon-modern .gb-bow::before, .tpl-neon-modern .gb-bow::after { border-color: var(--c-petal); }
+.tpl-neon-modern .gb-body .nm-mono { position: relative; z-index: 1; font-weight: 700; font-size: 26px; color: var(--c-bg); background: var(--c-accent); padding: 6px 14px; border-radius: 999px; transform: rotate(-4deg); letter-spacing: 0; }
+.tpl-neon-modern .opener-hint { font-style: normal; font-weight: 500; letter-spacing: .04em; }
+
+@keyframes nmDrift { to { transform: translate(60px, 80px) scale(1.2); } }
+@keyframes nmTape { to { transform: translateX(-480px); } }
+@keyframes nmSpin { to { transform: rotate(360deg); } }
+@keyframes nmBeat { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.16); } 45% { transform: scale(1); } 60% { transform: scale(1.1); } }
+@keyframes nmTwinkle { 50% { transform: scale(.6) rotate(45deg); opacity: .6; } }
+@keyframes nmBlink { 0%, 60% { opacity: .85; } 61%, 100% { opacity: .15; } }
+@media (prefers-reduced-motion: reduce) { .tpl-neon-modern .nm-blob, .tpl-neon-modern .nm-tape-run, .tpl-neon-modern .nm-burst-spin, .tpl-neon-modern .nm-burst-heart, .tpl-neon-modern .nm-twinkle, .tpl-neon-modern .nm-blink { animation: none; } }

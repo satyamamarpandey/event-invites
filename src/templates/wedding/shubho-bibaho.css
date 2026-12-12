@@ -1,0 +1,64 @@
+/* Shubho Bibaho: all rules scoped to .tpl-shubho-bibaho; colours come from the palette variables. */
+.tpl-shubho-bibaho { font-size: 18px; }
+.tpl-shubho-bibaho .muted { color: var(--c-text); }
+.tpl-shubho-bibaho .sb-page { position: absolute; inset: 0; background:
+  radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--c-petal) 55%, transparent), transparent 60%),
+  radial-gradient(color-mix(in srgb, var(--c-surface) 16%, transparent) 1.2px, transparent 1.6px) 0 0 / 18px 18px; }
+.tpl-shubho-bibaho .sb-wheel { position: absolute; width: 380px; height: 380px; opacity: .32; animation: sbSpin 140s linear infinite; }
+.tpl-shubho-bibaho .sb-wheel-1 { top: -150px; right: -170px; }
+.tpl-shubho-bibaho .sb-wheel-2 { bottom: -160px; left: -180px; animation-direction: reverse; }
+.tpl-shubho-bibaho .invite-footer-credit, .tpl-shubho-bibaho .guest-greeting { color: var(--c-surface); opacity: .85; }
+
+.tpl-shubho-bibaho .card { border-radius: 4px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-surface) 55%, transparent), 0 22px 40px -16px rgba(40, 0, 0, .65); }
+.tpl-shubho-bibaho .card::after { content: ""; position: absolute; inset: 26px 9px; border: 1px solid color-mix(in srgb, var(--c-primary) 45%, transparent); border-top: 0; border-bottom: 0; pointer-events: none; }
+.tpl-shubho-bibaho .sb-scallops { position: absolute; left: 0; width: 100%; height: 22px; }
+.tpl-shubho-bibaho .sb-scallops-t { top: 0; }
+.tpl-shubho-bibaho .sb-scallops-b { bottom: 0; transform: scaleY(-1); }
+.tpl-shubho-bibaho .sb-corner { position: absolute; width: 190px; height: 190px; bottom: -84px; opacity: .13; animation: sbSpin 100s linear infinite; }
+.tpl-shubho-bibaho .sb-corner-r { right: -84px; }
+.tpl-shubho-bibaho .sb-corner-l { left: -84px; }
+.tpl-shubho-bibaho .sb-paan { position: absolute; top: 24px; width: 62px; height: 62px; }
+.tpl-shubho-bibaho .sb-paan-l { left: 12px; }
+.tpl-shubho-bibaho .sb-paan-r { right: 12px; transform: scaleX(-1); }
+
+/* hero */
+.tpl-shubho-bibaho .card-hero .card-inner { padding: 246px 24px 60px; }
+.tpl-shubho-bibaho .sb-halo { position: absolute; top: 12px; left: 50%; width: 260px; height: 260px; margin-left: -130px; opacity: .16; animation: sbSpin 90s linear infinite; }
+.tpl-shubho-bibaho .sb-topor { position: absolute; top: 44px; left: 50%; width: 150px; height: 182px; margin-left: -75px; filter: drop-shadow(0 6px 8px color-mix(in srgb, var(--c-primary) 30%, transparent)); }
+.tpl-shubho-bibaho .sb-tassel { animation: sbSwing 3.4s ease-in-out infinite; }
+.tpl-shubho-bibaho .monogram-lg { display: none; }
+.tpl-shubho-bibaho .names { font-size: 58px; }
+.tpl-shubho-bibaho.hero-stacked .names .name { font-size: 1em; line-height: 1.02; }
+.tpl-shubho-bibaho .names .and { font-family: var(--f-script); font-size: 40px; letter-spacing: 0; text-transform: none; margin: 0; line-height: .9; }
+.tpl-shubho-bibaho .tagline { font-size: 32px; color: var(--c-text); }
+.tpl-shubho-bibaho .eyebrow { font-family: var(--f-body); font-weight: 700; font-size: 13px; letter-spacing: .26em; }
+.tpl-shubho-bibaho .h-section { font-size: 33px; }
+.tpl-shubho-bibaho .blessing-symbol { font-family: "Noto Serif Bengali", "Hind Siliguri", "Bangla MN", "Vrinda", serif; font-size: 44px; color: var(--c-primary); line-height: 1.4; }
+.tpl-shubho-bibaho .card-blessing .card-inner { padding-top: 84px; }
+.tpl-shubho-bibaho .sb-divider { width: 210px; height: 28px; }
+.tpl-shubho-bibaho .sb-fly { transform-origin: 110px 15px; animation: sbFlutter 2.6s ease-in-out infinite; }
+
+.tpl-shubho-bibaho .pill-strong { box-shadow: 0 0 0 3px var(--c-surface), 0 0 0 4px var(--c-primary); }
+.tpl-shubho-bibaho .countdown { gap: 10px; }
+.tpl-shubho-bibaho .cd-unit { aspect-ratio: 1; justify-content: center; border-radius: 50%; padding: 0; border: 1.5px solid var(--c-primary); outline: 2px dotted color-mix(in srgb, var(--c-primary) 70%, transparent); outline-offset: 3px; background: color-mix(in srgb, var(--c-primary) 6%, var(--c-surface)); }
+.tpl-shubho-bibaho .cd-num { font-size: 26px; line-height: 1.1; }
+.tpl-shubho-bibaho .cd-label { font-size: 9px; letter-spacing: .1em; }
+.tpl-shubho-bibaho .event { border-radius: 4px; border: 1.5px solid var(--c-primary); outline: 1px solid color-mix(in srgb, var(--c-primary) 45%, transparent); outline-offset: -6px; background: color-mix(in srgb, var(--c-primary) 4%, var(--c-surface)); padding: 30px 18px; }
+.tpl-shubho-bibaho .event-day { color: var(--c-primary); }
+.tpl-shubho-bibaho .wish { background: color-mix(in srgb, var(--c-primary) 6%, var(--c-surface)); border-left-color: var(--c-primary); }
+.tpl-shubho-bibaho .story { border-left: 2px dotted var(--c-primary); }
+.tpl-shubho-bibaho .story li::before { background: var(--c-primary); box-shadow: 0 0 0 3px var(--c-surface), 0 0 0 4px var(--c-primary); left: -28.5px; }
+.tpl-shubho-bibaho .field { border-radius: 4px; }
+
+/* opener */
+.tpl-shubho-bibaho .opener { background: radial-gradient(ellipse at 50% 42%, color-mix(in srgb, var(--c-petal) 60%, var(--c-bg)), var(--c-bg) 70%); }
+.tpl-shubho-bibaho .sb-opener { position: relative; width: 250px; height: 250px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--c-surface); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c-surface) 35%, transparent), 0 24px 50px rgba(40, 0, 0, .5); }
+.tpl-shubho-bibaho .sb-opener-wheel { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); animation: sbSpin 60s linear infinite; }
+.tpl-shubho-bibaho .sb-opener .monogram { position: relative; font-size: 30px; background: var(--c-surface); border-radius: 50%; width: 96px; height: 96px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 1.5px var(--c-primary); letter-spacing: 0; }
+.tpl-shubho-bibaho .fade-card .orn-divider { display: none; }
+.tpl-shubho-bibaho .opener-hint, .tpl-shubho-bibaho .opener-guest { color: var(--c-surface); }
+
+@keyframes sbSpin { to { transform: rotate(360deg); } }
+@keyframes sbSwing { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes sbFlutter { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.72) translateY(-1.5px); } }
+@media (prefers-reduced-motion: reduce) { .tpl-shubho-bibaho .sb-wheel, .tpl-shubho-bibaho .sb-corner, .tpl-shubho-bibaho .sb-halo, .tpl-shubho-bibaho .sb-tassel, .tpl-shubho-bibaho .sb-fly, .tpl-shubho-bibaho .sb-opener-wheel { animation: none; } }

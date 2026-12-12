@@ -1,0 +1,61 @@
+.tpl-neon-nights .nn-page { position: absolute; inset: 0; background:
+  radial-gradient(ellipse at 15% 10%, color-mix(in srgb, var(--c-primary) 30%, transparent), transparent 45%),
+  radial-gradient(ellipse at 90% 45%, color-mix(in srgb, var(--c-accent) 20%, transparent), transparent 45%),
+  radial-gradient(ellipse at 30% 95%, color-mix(in srgb, var(--c-petal) 30%, transparent), transparent 50%); }
+.tpl-neon-nights .nn-grid { position: absolute; left: -50%; right: -50%; bottom: 0; height: 46%; transform: perspective(300px) rotateX(62deg); transform-origin: bottom; opacity: .5;
+  background: repeating-linear-gradient(90deg, var(--c-primary) 0 1.5px, transparent 1.5px 44px), repeating-linear-gradient(0deg, var(--c-accent) 0 1.5px, transparent 1.5px 44px);
+  -webkit-mask-image: linear-gradient(transparent, #000 80%); mask-image: linear-gradient(transparent, #000 80%); animation: nnGrid 2.4s linear infinite; }
+.tpl-neon-nights .card { border-radius: 22px; background: color-mix(in srgb, var(--c-surface) 90%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border: 1.5px solid color-mix(in srgb, var(--c-primary) 75%, transparent); box-shadow: 0 0 18px color-mix(in srgb, var(--c-primary) 45%, transparent), inset 0 0 22px color-mix(in srgb, var(--c-primary) 14%, transparent); }
+.tpl-neon-nights .card:nth-child(even) { border-color: color-mix(in srgb, var(--c-accent) 75%, transparent); box-shadow: 0 0 18px color-mix(in srgb, var(--c-accent) 40%, transparent), inset 0 0 22px color-mix(in srgb, var(--c-accent) 12%, transparent); }
+.tpl-neon-nights .nn-edge { position: absolute; top: 0; left: 18%; right: 18%; height: 3px; border-radius: 0 0 4px 4px; background: linear-gradient(90deg, var(--c-primary), var(--c-accent)); box-shadow: 0 0 14px 2px var(--c-primary); }
+.tpl-neon-nights .nn-disco-hero { position: absolute; top: 0; left: 50%; width: 250px; margin-left: -125px; }
+.tpl-neon-nights .nn-beams { transform-origin: 0 52px; animation: nnBeams 7s ease-in-out infinite; }
+.tpl-neon-nights .nn-tile { animation: nnTile 1.8s ease-in-out infinite; }
+.tpl-neon-nights .nn-star { transform-box: fill-box; transform-origin: center; animation: nnStar 2.2s ease-in-out infinite; filter: drop-shadow(0 0 4px currentColor); }
+.tpl-neon-nights .nn-eq { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; display: flex; align-items: flex-end; gap: 3px; padding: 0 14px; opacity: .8; }
+.tpl-neon-nights .nn-eq i { flex: 1; height: 100%; border-radius: 3px 3px 0 0; transform-origin: bottom; background: linear-gradient(var(--c-accent), var(--c-primary)); animation: nnEq 1s ease-in-out infinite alternate; }
+.tpl-neon-nights .card-hero .card-inner { padding-top: 196px; padding-bottom: 88px; }
+.tpl-neon-nights .card-closing .card-inner { padding-bottom: 86px; }
+.tpl-neon-nights .hero .monogram-lg, .tpl-neon-nights .hero .invite-logo-hero { display: none; }
+.tpl-neon-nights .eyebrow { font-family: var(--f-body); font-weight: 500; letter-spacing: .3em; font-size: 11px; text-shadow: 0 0 10px var(--c-accent); }
+.tpl-neon-nights .names { font-weight: 700; font-size: 60px; line-height: 1; text-transform: uppercase; letter-spacing: .04em; color: #fff; margin: 12px 0 2px; overflow-wrap: anywhere;
+  text-shadow: 0 0 4px #fff, 0 0 12px var(--c-primary), 0 0 26px var(--c-primary), 0 0 50px var(--c-primary); animation: nnFlicker 5s linear infinite; }
+.tpl-neon-nights .names .and { color: var(--c-accent); text-shadow: 0 0 10px var(--c-accent); }
+.tpl-neon-nights .tagline { font-size: 44px; color: #fff; text-shadow: 0 0 4px #fff, 0 0 12px var(--c-accent), 0 0 28px var(--c-accent); transform: rotate(-4deg); margin: 2px 0 12px; }
+.tpl-neon-nights .muted { color: inherit; opacity: .84; }
+.tpl-neon-nights .italic { font-style: normal; }
+.tpl-neon-nights .h-section { font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 26px; color: #fff; text-shadow: 0 0 10px var(--c-primary), 0 0 24px var(--c-primary); }
+.tpl-neon-nights .h-item { font-weight: 600; }
+.tpl-neon-nights .pill { font-size: 14px; font-weight: 500; background: transparent; border: 1.5px solid var(--c-accent); box-shadow: 0 0 10px color-mix(in srgb, var(--c-accent) 55%, transparent), inset 0 0 10px color-mix(in srgb, var(--c-accent) 25%, transparent); }
+.tpl-neon-nights .pill-date { white-space: nowrap; font-size: 13px; padding: 10px 14px; }
+.tpl-neon-nights .pill-strong { background: var(--c-primary); color: var(--c-bg); font-weight: 600; border-color: var(--c-primary); box-shadow: 0 0 18px var(--c-primary); }
+.tpl-neon-nights .hero-venue { font-family: var(--f-heading); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 15px; color: var(--c-accent); }
+.tpl-neon-nights .nn-rule { width: 200px; height: 20px; display: block; margin: 4px auto; filter: drop-shadow(0 0 5px var(--c-primary)); }
+.tpl-neon-nights .cd-unit { border: 1.5px solid var(--c-accent); border-radius: 12px; background: color-mix(in srgb, var(--c-bg) 60%, transparent); box-shadow: 0 0 10px color-mix(in srgb, var(--c-accent) 45%, transparent), inset 0 0 12px color-mix(in srgb, var(--c-accent) 18%, transparent); }
+.tpl-neon-nights .cd-num { font-weight: 700; font-size: 30px; color: #fff; text-shadow: 0 0 10px var(--c-accent), 0 0 22px var(--c-accent); }
+.tpl-neon-nights .cd-label { font-size: 9px; }
+.tpl-neon-nights .event { border-radius: 18px; background: color-mix(in srgb, var(--c-bg) 60%, transparent); border: 1.5px solid color-mix(in srgb, var(--c-petal) 80%, transparent); box-shadow: inset 0 0 20px color-mix(in srgb, var(--c-petal) 25%, transparent); flex-basis: 86%; }
+.tpl-neon-nights .event-day { font-weight: 700; font-size: 28px; color: #fff; text-shadow: 0 0 10px var(--c-primary), 0 0 22px var(--c-primary); }
+.tpl-neon-nights .dresscode { background: color-mix(in srgb, var(--c-surface) 80%, transparent); }
+.tpl-neon-nights .field { background: color-mix(in srgb, var(--c-bg) 70%, transparent); border-color: color-mix(in srgb, var(--c-petal) 70%, transparent); border-radius: 12px; }
+.tpl-neon-nights .field:focus { outline: none; border-color: var(--c-accent); box-shadow: 0 0 12px color-mix(in srgb, var(--c-accent) 60%, transparent); }
+.tpl-neon-nights .seg button { font-size: 13px; }
+.tpl-neon-nights .seg button.on { background: var(--c-accent); color: var(--c-bg); font-weight: 600; }
+.tpl-neon-nights .wish { background: color-mix(in srgb, var(--c-bg) 60%, transparent); border-left-color: var(--c-primary); }
+.tpl-neon-nights .faq summary { font-weight: 600; font-size: 16px; color: var(--c-text); }
+.tpl-neon-nights .venue-name { font-weight: 700; font-size: 28px; }
+.tpl-neon-nights .map { filter: invert(.92) hue-rotate(180deg) saturate(.8); }
+.tpl-neon-nights .names-sm { font-family: var(--f-script); font-size: 52px; color: #fff; text-shadow: 0 0 4px #fff, 0 0 14px var(--c-primary), 0 0 30px var(--c-primary); }
+.tpl-neon-nights .curtain-l, .tpl-neon-nights .curtain-r { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--c-primary) 22%, var(--c-bg)) 0 16px, color-mix(in srgb, var(--c-petal) 30%, var(--c-bg)) 26px, color-mix(in srgb, var(--c-primary) 14%, var(--c-bg)) 40px); border-color: var(--c-accent); box-shadow: inset 0 -90px 90px rgba(0,0,0,.6), 0 0 26px var(--c-accent); }
+.tpl-neon-nights .curtain-center { background: var(--c-bg); border: 1.5px solid var(--c-primary); border-radius: 20px; padding: 0 18px 12px; box-shadow: 0 0 26px var(--c-primary), inset 0 0 22px color-mix(in srgb, var(--c-primary) 30%, transparent); }
+.tpl-neon-nights .nn-disco-open { width: 190px; display: block; }
+.tpl-neon-nights .opener-curtain .opener-hint { color: #fff; font-style: normal; text-shadow: 0 0 10px var(--c-accent), 0 0 20px var(--c-accent); letter-spacing: .08em; }
+.tpl-neon-nights.mode-thumb .names { animation: none; }
+@keyframes nnGrid { from { background-position: 0 0, 0 0; } to { background-position: 0 0, 0 44px; } }
+@keyframes nnBeams { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes nnTile { 0%, 100% { opacity: .95; } 50% { opacity: .15; } }
+@keyframes nnStar { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.3); opacity: .3; } }
+@keyframes nnEq { from { transform: scaleY(.12); } to { transform: scaleY(1); } }
+@keyframes nnFlicker { 0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; } 20%, 24%, 55% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .tpl-neon-nights .nn-grid, .tpl-neon-nights .nn-beams, .tpl-neon-nights .nn-tile, .tpl-neon-nights .nn-star, .tpl-neon-nights .nn-eq i, .tpl-neon-nights .names { animation: none; } }

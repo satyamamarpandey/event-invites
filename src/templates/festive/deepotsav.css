@@ -1,0 +1,83 @@
+.tpl-deepotsav .muted { color: inherit; }
+.tpl-deepotsav a.pill-strong { color: var(--c-bg); }
+.tpl-deepotsav .dp-page { position: absolute; inset: 0; background:
+  radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--c-accent) 26%, transparent), transparent 55%),
+  radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--c-petal) 20%, transparent), transparent 50%),
+  radial-gradient(color-mix(in srgb, var(--c-primary) 50%, transparent) .8px, transparent 1.2px) 0 0 / 46px 46px,
+  radial-gradient(color-mix(in srgb, var(--c-primary) 30%, transparent) .7px, transparent 1.1px) 23px 17px / 46px 46px; }
+.tpl-deepotsav .dp-burst { position: absolute; width: 170px; height: 170px; opacity: 0; animation: dpBurst 5s ease-out infinite; }
+.tpl-deepotsav .dp-burst-1 { left: -40px; top: 12%; color: var(--c-petal); }
+.tpl-deepotsav .dp-burst-2 { right: -50px; top: 38%; color: var(--c-primary); animation-delay: 1.7s; width: 210px; height: 210px; }
+.tpl-deepotsav .dp-burst-3 { left: -30px; top: 66%; color: var(--c-accent); animation-delay: 3.3s; }
+
+.tpl-deepotsav .card { border-radius: 18px; border: 1px solid color-mix(in srgb, var(--c-primary) 55%, transparent);
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--c-petal) 16%, var(--c-surface)), var(--c-surface) 60%);
+  box-shadow: 0 24px 50px -20px #000, 0 0 40px -18px var(--c-accent); }
+.tpl-deepotsav .dp-lace { position: absolute; inset: 7px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--c-primary) 30%, transparent); }
+.tpl-deepotsav .dp-lace::before { content: ""; position: absolute; top: 5px; left: 12px; right: 12px; height: 7px;
+  background: radial-gradient(circle at 50% 0, var(--c-primary) 2.2px, transparent 2.8px) 0 0 / 16px 7px repeat-x; animation: dpTwinkle 2.4s ease-in-out infinite; }
+.tpl-deepotsav .dp-lace::after { content: ""; position: absolute; bottom: 5px; left: 12px; right: 12px; height: 7px;
+  background: radial-gradient(circle at 50% 100%, var(--c-primary) 2.2px, transparent 2.8px) 8px 0 / 16px 7px repeat-x; opacity: .6; }
+
+.tpl-deepotsav .dp-kandils { position: absolute; top: 7px; left: 0; width: 100%; height: 150px; overflow: visible; }
+.tpl-deepotsav .dp-kandils-sm { height: 100px; opacity: .9; }
+.tpl-deepotsav .dp-kandil { animation: dpSwing 5.5s ease-in-out infinite; }
+.tpl-deepotsav .dp-glow { animation: dpGlow 2.2s ease-in-out infinite; }
+.tpl-deepotsav .dp-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: dpFlicker 1.5s ease-in-out infinite; filter: drop-shadow(0 0 4px var(--c-primary)); }
+.tpl-deepotsav .dp-rangoli { position: absolute; }
+.tpl-deepotsav .dp-rangoli-c { width: 200px; height: 200px; opacity: .3; }
+.tpl-deepotsav .dp-rangoli-tl { left: -100px; top: -100px; animation: dpSpin 120s linear infinite; }
+.tpl-deepotsav .dp-rangoli-br { right: -100px; bottom: -100px; animation: dpSpin 120s linear infinite reverse; }
+.tpl-deepotsav .dp-rangoli-half { width: 260px; height: 260px; left: 50%; margin-left: -130px; bottom: -170px; opacity: .9; animation: dpSpin 100s linear infinite; }
+.tpl-deepotsav .card-blessing .card-inner, .tpl-deepotsav .card-closing .card-inner { padding-bottom: 124px; }
+
+/* hero */
+.tpl-deepotsav .card-hero .card-inner { padding: 124px 28px 112px; }
+.tpl-deepotsav .dp-rangoli-hero { width: 330px; height: 330px; left: 50%; margin-left: -165px; top: 26px; opacity: .15; animation: dpSpin 140s linear infinite; }
+.tpl-deepotsav .dp-diyas { position: absolute; left: 0; bottom: 12px; width: 100%; height: 76px; }
+.tpl-deepotsav .monogram-lg, .tpl-deepotsav .invite-logo-hero { display: none; }
+.tpl-deepotsav .hero-eyebrow { letter-spacing: .34em; font-size: 13px; color: var(--c-petal); filter: brightness(1.25); }
+.tpl-deepotsav .names { font-size: 54px; line-height: 1.1; text-shadow: 0 0 26px color-mix(in srgb, var(--c-accent) 75%, transparent), 0 2px 0 rgba(0,0,0,.4); }
+.tpl-deepotsav .names-group .name-1 { font-size: .88em; }
+.tpl-deepotsav .tagline { font-size: 30px; line-height: 1.15; color: var(--c-text); }
+.tpl-deepotsav .hero-venue { font-family: var(--f-heading); color: var(--c-primary); font-size: 20px; }
+.tpl-deepotsav { font-size: 18px; }
+
+/* details */
+.tpl-deepotsav .blessing-symbol { color: var(--c-primary); text-shadow: 0 0 26px var(--c-accent); }
+.tpl-deepotsav .h-section { font-size: 32px; text-shadow: 0 0 22px color-mix(in srgb, var(--c-accent) 60%, transparent); }
+.tpl-deepotsav .card-head .eyebrow { color: var(--c-petal); filter: brightness(1.25); }
+.tpl-deepotsav .pill { background: color-mix(in srgb, var(--c-primary) 10%, transparent); border-color: color-mix(in srgb, var(--c-primary) 70%, transparent); }
+.tpl-deepotsav .pill-strong { background: linear-gradient(120deg, var(--c-accent), var(--c-primary)); border-color: var(--c-primary); color: var(--c-bg); font-weight: 600; }
+.tpl-deepotsav .seg { border-color: var(--c-primary); }
+.tpl-deepotsav .seg button.on { background: var(--c-primary); color: var(--c-bg); font-weight: 600; }
+.tpl-deepotsav .cd-unit { border: 0; border-radius: 50% 50% 14px 14px; padding: 18px 0 10px; background: linear-gradient(180deg, color-mix(in srgb, var(--c-petal) 30%, transparent), color-mix(in srgb, var(--c-bg) 60%, transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-primary) 55%, transparent); }
+.tpl-deepotsav .cd-num { font-size: 30px; }
+.tpl-deepotsav .event { border-radius: 100px 100px 16px 16px; padding-top: 42px; border-color: color-mix(in srgb, var(--c-primary) 60%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--c-petal) 22%, var(--c-surface)), color-mix(in srgb, var(--c-bg) 60%, var(--c-surface))); }
+.tpl-deepotsav .event-day { color: var(--c-primary); }
+.tpl-deepotsav .dresscode { background: color-mix(in srgb, var(--c-bg) 70%, transparent); }
+.tpl-deepotsav .wish { background: color-mix(in srgb, var(--c-bg) 55%, var(--c-surface)); border-left-color: var(--c-primary); }
+.tpl-deepotsav .orn-divider.dp-div { width: 200px; height: 46px; margin: 0 auto; overflow: visible; }
+
+/* opener */
+.tpl-deepotsav .opener { background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--c-petal) 28%, var(--c-bg)), var(--c-bg) 70%); }
+.tpl-deepotsav .scroll-paper { background: linear-gradient(180deg, color-mix(in srgb, var(--c-petal) 18%, var(--c-surface)), var(--c-surface)); border-left: 1px solid var(--c-primary); border-right: 1px solid var(--c-primary); height: 190px; overflow: hidden; }
+.tpl-deepotsav .scroll-rod { background: linear-gradient(180deg, color-mix(in srgb, var(--c-primary) 60%, white), var(--c-primary) 45%, color-mix(in srgb, var(--c-accent) 70%, black)); }
+.tpl-deepotsav .scroll-rod::before, .tpl-deepotsav .scroll-rod::after { background: var(--c-accent); }
+.tpl-deepotsav .dp-open { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.tpl-deepotsav .dp-open-diya { width: 74px; height: 64px; overflow: visible; }
+.tpl-deepotsav .dp-open-eyebrow { font-family: var(--f-heading); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--c-accent); }
+.tpl-deepotsav .dp-open-name { font-family: var(--f-heading); font-size: 30px; color: var(--c-primary); }
+
+@keyframes dpSwing { 0%, 100% { transform: rotate(-3.5deg); } 50% { transform: rotate(3.5deg); } }
+@keyframes dpGlow { 50% { opacity: .1; } }
+@keyframes dpFlicker { 0%, 100% { transform: scale(1) rotate(-3deg); } 35% { transform: scale(.88, 1.12) rotate(3deg); } 70% { transform: scale(1.08, .92) rotate(-1deg); } }
+@keyframes dpSpin { to { transform: rotate(360deg); } }
+@keyframes dpTwinkle { 50% { opacity: .45; } }
+@keyframes dpBurst { 0% { transform: scale(.15); opacity: 0; } 12% { opacity: .9; } 55% { transform: scale(1); opacity: .5; } 80%, 100% { transform: scale(1.12) translateY(10px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .tpl-deepotsav .dp-kandil, .tpl-deepotsav .dp-glow, .tpl-deepotsav .dp-flame, .tpl-deepotsav .dp-rangoli, .tpl-deepotsav .dp-lace::before { animation: none; }
+  .tpl-deepotsav .dp-burst { animation: none; opacity: .3; }
+}
+.tpl-deepotsav .pill-date { white-space: nowrap; font-size: 16px; padding: 10px 16px; }
+.tpl-deepotsav .pill-date svg { flex: none; }

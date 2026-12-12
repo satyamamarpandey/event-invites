@@ -1,0 +1,90 @@
+/* Banarasi: purple silk + zari brocade. Scoped to .tpl-banarasi; colours come from palette variables. */
+.tpl-banarasi .bn-page { position: absolute; inset: 0; background:
+  repeating-linear-gradient(115deg, transparent 0 3px, color-mix(in srgb, var(--c-accent) 5%, transparent) 3px 4px),
+  radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--c-surface) 90%, transparent), transparent 60%),
+  radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--c-petal) 22%, transparent), transparent 55%); }
+
+.tpl-banarasi .card { border-radius: 3px; background:
+  linear-gradient(115deg, transparent 20%, color-mix(in srgb, var(--c-petal) 16%, transparent) 46%, transparent 72%),
+  repeating-linear-gradient(0deg, transparent 0 2px, color-mix(in srgb, black 10%, transparent) 2px 3px),
+  var(--c-surface);
+  box-shadow: 0 0 0 1px var(--c-accent), 0 0 0 4px var(--c-bg), 0 0 0 5px color-mix(in srgb, var(--c-accent) 55%, transparent), 0 26px 44px -20px rgba(0,0,0,.75); }
+.tpl-banarasi .card-inner { padding: 86px 26px 78px; }
+.tpl-banarasi .card-wide .card-inner { padding: 80px 16px 72px; }
+.tpl-banarasi .bn-buti { position: absolute; inset: 0; opacity: .13; }
+.tpl-banarasi .bn-band { position: absolute; left: 0; top: 0; transform: scale(.72); transform-origin: 0 0; width: 138.9%; max-width: none; }
+.tpl-banarasi .bn-band-b { top: auto; bottom: 0; transform: scale(.72, -.72); transform-origin: 0 100%; }
+.tpl-banarasi .bn-band-lg { transform: none; width: 100%; }
+.tpl-banarasi .bn-band-b.bn-band-lg { transform: scaleY(-1); }
+.tpl-banarasi .bn-sheen { position: absolute; inset: 0; background: linear-gradient(110deg, transparent 40%, color-mix(in srgb, var(--c-primary) 22%, transparent) 50%, transparent 60%); background-size: 300% 100%; animation: bnSheen 7s ease-in-out infinite; mix-blend-mode: screen; }
+.tpl-banarasi .bn-divider { width: 210px; display: block; margin: 8px auto; }
+
+.tpl-banarasi .eyebrow { font-family: var(--f-body); font-weight: 600; font-size: 12px; letter-spacing: .3em; }
+.tpl-banarasi .h-section, .tpl-banarasi .names, .tpl-banarasi .venue-name, .tpl-banarasi .blessing-text, .tpl-banarasi .names-sm, .tpl-banarasi .monogram {
+  background: linear-gradient(100deg, var(--c-accent) 0%, var(--c-primary) 28%, color-mix(in srgb, var(--c-primary) 55%, white) 50%, var(--c-primary) 72%, var(--c-accent) 100%);
+  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: bnFoil 6s linear infinite; }
+.tpl-banarasi .h-section { font-size: 24px; letter-spacing: .04em; line-height: 1.3; }
+.tpl-banarasi .h-item { font-size: 19px; }
+.tpl-banarasi .venue-name { font-size: 26px; }
+.tpl-banarasi .blessing-symbol { font-size: 58px; text-shadow: 0 0 22px color-mix(in srgb, var(--c-accent) 60%, transparent); }
+.tpl-banarasi .blessing-text { font-size: 19px; }
+.tpl-banarasi.invite { font-size: 18px; }
+
+/* hero: the pallu */
+.tpl-banarasi .card-hero .card-inner { padding: 112px 22px 104px; }
+.tpl-banarasi .card-hero::before { content: ""; position: absolute; inset: 62px 10px; border: 1px solid color-mix(in srgb, var(--c-accent) 70%, transparent); box-shadow: inset 0 0 0 3px var(--c-surface), inset 0 0 0 4px color-mix(in srgb, var(--c-accent) 40%, transparent); pointer-events: none; }
+.tpl-banarasi .bn-chakra { position: absolute; width: 124%; left: -12%; top: 50%; transform: translateY(-50%); opacity: .2; animation: bnTurn 140s linear infinite; }
+.tpl-banarasi .monogram-lg { font-size: 26px; margin: 0; }
+.tpl-banarasi .names { font-size: 40px; line-height: 1.12; margin: 8px 0; filter: drop-shadow(0 2px 6px rgba(0,0,0,.45)); }
+.tpl-banarasi .names .and { font-family: var(--f-script); font-size: 34px; letter-spacing: 0; text-transform: none; margin: 2px 0; -webkit-text-fill-color: var(--c-petal); color: var(--c-petal); filter: brightness(1.25); }
+.tpl-banarasi.invite .tagline { font-size: 26px; color: var(--c-primary); }
+.tpl-banarasi .hero-venue { font-family: var(--f-heading); font-size: 15px; letter-spacing: .08em; color: var(--c-primary); }
+.tpl-banarasi .card-hero.in-view .hero > * { animation: bnRise 1s both; }
+.tpl-banarasi .card-hero.in-view .hero > .names { animation: bnRise 1s .25s both, bnFoil 6s linear infinite; }
+.tpl-banarasi .card-hero.in-view .hero > :nth-child(n+4) { animation-delay: .5s; }
+.tpl-banarasi.mode-thumb .hero > * { animation: none !important; }
+
+.tpl-banarasi .pill { border-radius: 2px; background: color-mix(in srgb, var(--c-bg) 55%, transparent); border-color: var(--c-accent); font-size: 16px; }
+.tpl-banarasi .pill-date { padding: 10px 12px; white-space: nowrap; font-size: 15.5px; }
+.tpl-banarasi .pill-strong { background: linear-gradient(180deg, var(--c-primary), var(--c-accent)); color: var(--c-bg); font-weight: 600; border-color: var(--c-primary); }
+.tpl-banarasi .pill-ghost { background: transparent; }
+.tpl-banarasi .cd-unit { border-radius: 2px; border: 1px solid var(--c-accent); background: color-mix(in srgb, var(--c-bg) 60%, transparent); box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4px color-mix(in srgb, var(--c-accent) 40%, transparent); padding: 14px 0; }
+.tpl-banarasi .cd-num { font-size: 24px; }
+.tpl-banarasi .cd-label { color: var(--c-accent); opacity: 1; font-size: 10px; }
+.tpl-banarasi .event { border-radius: 2px; border: 1px solid var(--c-accent); background: color-mix(in srgb, var(--c-bg) 60%, transparent); box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5px color-mix(in srgb, var(--c-accent) 35%, transparent); }
+.tpl-banarasi .event-day { color: var(--c-primary); font-size: 22px; }
+.tpl-banarasi .dresscode .eyebrow { letter-spacing: .12em; font-size: 11px; }
+.tpl-banarasi .elder { font-size: 15px; }
+.tpl-banarasi .muted { opacity: .86; }
+.tpl-banarasi .dresscode { background: color-mix(in srgb, var(--c-surface) 70%, transparent); }
+.tpl-banarasi .story li::before { border-radius: 0; transform: rotate(45deg); background: var(--c-primary); box-shadow: 0 0 10px var(--c-accent); }
+.tpl-banarasi .field, .tpl-banarasi .seg, .tpl-banarasi .dropzone, .tpl-banarasi .cal-menu { border-radius: 2px; }
+.tpl-banarasi .wish { background: color-mix(in srgb, var(--c-bg) 55%, transparent); }
+.tpl-banarasi .faq summary { font-family: var(--f-body); font-size: 19px; font-weight: 600; }
+.tpl-banarasi .seg button.on { background: linear-gradient(180deg, var(--c-primary), var(--c-accent)); color: var(--c-bg); }
+
+/* opener: brocade drapes */
+.tpl-banarasi .curtain-l, .tpl-banarasi .curtain-r { background:
+  repeating-linear-gradient(90deg, color-mix(in srgb, var(--c-accent) 26%, transparent) 0 1px, transparent 1px 48px),
+  repeating-linear-gradient(90deg, color-mix(in srgb, var(--c-surface) 82%, black) 0 24px, color-mix(in srgb, var(--c-surface) 88%, var(--c-petal)) 24px 48px);
+  border-color: var(--c-primary); border-width: 0; }
+.tpl-banarasi .curtain-l::after, .tpl-banarasi .curtain-r::after { content: ""; position: absolute; top: 0; bottom: 0; width: 22px; background:
+  repeating-linear-gradient(0deg, transparent 0 10px, var(--c-surface) 10px 12px, transparent 12px 22px),
+  linear-gradient(90deg, var(--c-accent), var(--c-primary), var(--c-accent)); box-shadow: 0 0 18px rgba(0,0,0,.5); }
+.tpl-banarasi .curtain-l::after { right: 0; } .tpl-banarasi .curtain-r::after { left: 0; }
+.tpl-banarasi .curtain-center { border-radius: 2px; padding: 30px 30px 20px; box-shadow: 0 0 0 4px var(--c-surface), 0 0 0 5px var(--c-accent), 0 20px 50px rgba(0,0,0,.6); }
+.tpl-banarasi .bn-open { text-align: center; }
+.tpl-banarasi .bn-open .monogram { font-size: 34px; }
+.tpl-banarasi .bn-open .bn-divider { width: 150px; }
+.tpl-banarasi .opener-curtain .opener-hint, .tpl-banarasi .opener-curtain .opener-guest { color: var(--c-text); }
+
+.tpl-banarasi .muted { color: inherit; }
+.tpl-banarasi .dresscode .eyebrow { letter-spacing: .1em; font-size: 10px; white-space: nowrap; }
+.tpl-banarasi .invite-logo-hero { width: 150px; }
+@keyframes bnSheen { 0%, 100% { background-position: 120% 0; } 50% { background-position: -20% 0; } }
+@keyframes bnFoil { to { background-position: -220% 0; } }
+@keyframes bnTurn { to { transform: translateY(-50%) rotate(360deg); } }
+@keyframes bnRise { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) {
+  .tpl-banarasi .bn-sheen, .tpl-banarasi .bn-chakra, .tpl-banarasi .h-section, .tpl-banarasi .names, .tpl-banarasi .venue-name, .tpl-banarasi .blessing-text, .tpl-banarasi .names-sm, .tpl-banarasi .monogram, .tpl-banarasi .card-hero.in-view .hero > *, .tpl-banarasi .card-hero.in-view .hero > .names { animation: none; }
+}

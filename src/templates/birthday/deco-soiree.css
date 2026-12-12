@@ -1,0 +1,64 @@
+.tpl-deco-soiree .ds-page { position: absolute; inset: 0; background:
+  radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--c-petal) 20%, transparent), transparent 55%),
+  radial-gradient(circle at 50% 100%, transparent 19px, color-mix(in srgb, var(--c-petal) 22%, transparent) 20px, transparent 21px) 0 0 / 40px 20px,
+  radial-gradient(circle at 50% 100%, transparent 19px, color-mix(in srgb, var(--c-petal) 22%, transparent) 20px, transparent 21px) 20px 10px / 40px 20px; }
+.tpl-deco-soiree .invite-footer-credit, .tpl-deco-soiree .guest-greeting { color: var(--c-surface); }
+.tpl-deco-soiree .card { border-radius: 3px; box-shadow: 0 0 0 1px var(--c-petal), 0 0 0 5px var(--c-bg), 0 0 0 6px color-mix(in srgb, var(--c-petal) 60%, transparent), 0 26px 40px -18px #000; margin: 0 6px; }
+.tpl-deco-soiree .card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: repeating-linear-gradient(90deg, var(--c-accent) 0 10px, var(--c-primary) 10px 20px); opacity: .9; }
+.tpl-deco-soiree .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: repeating-linear-gradient(90deg, var(--c-accent) 0 10px, var(--c-primary) 10px 20px); opacity: .9; z-index: 1; }
+.tpl-deco-soiree .ds-step { position: absolute; width: 46px; height: 46px; }
+.tpl-deco-soiree .ds-tl { top: 14px; left: 9px; }
+.tpl-deco-soiree .ds-tr { top: 14px; right: 9px; transform: scaleX(-1); }
+.tpl-deco-soiree .ds-bl { bottom: 14px; left: 9px; transform: scaleY(-1); }
+.tpl-deco-soiree .ds-br { bottom: 14px; right: 9px; transform: scale(-1); }
+.tpl-deco-soiree .ds-fan-hero { position: absolute; top: 36px; left: 50%; width: 272px; margin-left: -136px; }
+.tpl-deco-soiree .ds-ray { animation: dsRay 3.2s ease-in-out infinite; }
+.tpl-deco-soiree .ds-coupe { color: var(--c-petal); }
+.tpl-deco-soiree .ds-coupe-hero { position: absolute; top: 118px; left: 50%; width: 46px; margin-left: -23px; }
+.tpl-deco-soiree .ds-fizz { animation: dsFizz 2.4s ease-in infinite; }
+.tpl-deco-soiree.hero-framed .card-hero .card-inner { margin: 18px 13px; padding: 172px 16px 40px; border-radius: 0; border: 1px solid var(--c-accent); box-shadow: inset 0 0 0 4px var(--c-surface), inset 0 0 0 5px color-mix(in srgb, var(--c-accent) 55%, transparent); }
+.tpl-deco-soiree .hero .monogram-lg, .tpl-deco-soiree .hero .invite-logo-hero { display: none; }
+.tpl-deco-soiree .eyebrow { font-family: var(--f-body); letter-spacing: .36em; font-size: 11px; }
+.tpl-deco-soiree .names { font-size: 68px; text-transform: uppercase; letter-spacing: .12em; line-height: 1; padding: 14px 0 10px .12em; margin: 8px 0; width: 100%; overflow-wrap: anywhere;
+  border-top: 1px solid var(--c-accent); border-bottom: 1px solid var(--c-accent); box-shadow: 0 -4px 0 var(--c-surface), 0 -5px 0 color-mix(in srgb, var(--c-accent) 55%, transparent), 0 4px 0 var(--c-surface), 0 5px 0 color-mix(in srgb, var(--c-accent) 55%, transparent); }
+.tpl-deco-soiree .tagline { font-size: 38px; color: var(--c-accent); margin-top: 6px; }
+.tpl-deco-soiree .subtitle { letter-spacing: .04em; }
+.tpl-deco-soiree .italic { font-style: normal; }
+.tpl-deco-soiree .h-section { text-transform: uppercase; letter-spacing: .16em; font-size: 28px; }
+.tpl-deco-soiree .h-item { letter-spacing: .08em; text-transform: uppercase; font-size: 21px; }
+.tpl-deco-soiree .pill { border-radius: 0; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; padding: 12px 18px; clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%); border: 0; background: color-mix(in srgb, var(--c-accent) 22%, var(--c-surface)); }
+.tpl-deco-soiree .pill-date { background: var(--c-primary); color: var(--c-surface); font-size: 12px; white-space: nowrap; letter-spacing: .06em; padding: 12px 16px; }
+.tpl-deco-soiree .pill-strong { background: var(--c-primary); color: var(--c-petal); }
+.tpl-deco-soiree .hero-venue { font-family: var(--f-heading); color: var(--c-primary); font-size: 24px; letter-spacing: .08em; }
+.tpl-deco-soiree .ds-rule { width: 210px; height: 22px; display: block; margin: 4px auto; }
+.tpl-deco-soiree .card:not(.card-hero) .card-inner { padding-left: 30px; padding-right: 30px; }
+.tpl-deco-soiree .card-wide:not(.card-hero) .card-inner { padding-left: 16px; padding-right: 16px; }
+.tpl-deco-soiree .cd-unit { border: 0; border-radius: 0; background: var(--c-primary); padding: 16px 0 12px; clip-path: polygon(50% 0, 100% 12%, 100% 100%, 0 100%, 0 12%); }
+.tpl-deco-soiree .cd-num { color: var(--c-petal); font-size: 34px; }
+.tpl-deco-soiree .cd-label { color: var(--c-surface); opacity: .85; font-size: 9px; }
+.tpl-deco-soiree .event { border-radius: 0; border: 1px solid var(--c-petal); background: var(--c-primary); color: var(--c-surface); box-shadow: inset 0 0 0 5px var(--c-primary), inset 0 0 0 6px color-mix(in srgb, var(--c-petal) 55%, transparent); padding: 30px 18px; flex-basis: 84%; }
+.tpl-deco-soiree .event .h-item, .tpl-deco-soiree .event .event-day, .tpl-deco-soiree .event .link { color: var(--c-petal); }
+.tpl-deco-soiree .event-day { font-size: 32px; letter-spacing: .08em; text-transform: uppercase; }
+.tpl-deco-soiree .event .dresscode { color: var(--c-text); border-radius: 0; }
+.tpl-deco-soiree .field { border-radius: 0; }
+.tpl-deco-soiree .seg { border-radius: 0; }
+.tpl-deco-soiree .seg button { font-size: 13px; letter-spacing: .04em; }
+.tpl-deco-soiree .wish { border-radius: 0; }
+.tpl-deco-soiree .dropzone, .tpl-deco-soiree .map, .tpl-deco-soiree .rsvp-done { border-radius: 0; }
+.tpl-deco-soiree .faq summary { letter-spacing: .06em; }
+.tpl-deco-soiree .venue-name { letter-spacing: .08em; text-transform: uppercase; font-size: 28px; }
+.tpl-deco-soiree .names-sm { font-family: var(--f-script); font-size: 46px; color: var(--c-accent); }
+.tpl-deco-soiree .opener { background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--c-primary) 70%, var(--c-petal)) 0%, var(--c-bg) 62%); color: var(--c-surface); }
+.tpl-deco-soiree .ds-open { position: relative; width: 250px; margin: 0 auto 6px; }
+.tpl-deco-soiree .ds-open .ds-fan { width: 100%; display: block; }
+.tpl-deco-soiree .ds-open .ds-fan path:last-of-type, .tpl-deco-soiree .ds-open .ds-fan path[fill] { fill: var(--c-bg); }
+.tpl-deco-soiree .ds-open .ds-coupe { position: absolute; left: 50%; bottom: 0; width: 46px; margin-left: -23px; }
+.tpl-deco-soiree .opener .ds-rule { margin-top: 12px; }
+.tpl-deco-soiree .opener-hint { letter-spacing: .2em; text-transform: uppercase; font-style: normal; font-size: 12px; color: var(--c-petal); }
+.tpl-deco-soiree.mode-thumb.hero-framed .card-hero .card-inner { padding-top: 166px; }
+.tpl-deco-soiree .muted { color: inherit; }
+.tpl-deco-soiree .event .muted { opacity: .9; }
+.tpl-deco-soiree .wish { background: color-mix(in srgb, var(--c-accent) 12%, var(--c-surface)); }
+@keyframes dsRay { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+@keyframes dsFizz { 0% { transform: translateY(8px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-9px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tpl-deco-soiree .ds-ray, .tpl-deco-soiree .ds-fizz { animation: none; } }

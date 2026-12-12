@@ -1,0 +1,70 @@
+/* Nikah Noor: all rules scoped to .tpl-nikah-noor; colours come from the palette variables. */
+.tpl-nikah-noor .nn-page { position: absolute; inset: 0; background:
+  radial-gradient(ellipse at 50% -10%, color-mix(in srgb, var(--c-accent) 26%, transparent), transparent 55%),
+  radial-gradient(ellipse at 50% 110%, color-mix(in srgb, var(--c-surface) 90%, transparent), transparent 60%); }
+.tpl-nikah-noor .nn-lattice { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .26; }
+
+.tpl-nikah-noor .card { border: 1px solid color-mix(in srgb, var(--c-accent) 55%, transparent); border-radius: 6px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c-surface) 90%, white) 0%, var(--c-surface) 30%, color-mix(in srgb, var(--c-surface) 86%, black) 100%);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .7), inset 0 0 60px color-mix(in srgb, var(--c-bg) 50%, transparent); }
+.tpl-nikah-noor .card::after { content: ""; position: absolute; inset: 7px; border: 1px solid color-mix(in srgb, var(--c-accent) 40%, transparent); border-radius: 3px; pointer-events: none; }
+
+.tpl-nikah-noor .nn-corner { position: absolute; width: 50px; height: 50px; }
+.tpl-nikah-noor .nn-c1 { top: 0; left: 0; }
+.tpl-nikah-noor .nn-c2 { top: 0; right: 0; transform: scaleX(-1); }
+.tpl-nikah-noor .nn-c3 { bottom: 0; left: 0; transform: scaleY(-1); }
+.tpl-nikah-noor .nn-c4 { bottom: 0; right: 0; transform: scale(-1); }
+.tpl-nikah-noor .nn-rosette { position: absolute; width: 260px; height: 260px; left: 50%; top: -150px; margin-left: -130px; opacity: .3; animation: nnSpin 120s linear infinite; }
+.tpl-nikah-noor .nn-band { position: absolute; left: 0; top: 0; width: 100%; height: 120px; opacity: .3;
+  -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+.tpl-nikah-noor .nn-band-hero { height: 100%; opacity: .38;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 55%, transparent 46%, #000 90%); mask-image: radial-gradient(ellipse at 50% 55%, transparent 46%, #000 90%); }
+
+/* hero: mihrab arch */
+.tpl-nikah-noor.hero-arch .card-hero .card-inner { margin: 18px; padding: 176px 16px 40px; border: 0; border-radius: 180px 180px 4px 4px; }
+.tpl-nikah-noor .nn-arch { position: absolute; inset: 18px; border: 1.5px solid var(--c-accent); border-radius: 180px 180px 4px 4px;
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--c-accent) 22%, transparent), transparent 60%), color-mix(in srgb, var(--c-bg) 55%, var(--c-surface));
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--c-bg) 55%, var(--c-surface)), 0 0 0 6px color-mix(in srgb, var(--c-accent) 55%, transparent); }
+.tpl-nikah-noor .nn-crown { position: absolute; z-index: 2; top: 56px; left: 50%; width: 250px; margin-left: -125px; text-align: center; }
+.tpl-nikah-noor .nn-crescent { width: 44px; height: 44px; display: block; margin: 0 auto; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--c-accent) 70%, transparent)); animation: nnFloat 6s ease-in-out infinite; }
+.tpl-nikah-noor .nn-bismillah { margin: 8px 0 0; font-family: "Amiri", "Scheherazade New", "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", serif; font-size: 25px; line-height: 1.5; color: var(--c-primary); }
+.tpl-nikah-noor .nn-bismillah-en { margin: 2px auto 0; max-width: 200px; font-style: italic; font-size: 12.5px; line-height: 1.3; color: var(--c-text); opacity: .75; }
+.tpl-nikah-noor .nn-lantern { position: absolute; z-index: 2; top: 0; width: 30px; height: 112px; transform-origin: top center; animation: nnSway 5s ease-in-out infinite; }
+.tpl-nikah-noor .nn-lantern-l { left: 10px; }
+.tpl-nikah-noor .nn-lantern-r { right: 10px; height: 96px; width: 26px; }
+.tpl-nikah-noor .nn-glow { opacity: .4; filter: blur(5px); animation: nnFlicker 2.8s ease-in-out infinite; }
+
+.tpl-nikah-noor .monogram-lg { font-size: 30px; letter-spacing: .14em; margin: 0; }
+.tpl-nikah-noor .names { font-size: 50px; text-shadow: 0 2px 18px color-mix(in srgb, var(--c-accent) 45%, transparent); }
+.tpl-nikah-noor .names .and { font-family: var(--f-script); font-size: 30px; letter-spacing: 0; text-transform: none; margin: 2px 0; }
+.tpl-nikah-noor .tagline { color: var(--c-primary); }
+.tpl-nikah-noor .h-section { letter-spacing: .06em; }
+.tpl-nikah-noor .nn-divider { width: 200px; height: 22px; }
+
+.tpl-nikah-noor .pill { border-radius: 4px; }
+.tpl-nikah-noor .pill-strong { background: linear-gradient(135deg, var(--c-primary), var(--c-accent)); color: var(--c-bg); border-color: var(--c-accent); }
+.tpl-nikah-noor .cd-unit { border-radius: 60px 60px 4px 4px; padding: 18px 0 10px; background: color-mix(in srgb, var(--c-bg) 45%, transparent); border-color: color-mix(in srgb, var(--c-accent) 60%, transparent); }
+.tpl-nikah-noor .event { border-radius: 90px 90px 4px 4px; padding-top: 40px; background: color-mix(in srgb, var(--c-bg) 50%, var(--c-surface)); border-color: color-mix(in srgb, var(--c-accent) 60%, transparent); }
+.tpl-nikah-noor .dresscode { background: color-mix(in srgb, var(--c-surface) 80%, white); }
+.tpl-nikah-noor .field, .tpl-nikah-noor .seg, .tpl-nikah-noor .wish, .tpl-nikah-noor .map, .tpl-nikah-noor .dropzone { border-radius: 4px; }
+
+/* opener: emerald drapes with a gold hem */
+.tpl-nikah-noor .curtain-l, .tpl-nikah-noor .curtain-r { background:
+  linear-gradient(180deg, transparent 0 calc(100% - 46px), color-mix(in srgb, var(--c-accent) 70%, transparent) calc(100% - 46px) calc(100% - 44px), transparent calc(100% - 44px) calc(100% - 38px), color-mix(in srgb, var(--c-accent) 70%, transparent) calc(100% - 38px) calc(100% - 30px), transparent calc(100% - 30px)),
+  repeating-linear-gradient(90deg, color-mix(in srgb, var(--c-surface) 72%, black) 0 14px, var(--c-surface) 14px 30px, color-mix(in srgb, var(--c-surface) 88%, white) 30px 38px); }
+.tpl-nikah-noor .curtain-center { background: var(--c-bg); border-radius: 110px 110px 4px 4px; padding: 44px 30px 22px; box-shadow: 0 0 0 5px var(--c-bg), 0 0 0 6px var(--c-accent), 0 20px 50px rgba(0, 0, 0, .5); }
+.tpl-nikah-noor .nn-opener { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.tpl-nikah-noor .nn-opener .monogram { font-size: 40px; }
+.tpl-nikah-noor .nn-opener .nn-divider { width: 150px; }
+.tpl-nikah-noor .opener-curtain .opener-hint, .tpl-nikah-noor .opener-curtain .opener-guest { color: var(--c-primary); text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
+
+.tpl-nikah-noor.mode-thumb .nn-lantern { display: none; }
+
+@keyframes nnSpin { to { transform: rotate(360deg); } }
+@keyframes nnSway { 0%, 100% { transform: rotate(-3.5deg); } 50% { transform: rotate(3.5deg); } }
+@keyframes nnFlicker { 0%, 100% { opacity: .32; } 40% { opacity: .6; } 60% { opacity: .42; } }
+@keyframes nnFloat { 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .tpl-nikah-noor .nn-rosette, .tpl-nikah-noor .nn-lantern, .tpl-nikah-noor .nn-glow, .tpl-nikah-noor .nn-crescent { animation: none; }
+}
+.tpl-nikah-noor .muted { color: var(--c-text); }

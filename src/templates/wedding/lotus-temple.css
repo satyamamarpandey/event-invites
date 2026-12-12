@@ -1,0 +1,81 @@
+/* Lotus Temple: marble ivory, line-art lotus, diya glow. Scoped to .tpl-lotus-temple; colours from palette variables. */
+.tpl-lotus-temple .lt-page { position: absolute; inset: 0; background:
+  radial-gradient(ellipse 80% 40% at 50% 0%, color-mix(in srgb, var(--c-petal) 40%, transparent), transparent),
+  radial-gradient(ellipse 70% 40% at 50% 100%, color-mix(in srgb, var(--c-primary) 16%, transparent), transparent),
+  linear-gradient(115deg, transparent 30%, color-mix(in srgb, var(--c-surface) 60%, transparent) 46%, transparent 52%, transparent 70%, color-mix(in srgb, var(--c-surface) 45%, transparent) 78%, transparent 84%); }
+.tpl-lotus-temple .muted { color: inherit; }
+.tpl-lotus-temple.invite { font-size: 15.5px; font-weight: 300; letter-spacing: .01em; }
+
+.tpl-lotus-temple .card { border-radius: 20px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-primary) 22%, transparent), 0 30px 50px -30px color-mix(in srgb, var(--c-primary) 60%, transparent); }
+.tpl-lotus-temple .card::after { content: ""; position: absolute; inset: 10px; border: 1px solid color-mix(in srgb, var(--c-primary) 30%, transparent); border-radius: 12px; pointer-events: none; }
+.tpl-lotus-temple .card-inner { padding-top: 98px; }
+.tpl-lotus-temple .card-wide .card-inner { padding-top: 92px; }
+.tpl-lotus-temple .lt-crest { position: absolute; top: 26px; left: 50%; width: 86px; margin-left: -43px; }
+.tpl-lotus-temple .lt-ripples { position: absolute; left: 0; bottom: 0; width: 100%; height: 56px; }
+.tpl-lotus-temple .lt-divider { width: 200px; display: block; margin: 4px auto; }
+
+.tpl-lotus-temple .eyebrow { font-family: var(--f-body); font-size: 10.5px; letter-spacing: .36em; font-weight: 400; }
+.tpl-lotus-temple .h-section { font-size: 36px; font-weight: 500; font-style: italic; letter-spacing: 0; }
+.tpl-lotus-temple .h-item { font-size: 25px; font-weight: 500; }
+.tpl-lotus-temple .blessing-symbol { color: var(--c-primary); font-size: 50px; }
+.tpl-lotus-temple .blessing-text { font-size: 25px; font-style: italic; }
+.tpl-lotus-temple .card-blessing .lt-crest { display: none; }
+.tpl-lotus-temple .card-blessing .card-inner { padding-top: 56px; }
+
+/* hero */
+.tpl-lotus-temple .card-hero { background: radial-gradient(circle at 50% 236px, color-mix(in srgb, var(--c-petal) 34%, var(--c-surface)), var(--c-surface) 190px); }
+.tpl-lotus-temple .card-hero .card-inner { padding: 86px 22px 184px; }
+.tpl-lotus-temple .lt-halo { position: absolute; left: 50%; top: 236px; width: 440px; height: 440px; margin: -220px 0 0 -220px; opacity: .3; animation: ltTurn 160s linear infinite; }
+.tpl-lotus-temple .lt-pond { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; display: flex; align-items: flex-end; justify-content: center; gap: 14px; padding-bottom: 30px; }
+.tpl-lotus-temple .lt-lotus-hero { width: 150px; position: relative; animation: ltFloat 6s ease-in-out infinite; }
+.tpl-lotus-temple .lt-diya { width: 46px; position: relative; margin-bottom: 4px; }
+.tpl-lotus-temple .lt-glow { filter: blur(6px); opacity: .7; animation: ltGlow 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.tpl-lotus-temple .lt-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: ltFlick 1.3s ease-in-out infinite; }
+.tpl-lotus-temple .monogram-lg { font-size: 22px; letter-spacing: .3em; padding-left: .3em; font-weight: 500; margin: 0; }
+.tpl-lotus-temple .names { font-size: 58px; font-weight: 500; font-style: italic; line-height: 1; margin: 4px 0; }
+.tpl-lotus-temple .names .and { font-family: var(--f-body); font-style: normal; font-size: 11px; letter-spacing: .4em; margin: 10px 0 8px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+.tpl-lotus-temple .names .and::before, .tpl-lotus-temple .names .and::after { content: ""; width: 44px; height: 1px; background: color-mix(in srgb, var(--c-accent) 70%, transparent); }
+.tpl-lotus-temple.invite .tagline { font-size: 38px; line-height: 1; color: var(--c-accent); }
+.tpl-lotus-temple .hero-venue { font-family: var(--f-heading); font-style: italic; font-size: 23px; color: var(--c-primary); }
+.tpl-lotus-temple .card-hero.in-view .hero > * { animation: ltRise 1.2s both; }
+.tpl-lotus-temple .card-hero.in-view .hero > :nth-child(3) { animation-delay: .25s; }
+.tpl-lotus-temple .card-hero.in-view .hero > :nth-child(n+4) { animation-delay: .5s; }
+.tpl-lotus-temple.mode-thumb .hero > * { animation: none !important; }
+
+.tpl-lotus-temple .pill { border-color: color-mix(in srgb, var(--c-primary) 55%, transparent); background: transparent; font-size: 14px; letter-spacing: .04em; padding: 11px 22px 9px; }
+.tpl-lotus-temple .pill-date { white-space: nowrap; padding: 11px 14px 9px; font-size: 13.5px; background: color-mix(in srgb, var(--c-petal) 22%, var(--c-surface)); }
+.tpl-lotus-temple .pill-strong { background: var(--c-primary); color: var(--c-surface); }
+.tpl-lotus-temple .cd-unit { border: 0; border-radius: 0; position: relative; padding: 6px 0; }
+.tpl-lotus-temple .cd-unit + .cd-unit::before { content: ""; position: absolute; left: -4px; top: 18%; bottom: 18%; width: 1px; background: color-mix(in srgb, var(--c-accent) 60%, transparent); }
+.tpl-lotus-temple .cd-num { font-size: 42px; font-weight: 500; line-height: 1.1; }
+.tpl-lotus-temple .cd-label { font-size: 9.5px; letter-spacing: .22em; }
+.tpl-lotus-temple .event { border-radius: 110px 110px 14px 14px; padding-top: 40px; border: 1px solid color-mix(in srgb, var(--c-primary) 35%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--c-petal) 26%, var(--c-surface)), var(--c-surface) 50%); }
+.tpl-lotus-temple .event-day { color: var(--c-primary); font-size: 30px; font-weight: 500; }
+.tpl-lotus-temple .story { border-left-color: color-mix(in srgb, var(--c-primary) 40%, transparent); }
+.tpl-lotus-temple .story li::before { background: var(--c-surface); border: 1px solid var(--c-accent); box-shadow: inset 0 0 0 2px var(--c-surface), inset 0 0 0 6px var(--c-petal); }
+.tpl-lotus-temple .field { border-color: color-mix(in srgb, var(--c-primary) 35%, transparent); border-radius: 12px; font-weight: 300; }
+.tpl-lotus-temple .wish { border-left-color: var(--c-petal); background: color-mix(in srgb, var(--c-petal) 14%, var(--c-surface)); }
+.tpl-lotus-temple .faq summary { font-size: 21px; font-weight: 500; }
+.tpl-lotus-temple .names-sm { font-size: 34px; font-style: italic; font-weight: 500; }
+.tpl-lotus-temple .venue-name { font-style: italic; font-weight: 500; font-size: 36px; }
+.tpl-lotus-temple .elder { font-size: 20px; font-weight: 500; }
+
+/* opener */
+.tpl-lotus-temple .opener { background: radial-gradient(circle at 50% 44%, var(--c-surface), color-mix(in srgb, var(--c-petal) 40%, var(--c-bg)) 46%, var(--c-bg) 80%); }
+.tpl-lotus-temple .lt-open { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.tpl-lotus-temple .lt-open-lotus { width: 220px; overflow: visible; filter: drop-shadow(0 0 26px color-mix(in srgb, var(--c-petal) 90%, transparent)); }
+.tpl-lotus-temple .lt-bloom { animation: ltBloom 1.8s cubic-bezier(.3,.8,.3,1) both; }
+.tpl-lotus-temple .lt-open .monogram { font-size: 40px; font-style: italic; font-weight: 500; letter-spacing: .1em; }
+.tpl-lotus-temple .opener.is-opening .lt-open { transform: scale(1.25); opacity: 0; transition: transform .5s ease, opacity .45s ease; }
+
+.tpl-lotus-temple .dresscode .eyebrow { letter-spacing: .1em; font-size: 10px; white-space: nowrap; }
+.tpl-lotus-temple .invite-logo-hero { width: 120px; }
+@keyframes ltTurn { to { transform: rotate(360deg); } }
+@keyframes ltFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes ltGlow { 0%, 100% { opacity: .5; transform: scale(.9); } 50% { opacity: .9; transform: scale(1.15); } }
+@keyframes ltFlick { 0%, 100% { transform: scale(1) rotate(-3deg); } 50% { transform: scale(1.1, .92) rotate(4deg); } }
+@keyframes ltBloom { from { transform: rotate(0deg) scale(.55); opacity: 0; } }
+@keyframes ltRise { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) {
+  .tpl-lotus-temple .lt-halo, .tpl-lotus-temple .lt-lotus-hero, .tpl-lotus-temple .lt-glow, .tpl-lotus-temple .lt-flame, .tpl-lotus-temple .lt-bloom, .tpl-lotus-temple .card-hero.in-view .hero > * { animation: none; }
+}

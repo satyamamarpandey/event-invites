@@ -1,3 +1,4 @@
+import { logoParts, logoSvg } from "../shared/logo";
 import { Hono, type Context } from "hono";
 import { getCookie, setCookie, deleteCookie } from "hono/cookie";
 import type { Env } from "./env";
@@ -542,8 +543,19 @@ app.get("/i/:slug", async (c) => {
   ].join("");
   return new HTMLRewriter()
     .on("title", { element: (e) => void e.setInnerContent(title) })
+    .on('link[rel="icon"]', { element: (e) => void e.setAttribute("href", `/i/${inv.slug}/logo.svg`).setAttribute("type", "image/svg+xml") })
     .on("head", { element: (e) => void e.append(tags, { html: true }) })
     .transform(new Response(page.body, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } }));
+});
+
+/** The invite's personalised logo as its browser-tab icon (paid invites only; others get the site icon). */
+app.get("/i/:slug/logo.svg", async (c) => {
+  const inv = await c.env.DB.prepare("SELECT * FROM invites WHERE slug = ?").bind(c.req.param("slug")).first<InviteRow>();
+  if (!inv || !inv.paid) return c.redirect("/favicon.svg", 302);
+  const d = parseData(inv);
+  const style = d.logo?.style && d.logo.style !== "auto" && d.logo.style !== "text" ? d.logo.style : "botanical";
+  const svg = logoSvg({ ...logoParts(d), style, ink: d.palette.primary, accent: d.palette.accent, bg: d.palette.surface, heading: `"${d.headingFont}", Georgia, serif`, script: "cursive", font: `"${d.logo?.font || "Playfair Display"}", Didot, Georgia, serif`, background: true, uid: "fav" });
+  return new Response(svg, { headers: { "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
 });
 
 app.all("/api/*", (c) => err(c, "Not found", 404));

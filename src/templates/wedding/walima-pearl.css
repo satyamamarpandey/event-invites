@@ -1,0 +1,51 @@
+/* Walima Pearl: all rules scoped to .tpl-walima-pearl; colours come from the palette variables. */
+.tpl-walima-pearl .wp-page { position: absolute; inset: 0; background:
+  radial-gradient(ellipse at 15% 0%, color-mix(in srgb, var(--c-surface) 85%, transparent), transparent 50%),
+  radial-gradient(ellipse at 90% 100%, color-mix(in srgb, var(--c-petal) 60%, transparent), transparent 55%); }
+.tpl-walima-pearl .wp-jali { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .28; }
+.tpl-walima-pearl .muted { color: var(--c-text); }
+
+.tpl-walima-pearl .card { border-radius: 20px; border: 1px solid color-mix(in srgb, var(--c-accent) 35%, transparent);
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--c-petal) 30%, var(--c-surface)), var(--c-surface) 60%);
+  box-shadow: 0 1px 0 #fff inset, 0 22px 44px -22px color-mix(in srgb, var(--c-primary) 55%, transparent); }
+.tpl-walima-pearl .card::after { content: ""; position: absolute; inset: 7px; border: 1px solid color-mix(in srgb, var(--c-accent) 28%, transparent); border-radius: 14px; pointer-events: none; }
+.tpl-walima-pearl .card-hero::after { display: none; }
+
+.tpl-walima-pearl .wp-fl { position: absolute; width: 78px; height: 78px; opacity: .8; }
+.tpl-walima-pearl .wp-fl-tl { top: 10px; left: 10px; }
+.tpl-walima-pearl .wp-fl-br { bottom: 10px; right: 10px; transform: rotate(180deg); }
+.tpl-walima-pearl .wp-strands { position: absolute; top: 7px; left: 7px; width: calc(100% - 14px); height: auto; animation: wpSway 7s ease-in-out infinite; transform-origin: top center; }
+
+/* hero: cusped arch frame */
+.tpl-walima-pearl.hero-framed .card-hero .card-inner { margin: 14px; border: 0; padding: 150px 18px 44px; }
+.tpl-walima-pearl .wp-frame { position: absolute; inset: 14px; display: flex; flex-direction: column; }
+.tpl-walima-pearl .wp-arch { display: block; width: 100%; height: auto; overflow: visible; }
+.tpl-walima-pearl .wp-frame-body { flex: 1; margin-top: -1px; border: 1.4px solid var(--c-accent); border-top: 0; border-radius: 0 0 12px 12px; position: relative; }
+.tpl-walima-pearl .wp-frame-body::after { content: ""; position: absolute; inset: 0 3% 7px; border: .7px solid color-mix(in srgb, var(--c-accent) 70%, transparent); border-top: 0; border-radius: 0 0 8px 8px; }
+.tpl-walima-pearl .wp-pendant { transform-origin: 150px 1px; animation: wpSwing 4.5s ease-in-out infinite; }
+
+.tpl-walima-pearl .monogram-lg { font-size: 30px; letter-spacing: .2em; margin: 0; }
+.tpl-walima-pearl .names { font-family: var(--f-script); font-size: 70px; line-height: .95; margin: 10px 0 4px; }
+.tpl-walima-pearl .names .and { font-family: var(--f-heading); font-size: 14px; letter-spacing: .42em; margin: 8px 0 12px; }
+.tpl-walima-pearl .tagline { font-family: var(--f-body); font-style: italic; font-size: 19px; color: var(--c-text); }
+.tpl-walima-pearl .eyebrow { letter-spacing: .3em; font-size: 11.5px; }
+.tpl-walima-pearl .h-section { font-size: 34px; letter-spacing: .05em; }
+.tpl-walima-pearl .h-item { font-size: 25px; }
+.tpl-walima-pearl .wp-divider { width: 200px; height: 18px; }
+.tpl-walima-pearl .names-sm { font-family: var(--f-script); font-size: 38px; }
+
+.tpl-walima-pearl .pill-strong { background: linear-gradient(135deg, color-mix(in srgb, var(--c-accent) 80%, white), var(--c-accent) 45%, var(--c-primary)); border-color: transparent; color: var(--c-surface); box-shadow: 0 8px 18px -10px var(--c-primary); }
+.tpl-walima-pearl .cd-unit { border-radius: 999px 999px 14px 14px; padding: 18px 0 12px; background: linear-gradient(180deg, color-mix(in srgb, var(--c-petal) 40%, transparent), transparent); }
+.tpl-walima-pearl .cd-num { font-size: 32px; }
+.tpl-walima-pearl .event { border-radius: 120px 120px 16px 16px; padding-top: 42px; background: linear-gradient(180deg, color-mix(in srgb, var(--c-petal) 38%, var(--c-surface)), var(--c-surface) 70%); }
+.tpl-walima-pearl .wish { border-radius: 0 14px 14px 0; }
+
+.tpl-walima-pearl .wp-opener { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.tpl-walima-pearl .wp-opener .monogram { font-family: var(--f-script); font-size: 54px; line-height: 1.1; }
+.tpl-walima-pearl .wp-opener .wp-divider { width: 150px; }
+.tpl-walima-pearl .opener { background: radial-gradient(ellipse at 50% 30%, var(--c-surface), var(--c-bg) 70%); }
+.tpl-walima-pearl .env-seal { background: radial-gradient(circle at 35% 30%, #fff, color-mix(in srgb, var(--c-petal) 60%, white) 45%, var(--c-accent)); color: var(--c-primary); }
+
+@keyframes wpSwing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes wpSway { 0%, 100% { transform: skewX(-.8deg); } 50% { transform: skewX(.8deg); } }
+@media (prefers-reduced-motion: reduce) { .tpl-walima-pearl .wp-pendant, .tpl-walima-pearl .wp-strands { animation: none; } }

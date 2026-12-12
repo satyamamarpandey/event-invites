@@ -1,0 +1,84 @@
+/* Peacock Royale: midnight teal, gold and feather eyes. Scoped to .tpl-peacock-royale; colours from palette variables. */
+.tpl-peacock-royale .pr-page { position: absolute; inset: 0; background:
+  radial-gradient(circle at 50% 100%, transparent 15px, color-mix(in srgb, var(--c-accent) 20%, transparent) 15px 16px, transparent 16.5px) 0 0 / 34px 17px,
+  radial-gradient(circle at 50% 100%, transparent 15px, color-mix(in srgb, var(--c-accent) 20%, transparent) 15px 16px, transparent 16.5px) 17px 8.5px / 34px 17px,
+  radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--c-primary) 22%, transparent), transparent 55%),
+  radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--c-petal) 28%, transparent), transparent 55%); }
+.tpl-peacock-royale .muted { color: inherit; opacity: .84; }
+.tpl-peacock-royale.invite { font-size: 16px; }
+
+.tpl-peacock-royale .card { border-radius: 2px; background: linear-gradient(165deg, color-mix(in srgb, var(--c-surface) 86%, var(--c-primary)), var(--c-surface) 34%, color-mix(in srgb, var(--c-surface) 70%, var(--c-bg))); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-accent) 80%, transparent), 0 30px 50px -22px rgba(0,0,0,.8); }
+.tpl-peacock-royale .card::after { content: ""; position: absolute; inset: 9px; border: 1px solid color-mix(in srgb, var(--c-accent) 55%, transparent); pointer-events: none; }
+.tpl-peacock-royale .pr-corners { position: absolute; inset: 0; --g: color-mix(in srgb, var(--c-accent) 85%, transparent); --r: transparent 0 13px, var(--g) 13px 14px, transparent 14px 21px, var(--g) 21px 22px, transparent 22px 29px, var(--g) 29px 30px, var(--c-surface) 30px 38px, transparent 38px; background:
+  radial-gradient(circle at 0 0, var(--r)) 0 0 / 60px 60px no-repeat, radial-gradient(circle at 100% 0, var(--r)) 100% 0 / 60px 60px no-repeat,
+  radial-gradient(circle at 0 100%, var(--r)) 0 100% / 60px 60px no-repeat, radial-gradient(circle at 100% 100%, var(--r)) 100% 100% / 60px 60px no-repeat; }
+.tpl-peacock-royale .pr-feather { position: absolute; width: 96px; bottom: -70px; opacity: .3; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--c-primary) 40%, transparent)); animation: prSway 7s ease-in-out infinite; transform-origin: 50% 100%; }
+.tpl-peacock-royale .pr-feather-r { right: -34px; --a: -10deg; transform: rotate(-10deg); }
+.tpl-peacock-royale .pr-feather-l { left: -34px; --a: 10deg; transform: rotate(10deg); }
+.tpl-peacock-royale .pr-divider { width: 210px; display: block; margin: 8px auto; }
+
+.tpl-peacock-royale .eyebrow { font-family: var(--f-body); font-size: 10.5px; letter-spacing: .34em; }
+.tpl-peacock-royale .h-section { font-size: 34px; letter-spacing: .05em; text-shadow: 0 0 24px color-mix(in srgb, var(--c-primary) 45%, transparent); }
+.tpl-peacock-royale .h-item { font-size: 24px; letter-spacing: .04em; font-weight: 400; }
+.tpl-peacock-royale .blessing-symbol { text-shadow: 0 0 24px color-mix(in srgb, var(--c-accent) 70%, transparent); }
+.tpl-peacock-royale .blessing-text { font-size: 24px; letter-spacing: .04em; }
+.tpl-peacock-royale .venue-name { font-size: 34px; }
+
+/* hero */
+.tpl-peacock-royale .card-hero .card-inner { padding-top: 270px; }
+.tpl-peacock-royale .pr-fan { position: absolute; top: 250px; left: 50%; width: 0; height: 0; }
+.tpl-peacock-royale .pr-fan-f { position: absolute; left: -43px; bottom: 0; width: 86px; transform-origin: 50% 100%; }
+.tpl-peacock-royale .pr-fan-svg { display: block; width: 100%; transform-origin: 50% 100%; animation: prShimmer 5s ease-in-out infinite; filter: drop-shadow(0 0 8px color-mix(in srgb, var(--c-primary) 45%, transparent)); }
+.tpl-peacock-royale .pr-fan-hub { position: absolute; left: -60px; bottom: -1px; width: 120px; }
+.tpl-peacock-royale .monogram-lg { display: none; }
+.tpl-peacock-royale .monogram { font-family: var(--f-script); }
+.tpl-peacock-royale .names { font-size: 54px; letter-spacing: .04em; line-height: 1; margin: 6px 0; text-shadow: 0 0 30px color-mix(in srgb, var(--c-primary) 50%, transparent); }
+.tpl-peacock-royale .names .and { font-family: var(--f-script); font-size: 34px; letter-spacing: 0; text-transform: none; margin: 4px 0 2px; }
+.tpl-peacock-royale.invite .tagline { font-size: 28px; }
+.tpl-peacock-royale .hero .hero-date { color: var(--c-text); margin: 10px 0 4px; }
+.tpl-peacock-royale .hd-weekday, .tpl-peacock-royale .hd-month { font-family: var(--f-body); font-size: 10.5px; }
+.tpl-peacock-royale .hd-day { font-size: 56px; color: var(--c-accent); }
+.tpl-peacock-royale .hero-venue { font-family: var(--f-heading); font-size: 22px; letter-spacing: .06em; color: var(--c-primary); }
+.tpl-peacock-royale .card-hero.in-view .pr-fan-f { animation: prUnfurl 1.6s cubic-bezier(.2,.8,.2,1) both; }
+.tpl-peacock-royale .card-hero.in-view .hero > * { animation: prRise 1s .5s both; }
+.tpl-peacock-royale.mode-thumb .pr-fan-f, .tpl-peacock-royale.mode-thumb .hero > * { animation: none !important; }
+
+.tpl-peacock-royale .pill { border-radius: 2px; background: color-mix(in srgb, var(--c-bg) 60%, transparent); font-size: 14.5px; }
+.tpl-peacock-royale .pill-date { white-space: nowrap; padding: 10px 12px; font-size: 14px; }
+.tpl-peacock-royale .pill-strong { background: linear-gradient(180deg, color-mix(in srgb, var(--c-accent) 80%, white), var(--c-accent)); border-color: var(--c-accent); color: var(--c-bg); font-weight: 600; }
+.tpl-peacock-royale .pill-ghost { background: transparent; }
+.tpl-peacock-royale .cd-unit { border-radius: 60px 60px 2px 2px; border: 1px solid var(--c-accent); background: color-mix(in srgb, var(--c-bg) 70%, transparent); padding: 20px 0 12px; }
+.tpl-peacock-royale .cd-num { font-size: 32px; }
+.tpl-peacock-royale .cd-label { font-size: 9px; color: var(--c-accent); opacity: 1; }
+.tpl-peacock-royale .event { border-radius: 2px; border: 1px solid color-mix(in srgb, var(--c-accent) 70%, transparent); background: color-mix(in srgb, var(--c-bg) 62%, transparent); }
+.tpl-peacock-royale .event-day { font-size: 30px; }
+.tpl-peacock-royale .dresscode { background: color-mix(in srgb, var(--c-surface) 80%, transparent); }
+.tpl-peacock-royale .dresscode .eyebrow { letter-spacing: .14em; }
+.tpl-peacock-royale .story li::before { background: var(--c-primary); box-shadow: 0 0 0 3px var(--c-petal), 0 0 0 5px var(--c-accent); width: 7px; height: 7px; left: -26px; top: 9px; }
+.tpl-peacock-royale .field, .tpl-peacock-royale .seg, .tpl-peacock-royale .dropzone, .tpl-peacock-royale .cal-menu { border-radius: 2px; }
+.tpl-peacock-royale .seg button.on { background: var(--c-accent); color: var(--c-bg); }
+.tpl-peacock-royale .wish { background: color-mix(in srgb, var(--c-bg) 60%, transparent); }
+.tpl-peacock-royale .faq summary { font-size: 21px; }
+.tpl-peacock-royale .names-sm { font-family: var(--f-script); font-size: 40px; }
+.tpl-peacock-royale .elder { font-family: var(--f-body); font-size: 16px; }
+.tpl-peacock-royale .rsvp-check { background: var(--c-accent); color: var(--c-bg); }
+
+/* opener */
+.tpl-peacock-royale .opener { background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--c-surface) 70%, var(--c-primary)), var(--c-bg) 62%); }
+.tpl-peacock-royale .env-back { background: color-mix(in srgb, var(--c-surface) 50%, black); }
+.tpl-peacock-royale .env-front { background: linear-gradient(180deg, color-mix(in srgb, var(--c-surface) 82%, var(--c-primary)), var(--c-surface)); }
+.tpl-peacock-royale .env-flap { background: linear-gradient(180deg, color-mix(in srgb, var(--c-surface) 70%, var(--c-primary)), color-mix(in srgb, var(--c-surface) 88%, var(--c-primary))); }
+.tpl-peacock-royale .envelope { filter: drop-shadow(0 0 1px var(--c-accent)) drop-shadow(0 24px 30px rgba(0,0,0,.6)); }
+.tpl-peacock-royale .env-letter { background: color-mix(in srgb, var(--c-text) 92%, var(--c-accent)); }
+.tpl-peacock-royale .env-letter .monogram { color: var(--c-surface); }
+.tpl-peacock-royale .env-seal { color: var(--c-bg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-accent) 40%, transparent), 0 0 24px var(--c-accent); }
+
+.tpl-peacock-royale .dresscode .eyebrow { letter-spacing: .1em; font-size: 10px; white-space: nowrap; }
+.tpl-peacock-royale .invite-logo-hero { width: 120px; }
+@keyframes prSway { 0%, 100% { transform: rotate(var(--a)); } 50% { transform: rotate(calc(var(--a) + 4deg)); } }
+@keyframes prShimmer { 0%, 100% { transform: rotate(-1.5deg); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c-primary) 35%, transparent)); } 50% { transform: rotate(1.5deg); filter: drop-shadow(0 0 14px color-mix(in srgb, var(--c-primary) 70%, transparent)); } }
+@keyframes prUnfurl { from { transform: rotate(0deg); opacity: 0; } }
+@keyframes prRise { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) {
+  .tpl-peacock-royale .pr-feather, .tpl-peacock-royale .pr-fan-svg, .tpl-peacock-royale .card-hero.in-view .pr-fan-f, .tpl-peacock-royale .card-hero.in-view .hero > * { animation: none; }
+}

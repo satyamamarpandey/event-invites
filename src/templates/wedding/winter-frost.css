@@ -1,0 +1,104 @@
+/* Winter Frost. Scoped to .tpl-winter-frost; colours from the palette variables. */
+.tpl-winter-frost { --wf-rule: color-mix(in srgb, var(--c-accent) 38%, transparent); --wf-ice: color-mix(in srgb, var(--c-petal) 50%, var(--c-surface)); }
+.tpl-winter-frost .wf-page { position: absolute; inset: 0; background:
+  radial-gradient(90% 46% at 50% 0%, color-mix(in srgb, var(--c-petal) 30%, transparent), transparent 70%),
+  radial-gradient(80% 40% at 50% 100%, color-mix(in srgb, var(--c-accent) 40%, transparent), transparent 75%); }
+.tpl-winter-frost .guest-greeting, .tpl-winter-frost .invite-footer-credit { color: var(--c-surface); }
+
+/* snowflakes */
+.tpl-winter-frost .wf-flake { fill: none; stroke: var(--c-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tpl-winter-frost .wf-drift { position: absolute; top: -40px; width: 26px; stroke: var(--c-petal); opacity: .5; animation: wfFall 18s linear infinite; }
+.tpl-winter-frost .wf-d0 { left: 4%; animation-duration: 21s; }
+.tpl-winter-frost .wf-d1 { left: 22%; width: 16px; animation-duration: 16s; animation-delay: -5s; }
+.tpl-winter-frost .wf-d2 { left: 44%; width: 34px; animation-duration: 26s; animation-delay: -11s; opacity: .3; }
+.tpl-winter-frost .wf-d3 { left: 63%; width: 18px; animation-duration: 18s; animation-delay: -2s; }
+.tpl-winter-frost .wf-d4 { left: 80%; width: 28px; animation-duration: 23s; animation-delay: -15s; }
+.tpl-winter-frost .wf-d5 { left: 93%; width: 14px; animation-duration: 15s; animation-delay: -8s; }
+.tpl-winter-frost .wf-d6 { left: 34%; width: 12px; animation-duration: 14s; animation-delay: -12s; }
+.tpl-winter-frost .wf-halo { position: absolute; top: 46px; left: 50%; width: 230px; margin-left: -115px; stroke: color-mix(in srgb, var(--c-petal) 70%, var(--c-surface)); stroke-width: 1.1; animation: wfSpin 120s linear infinite; }
+.tpl-winter-frost .wf-s1, .tpl-winter-frost .wf-c1 { position: absolute; top: 62px; left: 22px; width: 30px; opacity: .7; }
+.tpl-winter-frost .wf-s2, .tpl-winter-frost .wf-c2 { position: absolute; top: 96px; right: 24px; width: 20px; opacity: .55; animation-delay: -1.6s; }
+.tpl-winter-frost .wf-c1 { top: 50px; width: 24px; }
+.tpl-winter-frost .wf-c2 { top: 74px; width: 16px; }
+.tpl-winter-frost .wf-twinkle { animation: wfTwinkle 4.2s ease-in-out infinite; }
+@keyframes wfFall { from { transform: translate3d(0, -40px, 0) rotate(0); } to { transform: translate3d(34px, 108vh, 0) rotate(300deg); } }
+@keyframes wfSpin { to { transform: rotate(360deg); } }
+@keyframes wfTwinkle { 0%, 100% { opacity: .25; transform: scale(.86) rotate(0); } 50% { opacity: .85; transform: scale(1) rotate(30deg); } }
+
+/* icicles and pine */
+.tpl-winter-frost .wf-icicles { position: absolute; top: 0; left: 0; width: 100%; height: 46px; }
+.tpl-winter-frost .wf-ice-line { fill: none; stroke: color-mix(in srgb, var(--c-accent) 40%, var(--c-petal)); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.tpl-winter-frost .wf-pine { position: absolute; bottom: -6px; width: 150px; }
+.tpl-winter-frost .wf-pine line { stroke: color-mix(in srgb, var(--c-accent) 62%, var(--c-petal)); stroke-width: 1.3; stroke-linecap: round; }
+.tpl-winter-frost .wf-pine .wf-twig { stroke: var(--c-accent); stroke-width: 1.8; }
+.tpl-winter-frost .wf-berries circle { fill: var(--c-surface); stroke: var(--c-accent); stroke-width: 1.2; }
+.tpl-winter-frost .wf-pine-l { left: -8px; }
+.tpl-winter-frost .wf-pine-r { right: -8px; transform: scaleX(-1); }
+.tpl-winter-frost .wf-pine-sm { width: 100px; opacity: .7; }
+.tpl-winter-frost .wf-rule { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 6px auto; }
+.tpl-winter-frost .wf-rule i { width: 62px; height: 1px; background: linear-gradient(90deg, transparent, var(--c-accent)); }
+.tpl-winter-frost .wf-rule i:last-child { transform: scaleX(-1); }
+.tpl-winter-frost .wf-rule .wf-flake { width: 26px; stroke-width: 3; }
+
+/* cards: frosted ice */
+.tpl-winter-frost .card { border-radius: 18px; background: linear-gradient(var(--wf-ice), var(--c-surface) 26%, var(--c-surface) 78%, color-mix(in srgb, var(--c-petal) 34%, var(--c-surface)));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-surface) 60%, transparent), 0 0 40px -8px color-mix(in srgb, var(--c-petal) 55%, transparent), 0 26px 44px -22px rgba(0, 0, 0, .6); }
+.tpl-winter-frost .card::after { content: ""; position: absolute; inset: 9px; border: 1px solid var(--wf-rule); border-radius: 11px; pointer-events: none; -webkit-mask-image: linear-gradient(transparent 30px, #000 80px); mask-image: linear-gradient(transparent 30px, #000 80px); }
+.tpl-winter-frost .card-inner { padding: 84px 28px 54px; }
+.tpl-winter-frost .card-wide .card-inner { padding: 84px 16px 46px; }
+
+/* hero */
+.tpl-winter-frost .card-hero .card-inner { padding: 70px 24px 150px; }
+.tpl-winter-frost .invite-logo-hero { width: 182px; margin-bottom: 16px; }
+.tpl-winter-frost .monogram-lg { font-size: 34px; height: 182px; display: flex; align-items: center; margin-bottom: 16px; font-style: italic; letter-spacing: .03em; }
+.tpl-winter-frost .eyebrow { font-size: 11px; letter-spacing: .3em; font-weight: 500; }
+.tpl-winter-frost .names { font-size: 52px; line-height: 1.04; margin: 8px 0 0; font-weight: 400; }
+.tpl-winter-frost .names .and { font-family: var(--f-script); text-transform: none; letter-spacing: .02em; font-size: 46px; line-height: .8; margin: 4px 0 2px; }
+.tpl-winter-frost .tagline { font-size: 38px; line-height: 1; margin-top: 6px; }
+.tpl-winter-frost.hero-split .hero .hero-date { margin: 12px 0 6px; }
+.tpl-winter-frost.hero-split .hd-weekday, .tpl-winter-frost.hero-split .hd-month { border-color: var(--wf-rule); font-size: 11px; letter-spacing: .24em; padding: 8px 0; }
+.tpl-winter-frost.hero-split .hd-day { font-size: 56px; font-style: italic; }
+.tpl-winter-frost .hero-venue { font-family: var(--f-heading); font-style: italic; font-size: 23px; color: var(--c-primary); margin-top: 8px; }
+
+/* type */
+.tpl-winter-frost .h-section { font-size: 33px; font-style: italic; letter-spacing: 0; }
+.tpl-winter-frost .card-head::after { content: ""; display: block; width: 110px; height: 9px; margin: 12px auto 0; background:
+  radial-gradient(circle, var(--c-accent) 2.2px, transparent 2.8px) center / 9px 9px no-repeat,
+  linear-gradient(90deg, transparent, var(--c-accent)) left center / 42px 1px no-repeat,
+  linear-gradient(270deg, transparent, var(--c-accent)) right center / 42px 1px no-repeat; }
+.tpl-winter-frost .h-item { font-size: 23px; font-weight: 400; }
+.tpl-winter-frost .venue-name { font-style: italic; }
+.tpl-winter-frost .names-sm { font-family: var(--f-script); font-size: 50px; line-height: 1; }
+.tpl-winter-frost .invite { font-size: 18px; }
+
+/* pieces */
+.tpl-winter-frost .pill { border-color: var(--wf-rule); background: color-mix(in srgb, var(--c-petal) 34%, var(--c-surface)); }
+.tpl-winter-frost .pill-strong { background: linear-gradient(color-mix(in srgb, var(--c-primary) 84%, var(--c-petal)), var(--c-primary)); color: var(--c-surface); border-color: var(--c-primary); }
+.tpl-winter-frost .pill-ghost { background: transparent; }
+.tpl-winter-frost .cd-unit { border: 1px solid color-mix(in srgb, var(--c-accent) 30%, transparent); border-radius: 12px; padding: 14px 0 12px; background: linear-gradient(135deg, var(--c-surface) 0 38%, color-mix(in srgb, var(--c-petal) 50%, var(--c-surface)) 38% 52%, var(--c-surface) 52% 60%, color-mix(in srgb, var(--c-petal) 30%, var(--c-surface)) 60%); clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px); }
+.tpl-winter-frost .cd-num { font-size: 31px; font-style: italic; }
+.tpl-winter-frost .cd-label { font-size: 10px; }
+.tpl-winter-frost .event { border-radius: 14px; border-color: var(--wf-rule); background: linear-gradient(160deg, color-mix(in srgb, var(--c-petal) 44%, var(--c-surface)), var(--c-surface) 46%); box-shadow: inset 0 0 0 5px color-mix(in srgb, var(--c-surface) 70%, transparent), inset 0 0 0 6px color-mix(in srgb, var(--c-accent) 20%, transparent); padding: 30px 18px 26px; }
+.tpl-winter-frost .event-day { font-style: italic; font-size: 30px; color: var(--c-primary); }
+.tpl-winter-frost .story { border-left-color: var(--wf-rule); }
+.tpl-winter-frost .story li::before { border-radius: 0; transform: rotate(45deg); width: 9px; height: 9px; left: -27px; top: 9px; background: var(--c-surface); border: 1.5px solid var(--c-accent); }
+.tpl-winter-frost .wish { background: color-mix(in srgb, var(--c-petal) 26%, var(--c-surface)); }
+.tpl-winter-frost .field { border-color: var(--wf-rule); }
+.tpl-winter-frost .families-grid > div + div { border-left: 1px solid var(--wf-rule); padding-left: 16px; }
+.tpl-winter-frost .card-closing .card-inner { padding-top: 80px; }
+
+/* opener: a gift under falling snow */
+.tpl-winter-frost .opener { background: radial-gradient(70% 44% at 50% 46%, color-mix(in srgb, var(--c-petal) 34%, transparent), transparent 75%), var(--c-bg); gap: 30px; }
+.tpl-winter-frost .giftbox { filter: drop-shadow(0 26px 22px rgba(0, 0, 0, .45)); }
+.tpl-winter-frost .gb-body { background: linear-gradient(100deg, var(--c-surface), color-mix(in srgb, var(--c-petal) 70%, var(--c-surface))); border-radius: 4px; }
+.tpl-winter-frost .gb-lid { background: linear-gradient(100deg, var(--c-surface), color-mix(in srgb, var(--c-petal) 90%, var(--c-surface))); border-radius: 4px; box-shadow: 0 4px 8px -2px rgba(0, 0, 0, .3); }
+.tpl-winter-frost .gb-body::before, .tpl-winter-frost .gb-lid::before { background: linear-gradient(90deg, var(--c-accent), color-mix(in srgb, var(--c-accent) 60%, white) 50%, var(--c-accent)); }
+.tpl-winter-frost .gb-bow::before, .tpl-winter-frost .gb-bow::after { border-color: var(--c-accent); }
+.tpl-winter-frost .gb-body .monogram { color: var(--c-primary); background: var(--c-surface); font-style: italic; font-size: 26px; padding: 8px 14px; border-radius: 50%; box-shadow: 0 0 0 1px var(--c-accent), 0 0 0 4px var(--c-surface), 0 0 0 5px var(--wf-rule); }
+.tpl-winter-frost .opener-hint, .tpl-winter-frost .opener-guest { color: var(--c-surface); font-size: 19px; }
+
+/* thumbnail */
+.tpl-winter-frost.mode-thumb .card { box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) { .tpl-winter-frost .wf-drift, .tpl-winter-frost .wf-halo, .tpl-winter-frost .wf-twinkle { animation: none; } }
+.tpl-winter-frost .dresscode .eyebrow { letter-spacing: .14em; white-space: nowrap; }

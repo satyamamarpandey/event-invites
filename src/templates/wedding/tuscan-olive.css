@@ -1,0 +1,92 @@
+/* Tuscan Olive. Scoped to .tpl-tuscan-olive; colours from the palette variables. */
+.tpl-tuscan-olive { --to-rule: color-mix(in srgb, var(--c-accent) 45%, transparent); }
+.tpl-tuscan-olive .to-page { position: absolute; inset: 0; background:
+  radial-gradient(90% 46% at 100% 0%, color-mix(in srgb, var(--c-petal) 46%, transparent), transparent 70%),
+  radial-gradient(80% 40% at 0% 100%, color-mix(in srgb, var(--c-accent) 26%, transparent), transparent 70%),
+  radial-gradient(60% 30% at 0% 30%, color-mix(in srgb, var(--c-primary) 14%, transparent), transparent 70%); }
+.tpl-tuscan-olive .to-sun { position: absolute; top: -120px; right: -120px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c-petal) 70%, white) 0, color-mix(in srgb, var(--c-petal) 40%, transparent) 40%, transparent 68%); animation: toGlow 7s ease-in-out infinite; }
+@keyframes toGlow { 50% { transform: scale(1.12); opacity: .75; } }
+@keyframes toSway { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.8deg); } }
+
+/* botanicals */
+.tpl-tuscan-olive svg { overflow: visible; }
+.tpl-tuscan-olive .to-branch path { fill: color-mix(in srgb, var(--c-primary) 82%, var(--c-surface)); }
+.tpl-tuscan-olive .to-branch .to-pale { fill: color-mix(in srgb, var(--c-primary) 46%, var(--c-surface)); }
+.tpl-tuscan-olive .to-twig, .tpl-tuscan-olive .to-branch .to-twig { fill: none; stroke: color-mix(in srgb, var(--c-primary) 70%, var(--c-text)); stroke-width: 1.2; stroke-linecap: round; }
+.tpl-tuscan-olive .to-olive { fill: color-mix(in srgb, var(--c-primary) 62%, var(--c-text)); }
+.tpl-tuscan-olive .to-lemon path { fill: var(--c-petal); stroke: color-mix(in srgb, var(--c-petal) 62%, var(--c-accent)); stroke-width: 1; }
+.tpl-tuscan-olive .to-lemon .to-shine { fill: none; stroke: color-mix(in srgb, var(--c-petal) 40%, white); stroke-width: 2; stroke-linecap: round; }
+.tpl-tuscan-olive .to-bough { position: absolute; top: 20px; right: -6px; width: 200px; height: 170px; }
+.tpl-tuscan-olive .to-bough .to-sway { transform-origin: 200px 0; animation: toSway 6.5s ease-in-out infinite; }
+.tpl-tuscan-olive .to-bough-sm { width: 132px; height: 112px; top: 22px; }
+.tpl-tuscan-olive .to-sprig { position: absolute; top: 24px; left: -4px; width: 124px; height: 88px; }
+.tpl-tuscan-olive .to-sprig .to-sway { transform-origin: 0 0; animation: toSway 7.5s ease-in-out infinite reverse; }
+.tpl-tuscan-olive .to-sprig.to-right { left: auto; right: -4px; transform: scaleX(-1); }
+.tpl-tuscan-olive .to-sprig-hero { top: auto; bottom: 22px; left: -6px; width: 170px; height: 120px; transform: scaleY(-1); }
+.tpl-tuscan-olive .to-wreath { position: absolute; top: 132px; left: 50%; width: 176px; height: 168px; margin-left: -88px; }
+.tpl-tuscan-olive .to-divider { display: block; width: 200px; height: 36px; margin: 4px auto; }
+.tpl-tuscan-olive .to-tiles { position: absolute; top: 0; left: 0; width: 100%; height: 28px; border-bottom: 2px solid var(--c-accent); box-shadow: 0 4px 0 -2px var(--c-surface), 0 5px 0 -2px var(--to-rule); }
+
+/* cards: plaster with a terracotta foot */
+.tpl-tuscan-olive .card { border-radius: 6px; border-bottom: 4px solid var(--c-accent); background:
+  radial-gradient(120% 60% at 100% 0%, color-mix(in srgb, var(--c-petal) 16%, transparent), transparent 60%), var(--c-surface);
+  box-shadow: 0 1px 2px rgba(80, 50, 20, .12), 0 22px 40px -22px color-mix(in srgb, var(--c-accent) 70%, black); }
+.tpl-tuscan-olive .card-inner { padding: 104px 26px 50px; }
+.tpl-tuscan-olive .card-wide .card-inner { padding: 104px 16px 40px; }
+
+/* hero */
+.tpl-tuscan-olive .card-hero .card-inner { padding: 118px 24px 132px; }
+.tpl-tuscan-olive .invite-logo-hero { width: 184px; margin-bottom: 14px; }
+.tpl-tuscan-olive .monogram-lg { font-size: 40px; margin: 50px 0 34px; letter-spacing: .08em; }
+.tpl-tuscan-olive .eyebrow { font-size: 11.5px; letter-spacing: .26em; }
+.tpl-tuscan-olive .names { font-size: 50px; letter-spacing: .04em; line-height: 1.05; margin: 8px 0 2px; }
+.tpl-tuscan-olive .names .and { font-family: var(--f-script); text-transform: none; letter-spacing: 0; font-size: 38px; line-height: .9; margin: 4px 0 0; }
+.tpl-tuscan-olive .tagline { font-size: 27px; }
+.tpl-tuscan-olive.hero-split .hero .hero-date { margin: 12px 0 6px; gap: 14px; }
+.tpl-tuscan-olive.hero-split .hd-weekday, .tpl-tuscan-olive.hero-split .hd-month { border-color: var(--to-rule); font-size: 11.5px; padding: 8px 0; }
+.tpl-tuscan-olive.hero-split .hd-day { font-size: 54px; color: var(--c-accent); }
+.tpl-tuscan-olive .hero-venue { font-family: var(--f-heading); font-size: 20px; letter-spacing: .1em; color: var(--c-primary); text-transform: uppercase; margin-top: 10px; }
+
+/* type */
+.tpl-tuscan-olive .h-section { font-size: 31px; letter-spacing: .05em; }
+.tpl-tuscan-olive .card-head::after { content: ""; display: block; width: 64px; height: 8px; margin: 12px auto 0; background:
+  radial-gradient(circle, var(--c-petal) 2.6px, transparent 3.2px) center / 8px 8px no-repeat,
+  linear-gradient(var(--c-accent), var(--c-accent)) left center / 22px 1px no-repeat,
+  linear-gradient(var(--c-accent), var(--c-accent)) right center / 22px 1px no-repeat; }
+.tpl-tuscan-olive .h-item { font-size: 21px; letter-spacing: .04em; }
+.tpl-tuscan-olive .venue-name { letter-spacing: .04em; }
+.tpl-tuscan-olive .names-sm { font-family: var(--f-script); font-size: 40px; line-height: 1.1; }
+
+/* pieces */
+.tpl-tuscan-olive .pill { border-radius: 8px; font-size: 15px; border-color: var(--to-rule); background: color-mix(in srgb, var(--c-petal) 16%, var(--c-surface)); }
+.tpl-tuscan-olive .pill-strong { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-surface); box-shadow: 0 3px 0 color-mix(in srgb, var(--c-accent) 70%, black); }
+.tpl-tuscan-olive .pill-ghost { background: transparent; }
+.tpl-tuscan-olive .cd-unit { border-radius: 60px 60px 6px 6px; border: 1px solid var(--to-rule); background: linear-gradient(color-mix(in srgb, var(--c-petal) 26%, var(--c-surface)), var(--c-surface)); padding: 20px 0 12px; }
+.tpl-tuscan-olive .cd-num { font-size: 30px; color: var(--c-accent); }
+.tpl-tuscan-olive .cd-label { font-size: 9.5px; }
+.tpl-tuscan-olive .event { border-radius: 6px; border: 1px solid var(--to-rule); border-top: 5px solid var(--c-primary); background: color-mix(in srgb, var(--c-petal) 9%, var(--c-surface)); box-shadow: inset 0 0 0 5px var(--c-surface), inset 0 0 0 6px color-mix(in srgb, var(--c-accent) 28%, transparent); padding: 28px 18px; }
+.tpl-tuscan-olive .event-day { font-size: 28px; letter-spacing: .04em; }
+.tpl-tuscan-olive .story { border-left: 1px dashed var(--c-primary); }
+.tpl-tuscan-olive .story li::before { background: var(--c-petal); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-petal) 60%, var(--c-accent)); border-radius: 55% 45% 50% 50%; width: 12px; height: 12px; }
+.tpl-tuscan-olive .field, .tpl-tuscan-olive .dropzone, .tpl-tuscan-olive .map, .tpl-tuscan-olive .cal-menu, .tpl-tuscan-olive .rsvp-done { border-radius: 6px; }
+.tpl-tuscan-olive .seg { border-radius: 8px; }
+.tpl-tuscan-olive .seg button.on { background: var(--c-primary); }
+.tpl-tuscan-olive .wish { border-left-color: var(--c-primary); }
+.tpl-tuscan-olive .families-grid > div + div { border-left: 1px solid var(--to-rule); padding-left: 16px; }
+.tpl-tuscan-olive .card-closing .card-inner { padding-top: 70px; }
+
+/* opener: parchment scroll on terracotta rods */
+.tpl-tuscan-olive .opener { background:
+  radial-gradient(80% 50% at 100% 0%, color-mix(in srgb, var(--c-petal) 60%, transparent), transparent 70%),
+  radial-gradient(70% 40% at 0% 100%, color-mix(in srgb, var(--c-accent) 34%, transparent), transparent 70%), var(--c-bg); }
+.tpl-tuscan-olive .scroll-paper { height: 190px; background: linear-gradient(90deg, color-mix(in srgb, var(--c-accent) 12%, var(--c-surface)), var(--c-surface) 18%, var(--c-surface) 82%, color-mix(in srgb, var(--c-accent) 12%, var(--c-surface))); overflow: hidden; }
+.tpl-tuscan-olive .is-opening .scroll-paper { height: 400px; }
+.tpl-tuscan-olive .to-crest { position: relative; width: 170px; height: 170px; display: flex; align-items: center; justify-content: center; }
+.tpl-tuscan-olive .to-crest .to-wreath { top: 0; left: 0; margin: 0; width: 170px; height: 162px; }
+.tpl-tuscan-olive .to-crest .monogram { position: relative; font-size: 30px; letter-spacing: .06em; }
+.tpl-tuscan-olive .opener-hint { font-size: 17px; }
+
+@media (prefers-reduced-motion: reduce) { .tpl-tuscan-olive .to-sway, .tpl-tuscan-olive .to-sun { animation: none; } }
+.tpl-tuscan-olive .dresscode .eyebrow { letter-spacing: .14em; white-space: nowrap; }
+/* the shared logo pop animation changes transform-box, which displaces the wreath's rotated leaves: keep them in place */
+.tpl-tuscan-olive .card-hero.in-view .invite-logo .lg-leaf, .tpl-tuscan-olive .opener .invite-logo .lg-leaf { transform-box: view-box; transform-origin: 0 0; animation: none; }

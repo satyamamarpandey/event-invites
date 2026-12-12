@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { InviteData, Section } from "@shared/model";
 import { displayTitle, monogramOf } from "@shared/model";
+import { logoDate, logoParts, logoSvg, resolveLogoStyle } from "@shared/logo";
 import type { TemplateDef } from "@/templates/types";
 import { dateParts, formatDate, formatDayMonth, formatTime, googleCalendarUrl, icsContent, outlookCalendarUrl, zonedToUtc, type CalEvent } from "@/lib/datetime";
 import { uploadPhoto } from "@/lib/image";
@@ -63,7 +64,7 @@ export default function Renderer(props: RendererProps) {
   const { data: raw, template: tpl, mode, slug, guestName, eventIds, initialWishes = [], initialPhotos = [], showOpener = true, banner } = props;
   const data = useMemo(() => (eventIds?.length ? { ...raw, events: raw.events.filter((e) => eventIds.includes(e.id)) } : raw), [raw, eventIds]);
   const thumb = mode === "thumb";
-  useGoogleFonts([data.headingFont, data.bodyFont, data.scriptFont]);
+  useGoogleFonts([data.headingFont, data.bodyFont, data.scriptFont, logoFontOf(data, tpl)]);
 
   const [opened, setOpened] = useState(thumb || !showOpener || data.opener === "none");
   const [opening, setOpening] = useState(false);
@@ -123,7 +124,7 @@ export default function Renderer(props: RendererProps) {
       <div className={`invite-stack ${opened ? "is-open" : "is-closed"}`}>
         {guestName && opened && (
           <p className="guest-greeting">
-            Dear <strong>{guestName}</strong>, you are warmly invited
+            {data.hero.greeting?.trim() || "Dear"} <strong>{guestName}</strong>, you are warmly invited
           </p>
         )}
         {sections.map((s, i) => (
@@ -191,6 +192,7 @@ function renderSection(s: Section, d: InviteData, tpl: TemplateDef, mode: Render
     case "blessing": return <Blessing d={d} tpl={tpl} />;
     case "hero": return <Hero d={d} tpl={tpl} mode={mode} />;
     case "countdown": return <Countdown d={d} />;
+    case "plan": return <Plan d={d} />;
     case "families": return <Families d={d} />;
     case "story": return <Story d={d} />;
     case "events": return <Events d={d} />;
@@ -206,10 +208,33 @@ function renderSection(s: Section, d: InviteData, tpl: TemplateDef, mode: Render
 
 /* ---------------- Opener ---------------- */
 
+/** Font for the logo letters: the user's choice, the template's, else a high-contrast display serif. */
+export function logoFontOf(d: InviteData, tpl: TemplateDef) {
+  return d.logo?.font || tpl.look.logoFont || "Playfair Display";
+}
+
+/** The invite's personalised initials logo (see shared/logo.ts). Returns null when the style is "text". */
+export function InviteLogo({ d, tpl, where, withDate = false }: { d: InviteData; tpl: TemplateDef; where: "hero" | "opener" | "closing" | "editor"; withDate?: boolean }) {
+  const style = resolveLogoStyle(d.logo?.style, tpl.look.logoStyle, d.occasion);
+  const parts = logoParts(d);
+  const date = withDate && d.logo?.showDate !== false ? logoDate(d) : "";
+  const font = logoFontOf(d, tpl);
+  const svg = useMemo(
+    () =>
+      style === "text"
+        ? ""
+        : logoSvg({ ...parts, style, date, ink: "var(--c-primary)", accent: "var(--c-accent)", bg: "var(--c-surface)", heading: "var(--f-heading)", script: "var(--f-script)", font: `"${font}", "Playfair Display", Georgia, serif`, uid: `${where}-${Math.random().toString(36).slice(2, 7)}` }),
+    [style, parts.a, parts.b, date, font, where],
+  );
+  if (style === "text") return null;
+  return <div className={`invite-logo invite-logo-${where} lg-${style}`} dangerouslySetInnerHTML={{ __html: svg }} />;
+}
+
 function Opener({ data, tpl, opening, onOpen, guestName }: { data: InviteData; tpl: TemplateDef; opening: boolean; onOpen: () => void; guestName?: string }) {
   const art = tpl.Decor?.({ slot: "opener", index: 0, data });
-  const mono = art ?? <span className="monogram">{monogramOf(data)}</span>;
-  const hint = { scroll: "Tap the scroll to open", envelope: "Tap to open the envelope", curtain: "Tap to raise the curtain", box: "Tap to unwrap", fade: "Tap to open", none: "" }[data.opener];
+  const logo = <InviteLogo d={data} tpl={tpl} where="opener" />;
+  const mono = art ?? (logo && resolveLogoStyle(data.logo?.style, tpl.look.logoStyle, data.occasion) !== "text" ? logo : <span className="monogram">{monogramOf(data)}</span>);
+  const hint = { scroll: "Tap the scroll to open", envelope: "Tap to open the envelope", book: "Tap the cover to open", doors: "Tap to open the doors", curtain: "Tap to raise the curtain", box: "Tap to unwrap", fade: "Tap to open", none: "" }[data.opener];
   return (
     <div className={`opener opener-${data.opener} ${opening ? "is-opening" : ""}`} onClick={onOpen} role="button" tabIndex={0} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onOpen()}>
       {data.opener === "scroll" && (
@@ -226,6 +251,29 @@ function Opener({ data, tpl, opening, onOpen, guestName }: { data: InviteData; t
           <div className="env-front" />
           <div className="env-flap" />
           <div className="env-seal">{monogramOf(data).replace(/\s|&/g, "").slice(0, 2)}</div>
+        </div>
+      )}
+      {data.opener === "doors" && (
+        <div className="doors">
+          <div className="door door-l"><span className="door-panel" /><span className="door-panel" /><span className="door-knob" /></div>
+          <div className="door door-r"><span className="door-panel" /><span className="door-panel" /><span className="door-knob" /></div>
+          <div className="doors-emblem">{mono}</div>
+        </div>
+      )}
+      {data.opener === "book" && (
+        <div className="book">
+          <div className="book-page">
+            <p className="book-page-text">{data.hero.tagline || "You're invited"}</p>
+            {mono}
+          </div>
+          <div className="book-cover">
+            <div className="book-cover-front">
+              <span className="book-cover-eyebrow">{data.hero.eyebrow || "An invitation"}</span>
+              {mono}
+              <span className="book-cover-rule" />
+            </div>
+            <div className="book-cover-back" />
+          </div>
         </div>
       )}
       {data.opener === "curtain" && (
@@ -299,30 +347,33 @@ function CalendarButton({ d }: { d: InviteData }) {
 function Hero({ d, tpl, mode }: { d: InviteData; tpl: TemplateDef; mode: RendererProps["mode"] }) {
   const photo = tpl.heroVariant === "photo" ? d.gallery.photos[0] : undefined;
   const parts = dateParts(d.date, d.locale);
+  const typed = !!d.hero.typeNames && mode !== "thumb";
   return (
     <div className="hero" style={photo ? ({ "--hero-photo": `url("${photo}")` } as CSSProperties) : undefined}>
       {photo && <div className="hero-photo" aria-hidden />}
-      <div className="monogram monogram-lg">{monogramOf(d)}</div>
+      {resolveLogoStyle(d.logo?.style, tpl.look.logoStyle, d.occasion) === "text" ? <div className="monogram monogram-lg">{monogramOf(d)}</div> : <InviteLogo d={d} tpl={tpl} where="hero" withDate={!d.hero.scratchReveal} />}
       {d.hero.eyebrow && <p className="eyebrow hero-eyebrow">{d.hero.eyebrow}</p>}
       {d.nameMode === "couple" ? (
-        <h1 className="names">
-          <span className="name name-1">{d.name1}</span>
-          <span className="and">{d.joiner || "and"}</span>
-          <span className="name name-2">{d.name2}</span>
+        <h1 className={`names ${typed ? "names-typed" : ""}`} aria-label={`${d.name1} ${d.joiner || "and"} ${d.name2}`}>
+          <span className="name name-1"><Typed text={d.name1} on={typed} start={0} /></span>
+          <span className="and" style={{ "--ci": d.name1.length + 2 } as CSSProperties}>{d.joiner || "and"}</span>
+          <span className="name name-2"><Typed text={d.name2} on={typed} start={d.name1.length + 4} /></span>
         </h1>
       ) : (
-        <h1 className={`names names-${d.nameMode}`}>
-          <span className="name name-1">{d.name1}</span>
+        <h1 className={`names names-${d.nameMode} ${typed ? "names-typed" : ""}`} aria-label={d.name1}>
+          <span className="name name-1"><Typed text={d.name1} on={typed} start={0} /></span>
         </h1>
       )}
       {d.hero.tagline && <p className="tagline">{d.hero.tagline}</p>}
       {d.hero.subtitle && <p className="subtitle italic muted">{d.hero.subtitle}</p>}
-      <div className="hero-date" aria-hidden>
-        <span className="hd-weekday">{parts.weekday}</span>
-        <span className="hd-day">{parts.day}</span>
-        <span className="hd-month">{parts.month} {parts.year}</span>
-      </div>
-      {mode !== "thumb" && <CalendarButton d={d} />}
+      <Scratch on={!!d.hero.scratchReveal && mode !== "thumb"}>
+        <div className="hero-date" aria-hidden>
+          <span className="hd-weekday">{parts.weekday}</span>
+          <span className="hd-day">{parts.day}</span>
+          <span className="hd-month">{parts.month} {parts.year}</span>
+        </div>
+        {mode !== "thumb" && <CalendarButton d={d} />}
+      </Scratch>
       {d.venueName && <p className="hero-venue">{d.venueName}</p>}
     </div>
   );
@@ -352,6 +403,119 @@ function Countdown({ d }: { d: InviteData }) {
   );
 }
 
+/** Letters appear one by one (with a caret) once the hero card scrolls into view. Pure CSS: see .names-typed in invite.css. */
+function Typed({ text, on, start }: { text: string; on: boolean; start: number }) {
+  if (!on) return <>{text}</>;
+  return (
+    <span className="typed" aria-hidden>
+      {Array.from(text).map((ch, i) => (
+        <span key={i} className="typed-ch" style={{ "--ci": start + i } as CSSProperties}>{ch === " " ? "\u00a0" : ch}</span>
+      ))}
+    </span>
+  );
+}
+
+/** "Plan your day": one-tap tiles for the things guests actually need. */
+function Plan({ d }: { d: InviteData }) {
+  const ev = mainCal(d);
+  const q = [d.venueName, d.venueAddress].filter(Boolean).join(", ");
+  const tiles: { icon: ReactNode; title: string; sub: string; href?: string; onClick?: () => void; download?: string }[] = [];
+  tiles.push({ icon: <CalIcon />, title: "Save the date", sub: "Add to your calendar", href: googleCalendarUrl(ev) });
+  if (q) tiles.push({ icon: <PinIcon />, title: "Directions", sub: d.venueName || "Open in Maps", href: mapsUrl(q) });
+  if (d.whatsappGroup?.trim()) tiles.push({ icon: <WaIcon />, title: "Join the group", sub: "WhatsApp updates", href: d.whatsappGroup.trim() });
+  if (d.sections.some((s) => s.key === "rsvp" && s.enabled)) tiles.push({ icon: <span className="plan-glyph">✓</span>, title: "RSVP", sub: "Let us know", href: "#s-rsvp" });
+  if (d.sections.some((s) => s.key === "wishes" && s.enabled)) tiles.push({ icon: <span className="plan-glyph">♡</span>, title: "Send a wish", sub: "Leave your blessings", href: "#s-wishes" });
+  if (d.sections.some((s) => s.key === "album" && s.enabled)) tiles.push({ icon: <CameraIcon />, title: "Share photos", sub: "Add to our album", href: "#s-album" });
+  return (
+    <div className={`plan plan-${Math.min(tiles.length, 4)}`}>
+      {tiles.map((t, i) => (
+        <a key={t.title} className="plan-tile" href={t.href} target={t.href?.startsWith("#") ? undefined : "_blank"} rel="noreferrer" style={{ "--k": i } as CSSProperties}>
+          <span className="plan-icon">{t.icon}</span>
+          <span className="plan-title">{t.title}</span>
+          <span className="plan-sub tiny">{t.sub}</span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+/** Scratch-card over the date: guests rub away a foil layer to reveal it. */
+function Scratch({ on, children }: { on: boolean; children: ReactNode }) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const cv = useRef<HTMLCanvasElement>(null);
+  const [done, setDone] = useState(false);
+  useEffect(() => {
+    if (!on || done) return;
+    const c = cv.current, w = wrap.current;
+    if (!c || !w) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const { width, height } = w.getBoundingClientRect();
+    c.width = width * dpr;
+    c.height = height * dpr;
+    const ctx = c.getContext("2d")!;
+    ctx.scale(dpr, dpr);
+    const cs = getComputedStyle(w);
+    const accent = cs.getPropertyValue("--c-accent").trim() || "#b8892c";
+    const g = ctx.createLinearGradient(0, 0, width, height);
+    g.addColorStop(0, accent);
+    g.addColorStop(0.45, "#f7e7b4");
+    g.addColorStop(0.55, accent);
+    g.addColorStop(1, accent);
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.roundRect(0, 0, width, height, 16);
+    ctx.fill();
+    for (let i = 0; i < 90; i++) {
+      ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.5})`;
+      ctx.fillRect(Math.random() * width, Math.random() * height, 1.5, 1.5);
+    }
+    ctx.fillStyle = "rgba(255,255,255,.95)";
+    ctx.font = `600 13px ${cs.getPropertyValue("--f-body") || "sans-serif"}`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("✦  SCRATCH TO REVEAL  ✦", width / 2, height / 2);
+    ctx.globalCompositeOperation = "destination-out";
+    let down = false, moves = 0;
+    const at = (e: PointerEvent) => {
+      const r = c.getBoundingClientRect();
+      return [e.clientX - r.left, e.clientY - r.top];
+    };
+    const scratch = (e: PointerEvent) => {
+      if (!down) return;
+      const [x, y] = at(e);
+      ctx.beginPath();
+      ctx.arc(x, y, 22, 0, Math.PI * 2);
+      ctx.fill();
+      if (++moves % 12 === 0) {
+        const px = ctx.getImageData(0, 0, c.width, c.height).data;
+        let clear = 0;
+        for (let i = 3; i < px.length; i += 64) if (px[i] === 0) clear++;
+        if (clear / (px.length / 64) > 0.5) setDone(true);
+      }
+    };
+    const start = (e: PointerEvent) => { down = true; c.setPointerCapture(e.pointerId); scratch(e); };
+    const end = () => { down = false; };
+    c.addEventListener("pointerdown", start);
+    c.addEventListener("pointermove", scratch);
+    c.addEventListener("pointerup", end);
+    c.addEventListener("pointercancel", end);
+    return () => {
+      c.removeEventListener("pointerdown", start);
+      c.removeEventListener("pointermove", scratch);
+      c.removeEventListener("pointerup", end);
+      c.removeEventListener("pointercancel", end);
+    };
+  }, [on, done]);
+  if (!on) return <>{children}</>;
+  return (
+    <div ref={wrap} className={`scratch ${done ? "is-revealed" : ""}`}>
+      {children}
+      <canvas ref={cv} className="scratch-foil" aria-label="Scratch to reveal the date" />
+      {!done && <button type="button" className="scratch-skip tiny" onClick={() => setDone(true)}>Tap to reveal</button>}
+    </div>
+  );
+}
+
 function Families({ d }: { d: InviteData }) {
   const f = d.families;
   const sides = [[f.side1Title, f.side1Text], [f.side2Title, f.side2Text]].filter(([t, x]) => t || x);
@@ -366,6 +530,18 @@ function Families({ d }: { d: InviteData }) {
           </div>
         ))}
       </div>
+      {f.elders?.trim() && (
+        <div className="elders">
+          <p className="eyebrow">{f.eldersTitle || "With the blessings of"}</p>
+          {f.elders.split("\n").filter((l) => l.trim()).map((l, i) => <p key={i} className="elder" style={{ "--k": i } as CSSProperties}>{l}</p>)}
+        </div>
+      )}
+      {f.kidsNote?.trim() && (
+        <div className="kids-note">
+          <p className="kids-line">“{f.kidsNote}”</p>
+          {f.kidsFrom && <p className="tiny">— {f.kidsFrom}</p>}
+        </div>
+      )}
     </div>
   );
 }
@@ -384,9 +560,32 @@ function Story({ d }: { d: InviteData }) {
   );
 }
 
+/** Where a function happens: its own address if it has one, otherwise the main venue. */
+function eventPlace(e: InviteData["events"][number], d: InviteData) {
+  return (e.address?.trim() ? [e.venue, e.address] : [e.venue, d.venueName, d.venueAddress]).filter((x) => x && x.trim()).join(", ");
+}
+const mapsUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+
 function Events({ d }: { d: InviteData }) {
+  const list = d.eventsLayout === "list";
+  const swipe = !list && d.events.length > 1;
+  const track = useRef<HTMLDivElement>(null);
+  const [cur, setCur] = useState(0);
+  const onScroll = () => {
+    const el = track.current;
+    if (!el) return;
+    const w = el.firstElementChild ? (el.firstElementChild as HTMLElement).offsetWidth : el.clientWidth;
+    setCur(Math.round(el.scrollLeft / Math.max(1, w)));
+  };
+  const go = (i: number) => {
+    const el = track.current;
+    const child = el?.children[i] as HTMLElement | undefined;
+    if (el && child) el.scrollTo({ left: child.offsetLeft - el.offsetLeft - (el.clientWidth - child.offsetWidth) / 2, behavior: "smooth" });
+  };
   return (
-    <div className="events">
+    <>
+    {swipe && <p className="swipe-hint tiny center">Swipe to see every function →</p>}
+    <div className={`events ${list ? "events-list" : ""}`} ref={track} onScroll={swipe ? onScroll : undefined}>
       {d.events.map((e) => (
         <article key={e.id} className="event">
           <div className="event-date">
@@ -396,6 +595,7 @@ function Events({ d }: { d: InviteData }) {
           <h3 className="h-item">{e.name}</h3>
           {e.description && <p className="italic muted">{e.description}</p>}
           {e.venue && <p className="event-venue">{e.venue}</p>}
+          {e.address && <p className="tiny muted pre event-address">{e.address}</p>}
           {(e.dressCode || e.colors.length > 0) && (
             <div className="dresscode">
               {e.colors.length > 0 && (
@@ -411,12 +611,23 @@ function Events({ d }: { d: InviteData }) {
             </div>
           )}
           <a className="tiny link" target="_blank" rel="noreferrer"
-            href={googleCalendarUrl({ title: `${e.name} · ${displayTitle(d)}`, date: e.date, time: e.time, endTime: "", timezone: d.timezone, location: [e.venue, d.venueName].filter(Boolean).join(", "), details: e.description })}>
+            href={googleCalendarUrl({ title: `${e.name} · ${displayTitle(d)}`, date: e.date, time: e.time, endTime: "", timezone: d.timezone, location: eventPlace(e, d), details: e.description })}>
             + Add to calendar
           </a>
+          {eventPlace(e, d) && (
+            <a className="tiny link event-directions" target="_blank" rel="noreferrer" href={mapsUrl(eventPlace(e, d))}>
+              <PinIcon /> Directions
+            </a>
+          )}
         </article>
       ))}
     </div>
+    {swipe && (
+      <div className="swipe-dots" role="tablist">
+        {d.events.map((e, i) => <button key={e.id} role="tab" aria-selected={i === cur} aria-label={e.name} className={i === cur ? "on" : ""} onClick={() => go(i)} />)}
+      </div>
+    )}
+    </>
   );
 }
 
@@ -555,6 +766,7 @@ function Album({ d, mode, slug, initial }: { d: InviteData; mode: RendererProps[
 }
 
 function Venue({ d }: { d: InviteData }) {
+  const others = d.events.filter((e) => e.address?.trim());
   const q = encodeURIComponent([d.venueName, d.venueAddress].filter(Boolean).join(", "));
   return (
     <div className="venue">
@@ -565,9 +777,48 @@ function Venue({ d }: { d: InviteData }) {
       <div className="btn-row">
         <a className="pill pill-strong" href={`https://www.google.com/maps/search/?api=1&query=${q}`} target="_blank" rel="noreferrer"><PinIcon /> Open in Google Maps</a>
         <a className="pill pill-ghost" href={`https://maps.apple.com/?q=${q}`} target="_blank" rel="noreferrer">Apple Maps</a>
+        {d.venueAddress && <CopyButton text={[d.venueName, d.venueAddress].filter(Boolean).join(", ")} />}
       </div>
+      {others.length > 0 && (
+        <div className="other-venues">
+          <p className="eyebrow">Other locations</p>
+          {others.map((e) => (
+            <div key={e.id} className="other-venue">
+              <div>
+                <p className="h-item">{e.venue || e.name}</p>
+                <p className="tiny muted">{e.name} · {formatDayMonth(e.date, d.locale)} · {formatTime(e.time, d.locale, d.timeFormat)}</p>
+                <p className="tiny pre">{e.address}</p>
+              </div>
+              <a className="pill pill-ghost pill-sm" target="_blank" rel="noreferrer" href={mapsUrl(eventPlace(e, d))}><PinIcon /> Map</a>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
+}
+
+function CopyButton({ text }: { text: string }) {
+  const [ok, setOk] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const t = document.createElement("textarea");
+      t.value = text;
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand("copy");
+      t.remove();
+    }
+    setOk(true);
+    setTimeout(() => setOk(false), 1800);
+  };
+  return <button type="button" className="pill pill-ghost" onClick={copy}>{ok ? "Copied ✓" : "Copy address"}</button>;
+}
+
+function waLink(number: string, text: string) {
+  return `https://wa.me/${number.replace(/[^\d]/g, "")}?text=${encodeURIComponent(text)}`;
 }
 
 function Rsvp({ d, mode, slug }: { d: InviteData; mode: RendererProps["mode"]; slug?: string }) {
@@ -607,12 +858,18 @@ function Rsvp({ d, mode, slug }: { d: InviteData; mode: RendererProps["mode"]; s
           </div>
           {f.attending === "yes" && (
             <>
-              <label className="row-label">
-                Number of guests
-                <select className="field small" value={f.guests} onChange={(e) => set("guests", Number(e.target.value))}>
-                  {Array.from({ length: Math.max(1, r.maxGuests || 6) }).map((_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
-                </select>
-              </label>
+              <div className="row-label">
+                <span>
+                  How many people?
+                  <br />
+                  <span className="tiny muted">including you{r.maxGuests > 1 ? ` · up to ${r.maxGuests}` : ""}</span>
+                </span>
+                <span className="stepper" role="group" aria-label="Number of people">
+                  <button type="button" aria-label="Fewer" disabled={f.guests <= 1} onClick={() => set("guests", Math.max(1, f.guests - 1))}>−</button>
+                  <output aria-live="polite">{f.guests}</output>
+                  <button type="button" aria-label="More" disabled={f.guests >= Math.max(1, r.maxGuests || 1)} onClick={() => set("guests", Math.min(Math.max(1, r.maxGuests || 1), f.guests + 1))}>+</button>
+                </span>
+              </div>
               {d.events.length > 1 && (
                 <div className="checks">
                   <span className="eyebrow">Attending</span>
@@ -632,6 +889,12 @@ function Rsvp({ d, mode, slug }: { d: InviteData; mode: RendererProps["mode"]; s
           {status && <p className="tiny center">{status}</p>}
         </div>
       ))}
+      {r.whatsapp?.replace(/[^\d]/g, "") && (
+        <a className="pill pill-wa" target="_blank" rel="noreferrer"
+          href={waLink(r.whatsapp, `Hi! This is ${f.name.trim() || "[your name]"}. ${f.attending === "no" ? "Sadly we can't make it to" : "We'd love to join you for"} ${displayTitle(d)}${f.attending === "yes" && f.guests > 1 ? ` (${f.guests} of us)` : ""}. 🎉`)}>
+          <WaIcon /> RSVP on WhatsApp
+        </a>
+      )}
       {r.contacts.length > 0 && (
         <div className="contacts">
           {r.contacts.map((c, i) => <p key={i}>{c.name}: <a href={`tel:${c.phone.replace(/[^\d+]/g, "")}`}>{c.phone}</a></p>)}
@@ -657,6 +920,7 @@ function Faq({ d }: { d: InviteData }) {
 function Closing({ d, tpl, index }: { d: InviteData; tpl: TemplateDef; index: number }) {
   return (
     <div className="closing">
+      <InviteLogo d={d} tpl={tpl} where="closing" />
       <Divider data={d} tpl={tpl} index={index} />
       <p className="italic closing-text">{d.closing.text}</p>
       <p className="names-sm">{displayTitle(d)}</p>
@@ -672,6 +936,9 @@ function Closing({ d, tpl, index }: { d: InviteData; tpl: TemplateDef; index: nu
 
 const CalIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5" /></svg>
+);
+const WaIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3Z" /></svg>
 );
 const PinIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><path d="M12 21s-7-6.3-7-12a7 7 0 1 1 14 0c0 5.7-7 12-7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>

@@ -1,0 +1,103 @@
+/* Kalamkari: folk art on tea-dyed cotton. Scoped to .tpl-kalamkari; colours from palette variables. */
+.tpl-kalamkari .km-page { position: absolute; inset: 0; background:
+  repeating-linear-gradient(0deg, transparent 0 2px, color-mix(in srgb, var(--c-primary) 6%, transparent) 2px 3px),
+  repeating-linear-gradient(90deg, transparent 0 2px, color-mix(in srgb, var(--c-primary) 6%, transparent) 2px 3px),
+  radial-gradient(circle at 16px 16px, color-mix(in srgb, var(--c-primary) 30%, transparent) 2.5px, transparent 3px) 0 0 / 32px 32px,
+  radial-gradient(circle at 0 0, color-mix(in srgb, var(--c-accent) 26%, transparent) 2px, transparent 2.5px) 0 0 / 32px 32px; }
+.tpl-kalamkari .muted { color: inherit; opacity: .85; }
+.tpl-kalamkari.invite { font-size: 14.5px; line-height: 1.7; }
+
+.tpl-kalamkari .card { border-radius: 0; background:
+  repeating-linear-gradient(0deg, transparent 0 2px, color-mix(in srgb, var(--c-text) 3.5%, transparent) 2px 3px),
+  repeating-linear-gradient(90deg, transparent 0 2px, color-mix(in srgb, var(--c-text) 3.5%, transparent) 2px 3px), var(--c-surface);
+  box-shadow: 0 0 0 2px var(--c-primary), 5px 6px 0 2px color-mix(in srgb, var(--c-accent) 85%, transparent), 0 26px 30px -18px rgba(40,20,10,.5); }
+.tpl-kalamkari .card::after { content: ""; position: absolute; inset: 13px; border: 2px solid var(--c-primary); outline: 1px solid var(--c-primary); outline-offset: 3px; pointer-events: none; }
+.tpl-kalamkari .card-inner { padding: 76px 34px 64px; }
+.tpl-kalamkari .card-wide .card-inner { padding: 64px 22px 54px; }
+.tpl-kalamkari .km-border { position: absolute; inset: 0; }
+.tpl-kalamkari .km-phool { position: absolute; width: 74px; top: -14px; }
+.tpl-kalamkari .km-phool-r { right: -14px; }
+.tpl-kalamkari .km-phool-l { left: -14px; }
+.tpl-kalamkari .km-phool-b { top: auto; bottom: -14px; width: 62px; }
+.tpl-kalamkari .km-vine { width: 220px; display: block; margin: 8px auto; }
+
+.tpl-kalamkari .eyebrow { font-family: var(--f-body); font-weight: 700; font-size: 10px; letter-spacing: .26em; }
+.tpl-kalamkari .h-section { font-size: 31px; letter-spacing: 0; line-height: 1.15; }
+.tpl-kalamkari .card-head { padding-bottom: 12px; background: radial-gradient(circle, var(--c-petal) 2.5px, transparent 3px) 50% 100% / 12px 6px repeat-x; background-size: 12px 6px; }
+.tpl-kalamkari .h-item { font-size: 22px; font-weight: 400; }
+.tpl-kalamkari .blessing-symbol { color: var(--c-primary); }
+.tpl-kalamkari .blessing-text { font-size: 23px; }
+
+/* hero */
+.tpl-kalamkari .card-hero .card-inner { padding-top: 236px; }
+.tpl-kalamkari .km-medallion { position: absolute; top: 34px; left: 50%; width: 196px; margin-left: -98px; filter: drop-shadow(3px 4px 0 color-mix(in srgb, var(--c-accent) 60%, transparent)); }
+.tpl-kalamkari .km-swim { animation: kmSwim 40s linear infinite; transform-origin: 0 0; }
+.tpl-kalamkari .monogram-lg { display: none; }
+.tpl-kalamkari .names { font-size: 52px; line-height: 1; margin: 4px 0; }
+.tpl-kalamkari .names .and { font-family: var(--f-script); font-size: 30px; letter-spacing: 0; text-transform: none; margin: 4px 0 2px; font-weight: 700; }
+.tpl-kalamkari.invite .tagline { font-size: 25px; color: var(--c-accent); font-weight: 700; }
+.tpl-kalamkari .hero .hero-date { margin: 8px 0 2px; }
+.tpl-kalamkari .hd-weekday, .tpl-kalamkari .hd-month { font-family: var(--f-body); font-weight: 700; font-size: 10px; letter-spacing: .16em; border-color: var(--c-primary); border-width: 2px 0; border-style: solid; color: var(--c-accent); }
+.tpl-kalamkari .hd-day { font-size: 54px; }
+.tpl-kalamkari .hero-venue { font-family: var(--f-heading); color: var(--c-primary); font-size: 20px; }
+.tpl-kalamkari .card-hero.in-view .km-medallion { animation: kmStamp .9s cubic-bezier(.2,1.4,.4,1) both; }
+.tpl-kalamkari .card-hero.in-view .hero > * { animation: kmRise .9s .35s both; }
+.tpl-kalamkari.mode-thumb .km-medallion, .tpl-kalamkari.mode-thumb .hero > * { animation: none !important; }
+
+.tpl-kalamkari .pill { border-radius: 0; border: 2px solid var(--c-primary); background: var(--c-surface); font-size: 13px; font-weight: 700; box-shadow: 3px 3px 0 var(--c-petal); }
+.tpl-kalamkari .pill-date { white-space: nowrap; padding: 10px 10px; font-size: 12px; }
+.tpl-kalamkari .pill-strong { background: var(--c-primary); color: var(--c-surface); box-shadow: 3px 3px 0 var(--c-accent); }
+.tpl-kalamkari .pill-wa { box-shadow: 3px 3px 0 var(--c-accent); }
+.tpl-kalamkari .cd-unit { border-radius: 0; border: 2px solid var(--c-primary); background: color-mix(in srgb, var(--c-petal) 22%, var(--c-surface)); box-shadow: 3px 3px 0 var(--c-accent); }
+.tpl-kalamkari .cd-unit:nth-child(even) { background: var(--c-accent); }
+.tpl-kalamkari .cd-unit:nth-child(even) .cd-num, .tpl-kalamkari .cd-unit:nth-child(even) .cd-label { color: var(--c-surface); }
+.tpl-kalamkari .cd-label { font-size: 8.5px; font-weight: 700; opacity: .85; }
+.tpl-kalamkari .event { border-radius: 0; border: 2px solid var(--c-primary); background: var(--c-surface); box-shadow: 4px 4px 0 var(--c-petal); outline: 1px solid var(--c-primary); outline-offset: -7px; }
+.tpl-kalamkari .events { padding-bottom: 18px; }
+.tpl-kalamkari .event-day { color: var(--c-accent); }
+.tpl-kalamkari .dresscode { border-radius: 0; border: 1px solid var(--c-primary); }
+.tpl-kalamkari .dresscode .eyebrow { letter-spacing: .12em; }
+.tpl-kalamkari .story { border-left: 2px solid var(--c-primary); }
+.tpl-kalamkari .story li::before { border-radius: 0; left: -29px; width: 12px; height: 12px; background: var(--c-petal); border: 2px solid var(--c-primary); transform: rotate(45deg); box-sizing: border-box; }
+.tpl-kalamkari .story-when { font-weight: 700; }
+.tpl-kalamkari .field { border-radius: 0; border: 2px solid var(--c-primary); background: color-mix(in srgb, var(--c-surface) 60%, white); font-size: 14.5px; }
+.tpl-kalamkari .seg { border-radius: 0; border: 2px solid var(--c-primary); }
+.tpl-kalamkari .seg button { font-size: 13px; }
+.tpl-kalamkari .wish { border-left: 4px solid var(--c-accent); border-radius: 0; background: color-mix(in srgb, var(--c-petal) 16%, var(--c-surface)); }
+.tpl-kalamkari .dropzone { border-radius: 0; border: 2px dashed var(--c-primary); }
+.tpl-kalamkari .faq summary { font-size: 18px; }
+.tpl-kalamkari .faq details { border-bottom: 2px dotted var(--c-primary); }
+.tpl-kalamkari .names-sm { font-size: 27px; }
+.tpl-kalamkari .venue-name { font-size: 29px; }
+.tpl-kalamkari .map { border-radius: 0; border: 2px solid var(--c-primary); box-sizing: border-box; }
+.tpl-kalamkari .swipe-dots button { border-radius: 0; background: var(--c-primary); }
+.tpl-kalamkari .kids-note { border-radius: 0; }
+
+/* opener: a cloth-bound storybook */
+.tpl-kalamkari .opener { background:
+  radial-gradient(circle at 16px 16px, color-mix(in srgb, var(--c-primary) 30%, transparent) 2.5px, transparent 3px) 0 0 / 32px 32px,
+  radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--c-surface) 60%, var(--c-bg)), var(--c-bg) 70%); }
+.tpl-kalamkari .book-cover-front { background:
+  repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,0,0,.06) 2px 3px), repeating-linear-gradient(90deg, transparent 0 2px, rgba(0,0,0,.06) 2px 3px), var(--c-primary); }
+.tpl-kalamkari .book-cover-front::before { border: 2px solid var(--c-petal); outline: 6px double var(--c-petal); outline-offset: 4px; border-radius: 0; inset: 26px 24px 26px 32px; }
+.tpl-kalamkari .km-open { position: relative; z-index: 1; }
+.tpl-kalamkari .km-open-phool { width: 150px; display: block; --c-primary: var(--km-ink); }
+.tpl-kalamkari .book-cover-front .km-open-phool { animation: kmTurn 50s linear infinite; }
+.tpl-kalamkari .book-cover-front { --km-ink: color-mix(in srgb, var(--c-surface) 92%, var(--c-petal)); }
+.tpl-kalamkari .book-page { --km-ink: var(--c-primary); }
+.tpl-kalamkari .book-page .km-open-phool { width: 110px; --c-primary: unset; }
+.tpl-kalamkari .book-cover-eyebrow { font-family: var(--f-body); font-weight: 700; position: relative; }
+.tpl-kalamkari .book-cover-rule { background: var(--c-petal); height: 2px; position: relative; }
+.tpl-kalamkari .book-page-text { color: var(--c-accent); font-weight: 700; }
+.tpl-kalamkari .opener-hint { background: var(--c-surface); border: 2px solid var(--c-primary); padding: 4px 14px; font-style: normal; font-size: 13px; }
+
+.tpl-kalamkari .kids-note { background: color-mix(in srgb, var(--c-petal) 18%, var(--c-surface)); }
+.tpl-kalamkari .dresscode .eyebrow { letter-spacing: .06em; font-size: 9px; }
+.tpl-kalamkari .invite-logo-hero { width: 100px; }
+@keyframes kmSwim { to { transform: rotate(360deg); } }
+@keyframes kmTurn { to { transform: rotate(360deg); } }
+@keyframes kmStamp { from { opacity: 0; transform: scale(1.4) rotate(-12deg); } }
+@keyframes kmRise { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) {
+  .tpl-kalamkari .km-swim, .tpl-kalamkari .km-open-phool, .tpl-kalamkari .card-hero.in-view .km-medallion, .tpl-kalamkari .card-hero.in-view .hero > * { animation: none; }
+}

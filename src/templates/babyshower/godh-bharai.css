@@ -1,0 +1,48 @@
+.tpl-godh-bharai .gb-page { position: absolute; inset: 0; background:
+  radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--c-surface) 80%, transparent), transparent 55%),
+  radial-gradient(circle, color-mix(in srgb, var(--c-petal) 55%, transparent) 3px, transparent 3.6px) 0 0 / 40px 40px,
+  radial-gradient(circle, color-mix(in srgb, var(--c-primary) 16%, transparent) 1.6px, transparent 2.2px) 20px 20px / 40px 40px; }
+.tpl-godh-bharai .muted { color: inherit; }
+.tpl-godh-bharai .card { border-radius: 26px; border: 2px solid var(--c-primary); box-shadow: 0 0 0 4px var(--c-surface), 0 0 0 5.5px var(--c-accent), 0 22px 30px -16px color-mix(in srgb, var(--c-primary) 70%, transparent); margin: 0 5px;
+  background: radial-gradient(circle at 50% 0%, var(--c-surface) 40%, color-mix(in srgb, var(--c-petal) 12%, var(--c-surface))); }
+.tpl-godh-bharai .gb-toran { position: absolute; top: 0; left: 0; width: 100%; height: auto; }
+.tpl-godh-bharai .gb-leaf { animation: gbSway 3.6s ease-in-out infinite; }
+.tpl-godh-bharai .gb-jhula-hero { position: absolute; top: 74px; left: 50%; width: 176px; margin-left: -88px; }
+.tpl-godh-bharai .gb-swing { transform-origin: 0 6px; animation: gbSwing 4.4s ease-in-out infinite; }
+.tpl-godh-bharai .gb-lotus { position: absolute; }
+.tpl-godh-bharai .gb-lotus-b { bottom: 12px; left: 50%; width: 92px; margin-left: -46px; }
+.tpl-godh-bharai .gb-lotus-sm { width: 64px; margin-left: -32px; opacity: .85; }
+.tpl-godh-bharai .card:not(.card-hero) .card-inner { padding-bottom: 76px; }
+.tpl-godh-bharai .card-wide:not(.card-hero) .card-inner { padding-top: 64px; }
+.tpl-godh-bharai.hero-framed .card-hero .card-inner { margin: 0; border: 0; padding: 252px 22px 48px; }
+.tpl-godh-bharai .hero .monogram-lg, .tpl-godh-bharai .hero .invite-logo-hero { display: none; }
+.tpl-godh-bharai .blessing-symbol { color: var(--c-primary); margin-top: 16px; }
+.tpl-godh-bharai .eyebrow { font-family: var(--f-body); font-weight: 600; letter-spacing: .24em; }
+.tpl-godh-bharai .hero-eyebrow { font-family: var(--f-heading); font-weight: 400; font-size: 17px; letter-spacing: .14em; color: var(--c-surface); background: var(--c-primary); padding: 7px 22px 6px; position: relative;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%, 10px 50%); }
+.tpl-godh-bharai .names { font-size: 50px; line-height: 1.02; margin: 12px 0 6px; }
+.tpl-godh-bharai .names .and { font-family: var(--f-script); font-size: 38px; text-transform: none; letter-spacing: 0; margin: 0; line-height: 1.1; }
+.tpl-godh-bharai .tagline { font-size: 31px; color: var(--c-primary); }
+.tpl-godh-bharai .subtitle { font-style: normal; max-width: 270px; }
+.tpl-godh-bharai .h-section { font-size: 30px; }
+.tpl-godh-bharai .pill { border: 1.5px solid var(--c-primary); background: var(--c-surface); font-weight: 500; }
+.tpl-godh-bharai .pill-date { white-space: nowrap; font-size: 15px; padding: 10px 16px; background: var(--c-petal); color: var(--c-text); box-shadow: 0 3px 0 var(--c-primary); }
+.tpl-godh-bharai .pill-strong { background: var(--c-primary); color: var(--c-surface); }
+.tpl-godh-bharai .hero-venue { font-family: var(--f-heading); color: var(--c-primary); }
+.tpl-godh-bharai .gb-feet { width: 210px; height: 28px; display: block; margin: 4px auto; }
+.tpl-godh-bharai .cd-unit { border: 1.5px solid var(--c-primary); border-radius: 50% 50% 16px 16px / 40% 40% 16px 16px; background: var(--c-petal); padding: 18px 0 10px; box-shadow: inset 0 0 0 3px var(--c-surface); }
+.tpl-godh-bharai .cd-unit:nth-child(even) { background: color-mix(in srgb, var(--c-petal) 35%, var(--c-surface)); }
+.tpl-godh-bharai .cd-num { font-size: 28px; color: var(--c-primary); }
+.tpl-godh-bharai .cd-label { opacity: .9; font-weight: 500; font-size: 10px; letter-spacing: .1em; }
+.tpl-godh-bharai .event { border: 1.5px solid var(--c-primary); border-radius: 22px; background: color-mix(in srgb, var(--c-petal) 16%, var(--c-surface)); box-shadow: inset 0 0 0 4px var(--c-surface), inset 0 0 0 5px color-mix(in srgb, var(--c-accent) 60%, transparent); flex-basis: 84%; }
+.tpl-godh-bharai .event-day { color: var(--c-primary); }
+.tpl-godh-bharai .field { border-radius: 14px; }
+.tpl-godh-bharai .wish { border-left: 0; border-radius: 16px; background: color-mix(in srgb, var(--c-petal) 20%, var(--c-surface)); }
+.tpl-godh-bharai .map { border-radius: 18px; border: 1.5px solid var(--c-primary); }
+.tpl-godh-bharai .names-sm { font-family: var(--f-script); font-size: 40px; }
+.tpl-godh-bharai .opener { background: radial-gradient(circle at 50% 40%, var(--c-surface), var(--c-bg) 72%); }
+.tpl-godh-bharai .scroll-paper { height: 150px; overflow: hidden; }
+.tpl-godh-bharai .gb-jhula-open { width: 150px; flex: none; }
+@keyframes gbSway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes gbSwing { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@media (prefers-reduced-motion: reduce) { .tpl-godh-bharai .gb-leaf, .tpl-godh-bharai .gb-swing { animation: none; } }

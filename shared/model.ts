@@ -1,3 +1,5 @@
+import type { LogoStyle } from "./logo";
+import { LOGO_STYLES } from "./logo";
 // Shared between the browser app and the Cloudflare Worker. No DOM or Worker APIs here.
 
 export type Palette = {
@@ -25,6 +27,7 @@ export type SectionKey =
   | "blessing"
   | "hero"
   | "countdown"
+  | "plan"
   | "families"
   | "story"
   | "events"
@@ -36,7 +39,7 @@ export type SectionKey =
   | "faq"
   | "closing";
 
-export const SECTION_KEYS: SectionKey[] = ["blessing", "hero", "countdown", "families", "story", "events", "gallery", "wishes", "album", "venue", "rsvp", "faq", "closing"];
+export const SECTION_KEYS: SectionKey[] = ["blessing", "hero", "countdown", "plan", "families", "story", "events", "gallery", "wishes", "album", "venue", "rsvp", "faq", "closing"];
 
 export type Section = { key: SectionKey; enabled: boolean; title: string };
 
@@ -46,6 +49,7 @@ export type EventItem = {
   date: string; // YYYY-MM-DD
   time: string; // HH:MM 24h, local to the invite timezone
   venue: string;
+  address?: string; // if this function is somewhere else; blank = the main venue
   description: string;
   dressCode: string;
   colors: string[];
@@ -55,7 +59,7 @@ export type Contact = { name: string; phone: string };
 export type StoryItem = { id: string; when: string; title: string; text: string };
 export type FaqItem = { id: string; q: string; a: string };
 
-export type Opener = "scroll" | "envelope" | "curtain" | "box" | "fade" | "none";
+export type Opener = "scroll" | "envelope" | "book" | "doors" | "curtain" | "box" | "fade" | "none";
 export type EffectKind =
   | "petals"
   | "roses"
@@ -70,6 +74,10 @@ export type EffectKind =
   | "snow"
   | "lanterns"
   | "fireflies"
+  | "butterflies"
+  | "gold-dust"
+  | "fireworks"
+  | "diyas"
   | "none";
 
 export type NameMode = "couple" | "single" | "group";
@@ -84,6 +92,7 @@ export type InviteData = {
   name2: string; // partner 2 (couple mode)
   joiner: string; // "and", "&", "weds"
   monogram: string; // empty = initials
+  logo?: { style: LogoStyle; font?: string; showDate?: boolean }; // personalised initials logo (see shared/logo.ts)
   date: string;
   time: string;
   endTime: string;
@@ -99,10 +108,16 @@ export type InviteData = {
   largeText: boolean;
   sections: Section[];
   blessing: { symbol: string; text: string; subtext: string };
-  hero: { eyebrow: string; tagline: string; subtitle: string };
-  families: { intro: string; side1Title: string; side1Text: string; side2Title: string; side2Text: string };
+  hero: { eyebrow: string; tagline: string; subtitle: string; typeNames?: boolean; greeting?: string; scratchReveal?: boolean }; // greeting: word before a guest's name on personal links ("Dear", "Respected")
+  families: {
+    intro: string; side1Title: string; side1Text: string; side2Title: string; side2Text: string;
+    eldersTitle?: string; elders?: string; // "Aashirwad": blessings of grandparents/elders, one per line
+    kidsNote?: string; kidsFrom?: string; // a playful line from the little ones ("Mere chachu ki shaadi mein zaroor aana!")
+  };
   story: { items: StoryItem[] };
   events: EventItem[];
+  eventsLayout?: "list" | "swipe";
+  whatsappGroup?: string; // invite link to a guests' WhatsApp group / community
   faq: { items: FaqItem[] };
   music: { url: string; name: string };
   gallery: { subtitle: string; photos: string[] };
@@ -117,6 +132,7 @@ export type InviteData = {
     askDietary: boolean;
     customQuestion: string;
     maxGuests: number;
+    whatsapp?: string; // number guests can RSVP to on WhatsApp with a pre-filled message
   };
   closing: { text: string; hashtag: string; instagram: string };
   shareImage?: string; // /media/<id> made from the first gallery photo
@@ -138,16 +154,16 @@ export type OccasionDef = {
 };
 
 export const OCCASIONS: OccasionDef[] = [
-  { id: "wedding", label: "Wedding", emoji: "💍", blurb: "Multi-day functions, dress codes, RSVPs and a shared album", nameMode: "couple", nameLabels: ["Partner 1", "Partner 2"], defaultEffect: "petals", sectionTitles: { gallery: "Before the big day", events: "The Celebrations" }, enabled: ["blessing", "hero", "countdown", "families", "story", "events", "gallery", "wishes", "album", "venue", "rsvp", "faq", "closing"] },
-  { id: "engagement", label: "Engagement", emoji: "💐", blurb: "Roka, ring ceremony, sagai or engagement party", nameMode: "couple", nameLabels: ["Partner 1", "Partner 2"], defaultEffect: "hearts", sectionTitles: { gallery: "Us, so far", events: "The Programme" }, enabled: ["hero", "countdown", "families", "story", "events", "gallery", "wishes", "venue", "rsvp", "closing"] },
-  { id: "birthday", label: "Birthday", emoji: "🎂", blurb: "Milestones, kids' parties, surprise bashes", nameMode: "single", nameLabels: ["Birthday star"], defaultEffect: "confetti", sectionTitles: { gallery: "Through the years", events: "The Plan", families: "Hosted by" }, enabled: ["hero", "countdown", "events", "gallery", "wishes", "album", "venue", "rsvp", "faq", "closing"] },
-  { id: "anniversary", label: "Anniversary", emoji: "🥂", blurb: "Silver, golden or any year worth celebrating", nameMode: "couple", nameLabels: ["Partner 1", "Partner 2"], defaultEffect: "sparkles", sectionTitles: { gallery: "Our years together", story: "Our Journey" }, enabled: ["hero", "countdown", "story", "events", "gallery", "wishes", "album", "venue", "rsvp", "closing"] },
-  { id: "babyshower", label: "Baby Shower", emoji: "🍼", blurb: "Godh bharai, baby shower, gender reveal", nameMode: "couple", nameLabels: ["Parent 1", "Parent 2"], defaultEffect: "bubbles", sectionTitles: { gallery: "Waiting for you", events: "The Celebration" }, enabled: ["blessing", "hero", "countdown", "events", "gallery", "wishes", "venue", "rsvp", "closing"] },
-  { id: "housewarming", label: "Housewarming", emoji: "🏡", blurb: "Griha pravesh, new home, moving-in party", nameMode: "group", nameLabels: ["Hosts (e.g. The Kapoors)"], defaultEffect: "marigold", sectionTitles: { gallery: "Our new home", events: "Programme" }, enabled: ["blessing", "hero", "countdown", "events", "gallery", "wishes", "venue", "rsvp", "closing"] },
-  { id: "office", label: "Office Party", emoji: "🎉", blurb: "Annual day, offsites, launches, team dinners", nameMode: "group", nameLabels: ["Company or team"], defaultEffect: "confetti", sectionTitles: { events: "Agenda", gallery: "Last year's highlights", faq: "Good to know" }, enabled: ["hero", "countdown", "events", "gallery", "album", "venue", "rsvp", "faq", "closing"] },
-  { id: "festive", label: "Festive Party", emoji: "🪔", blurb: "Diwali, Christmas, Eid, Holi, New Year", nameMode: "group", nameLabels: ["Hosts"], defaultEffect: "lanterns", sectionTitles: { events: "The Evening", gallery: "Moments" }, enabled: ["blessing", "hero", "countdown", "events", "gallery", "wishes", "album", "venue", "rsvp", "closing"] },
-  { id: "graduation", label: "Graduation", emoji: "🎓", blurb: "Convocation, graduation party, results celebration", nameMode: "single", nameLabels: ["Graduate"], defaultEffect: "confetti", sectionTitles: { gallery: "The journey", events: "The Celebration" }, enabled: ["hero", "countdown", "story", "events", "gallery", "wishes", "venue", "rsvp", "closing"] },
-  { id: "farewell", label: "Farewell & Retirement", emoji: "🌅", blurb: "Retirement, send-offs, going-away parties", nameMode: "single", nameLabels: ["Guest of honour"], defaultEffect: "fireflies", sectionTitles: { story: "The Journey", gallery: "Memories", wishes: "Leave a message" }, enabled: ["hero", "countdown", "story", "events", "gallery", "wishes", "album", "venue", "rsvp", "closing"] },
+  { id: "wedding", label: "Wedding", emoji: "💍", blurb: "Multi-day functions, dress codes, RSVPs and a shared album", nameMode: "couple", nameLabels: ["Partner 1", "Partner 2"], defaultEffect: "petals", sectionTitles: { gallery: "Before the big day", events: "The Celebrations" }, enabled: ["blessing", "hero", "countdown", "plan", "families", "story", "events", "gallery", "wishes", "album", "venue", "rsvp", "faq", "closing"] },
+  { id: "engagement", label: "Engagement", emoji: "💐", blurb: "Roka, ring ceremony, sagai or engagement party", nameMode: "couple", nameLabels: ["Partner 1", "Partner 2"], defaultEffect: "hearts", sectionTitles: { gallery: "Us, so far", events: "The Programme" }, enabled: ["hero", "countdown", "plan", "families", "story", "events", "gallery", "wishes", "venue", "rsvp", "closing"] },
+  { id: "birthday", label: "Birthday", emoji: "🎂", blurb: "Milestones, kids' parties, surprise bashes", nameMode: "single", nameLabels: ["Birthday star"], defaultEffect: "confetti", sectionTitles: { gallery: "Through the years", events: "The Plan", families: "Hosted by" }, enabled: ["hero", "countdown", "plan", "events", "gallery", "wishes", "album", "venue", "rsvp", "faq", "closing"] },
+  { id: "anniversary", label: "Anniversary", emoji: "🥂", blurb: "Silver, golden or any year worth celebrating", nameMode: "couple", nameLabels: ["Partner 1", "Partner 2"], defaultEffect: "sparkles", sectionTitles: { gallery: "Our years together", story: "Our Journey" }, enabled: ["hero", "countdown", "plan", "story", "events", "gallery", "wishes", "album", "venue", "rsvp", "closing"] },
+  { id: "babyshower", label: "Baby Shower", emoji: "🍼", blurb: "Godh bharai, baby shower, gender reveal", nameMode: "couple", nameLabels: ["Parent 1", "Parent 2"], defaultEffect: "bubbles", sectionTitles: { gallery: "Waiting for you", events: "The Celebration" }, enabled: ["blessing", "hero", "countdown", "plan", "events", "gallery", "wishes", "venue", "rsvp", "closing"] },
+  { id: "housewarming", label: "Housewarming", emoji: "🏡", blurb: "Griha pravesh, new home, moving-in party", nameMode: "group", nameLabels: ["Hosts (e.g. The Kapoors)"], defaultEffect: "marigold", sectionTitles: { gallery: "Our new home", events: "Programme" }, enabled: ["blessing", "hero", "countdown", "plan", "events", "gallery", "wishes", "venue", "rsvp", "closing"] },
+  { id: "office", label: "Office Party", emoji: "🎉", blurb: "Annual day, offsites, launches, team dinners", nameMode: "group", nameLabels: ["Company or team"], defaultEffect: "confetti", sectionTitles: { events: "Agenda", gallery: "Last year's highlights", faq: "Good to know" }, enabled: ["hero", "countdown", "plan", "events", "gallery", "album", "venue", "rsvp", "faq", "closing"] },
+  { id: "festive", label: "Festive Party", emoji: "🪔", blurb: "Diwali, Christmas, Eid, Holi, New Year", nameMode: "group", nameLabels: ["Hosts"], defaultEffect: "lanterns", sectionTitles: { events: "The Evening", gallery: "Moments" }, enabled: ["blessing", "hero", "countdown", "plan", "events", "gallery", "wishes", "album", "venue", "rsvp", "closing"] },
+  { id: "graduation", label: "Graduation", emoji: "🎓", blurb: "Convocation, graduation party, results celebration", nameMode: "single", nameLabels: ["Graduate"], defaultEffect: "confetti", sectionTitles: { gallery: "The journey", events: "The Celebration" }, enabled: ["hero", "countdown", "plan", "story", "events", "gallery", "wishes", "venue", "rsvp", "closing"] },
+  { id: "farewell", label: "Farewell & Retirement", emoji: "🌅", blurb: "Retirement, send-offs, going-away parties", nameMode: "single", nameLabels: ["Guest of honour"], defaultEffect: "fireflies", sectionTitles: { story: "The Journey", gallery: "Memories", wishes: "Leave a message" }, enabled: ["hero", "countdown", "plan", "story", "events", "gallery", "wishes", "album", "venue", "rsvp", "closing"] },
 ];
 
 export function getOccasion(id: string | undefined): OccasionDef {
@@ -168,6 +184,7 @@ const DEFAULT_TITLES: Record<SectionKey, string> = {
   rsvp: "RSVP",
   faq: "Good to know",
   closing: "",
+  plan: "Plan your day",
 };
 
 export const SECTION_LABELS: Record<SectionKey, string> = {
@@ -184,6 +201,7 @@ export const SECTION_LABELS: Record<SectionKey, string> = {
   rsvp: "RSVP",
   faq: "FAQ",
   closing: "Closing note",
+  plan: "Quick actions (calendar, WhatsApp group, directions)",
 };
 
 export const FONTS = [
@@ -221,6 +239,17 @@ export const LOCALES = [
   { value: "en-SG", label: "English (Singapore)" },
 ];
 
+/** Default invocation text for each blessing symbol: [text, subtext]. */
+export const BLESSING_TEXT: Record<string, [string, string]> = {
+  "ॐ": ["Om Shri Ganeshaya Namah", "With the blessings of Lord Ganesha and our elders"],
+  "श्री": ["Shri Ganeshaya Namah", "With the blessings of the Almighty and our elders"],
+  "卐": ["Shri Ganeshaya Namah", "With the blessings of the Almighty and our elders"],
+  "ੴ": ["Ik Onkar Satnam Waheguru", "With the blessings of Waheguru and our elders"],
+  "✝": ["Two are better than one", "Ecclesiastes 4:9"],
+  "✡": ["Kol sasson v'kol simcha", "The voice of joy and the voice of gladness"],
+  "☪": ["Bismillah ir-Rahman ir-Rahim", "In the name of Allah, the Most Gracious, the Most Merciful"],
+};
+
 export const BLESSING_SYMBOLS = [
   { value: "", label: "None" },
   { value: "ॐ", label: "ॐ Om" },
@@ -249,6 +278,10 @@ export const EFFECTS: { value: EffectKind; label: string }[] = [
   { value: "snow", label: "Snowfall" },
   { value: "lanterns", label: "Sky lanterns" },
   { value: "fireflies", label: "Fireflies" },
+  { value: "butterflies", label: "Butterflies" },
+  { value: "gold-dust", label: "Gold dust" },
+  { value: "fireworks", label: "Fireworks" },
+  { value: "diyas", label: "Floating diyas" },
   { value: "none", label: "None" },
 ];
 
@@ -372,10 +405,24 @@ function samples(o: OccasionId, indian: boolean): Sample {
   }
 }
 
+export const DEFAULT_LOOK = {
+  palette: { primary: "#7a1f2b", accent: "#b8892c", background: "#f6efe3", surface: "#fffaf2", text: "#3b2a22", petal: "#c2414f" },
+  headingFont: "Cormorant Garamond",
+  bodyFont: "Jost",
+  scriptFont: "Great Vibes",
+  opener: "fade" as Opener,
+  effect: "petals" as EffectKind,
+};
+
+function stripUndefined<T extends object>(o: T): Partial<T> {
+  return Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== "")) as Partial<T>;
+}
+
 export function createInviteData(
   occasion: OccasionId,
   look: Pick<InviteData, "palette" | "headingFont" | "bodyFont" | "scriptFont" | "opener" | "effect"> & { locale?: string; blessingSymbol?: string },
 ): InviteData {
+  look = { ...DEFAULT_LOOK, ...stripUndefined(look), palette: { ...DEFAULT_LOOK.palette, ...(look.palette || {}) } };
   const occ = getOccasion(occasion);
   const locale = look.locale || "en-IN";
   const indian = locale === "en-IN";
@@ -412,13 +459,13 @@ export function createInviteData(
     sections,
     blessing: {
       symbol: look.blessingSymbol ?? "",
-      text: look.blessingSymbol === "✝" ? "Two are better than one" : look.blessingSymbol === "ॐ" ? "Om Shri Ganeshaya Namah" : look.blessingSymbol ? "Shri Ganeshaya Namah" : "",
-      subtext: look.blessingSymbol === "✝" ? "Ecclesiastes 4:9" : "With the blessings of the Almighty and our elders",
+      text: BLESSING_TEXT[look.blessingSymbol ?? ""]?.[0] ?? (look.blessingSymbol ? "With the blessings of the Almighty" : ""),
+      subtext: BLESSING_TEXT[look.blessingSymbol ?? ""]?.[1] ?? "With the blessings of the Almighty and our elders",
     },
     hero: s.hero ?? { eyebrow: "", tagline: "", subtitle: "" },
     families: couple && occ.id === "wedding"
       ? indian
-        ? { intro: "With joy in our hearts, we invite you to celebrate the wedding of our children", side1Title: "The bride's family", side1Text: "Mrs. & Mr. Rohan Sharma", side2Title: "The groom's family", side2Text: "Mrs. & Mr. Vikram Kapoor" }
+        ? { intro: "With joy in our hearts, we invite you to celebrate the wedding of our children", side1Title: "The bride's family", side1Text: "Mrs. & Mr. Rohan Sharma", side2Title: "The groom's family", side2Text: "Mrs. & Mr. Vikram Kapoor", eldersTitle: "Aashirwad", elders: "Smt. Kamla Devi & Late Shri Ram Prasad Sharma\nSmt. Savitri & Shri Harish Kapoor", kidsNote: "मेरे चाचू की शादी में ज़रूर आना!", kidsFrom: "Pihu, Aarav & Kiaan" }
         : { intro: "Together with their families", side1Title: "Parents of the bride", side1Text: "Sarah & Michael Bennett", side2Title: "Parents of the groom", side2Text: "Emma & David Clarke" }
       : { intro: "With love from", side1Title: "", side1Text: s.name1, side2Title: "", side2Text: "" },
     story: {
@@ -464,6 +511,7 @@ export function normalizeInviteData(raw: unknown, fallback: InviteData): InviteD
     rsvp: { ...base.rsvp, ...(d.rsvp || {}) },
     closing: { ...base.closing, ...(d.closing || {}) },
     music: { ...base.music, ...(d.music || {}) },
+    logo: { style: "auto", showDate: true, ...(base.logo || {}), ...(d.logo || {}) },
     story: { items: Array.isArray(d.story?.items) ? d.story!.items.slice(0, 20) : base.story.items },
     faq: { items: Array.isArray(d.faq?.items) ? d.faq!.items.slice(0, 30) : base.faq.items },
     events: Array.isArray(d.events) ? d.events.slice(0, 30) : base.events,
@@ -471,9 +519,12 @@ export function normalizeInviteData(raw: unknown, fallback: InviteData): InviteD
   out.occasion = getOccasion(out.occasion).id;
   out.name1 = str(out.name1, "", 80);
   out.name2 = str(out.name2, "", 80);
+  out.monogram = str(out.monogram, "", 12);
+  if (out.logo && !["auto", "text", ...LOGO_STYLES.map((x) => x.id)].includes(out.logo.style)) out.logo.style = "auto";
+  if (out.logo?.font && !FONTS.includes(out.logo.font)) delete out.logo.font;
   out.gallery.photos = (Array.isArray(out.gallery.photos) ? out.gallery.photos : []).filter((u) => typeof u === "string" && u.startsWith("/media/")).slice(0, 40);
   if (out.music.url && !out.music.url.startsWith("/media/")) out.music = { url: "", name: "" };
-  for (const k of Object.keys(out.palette) as (keyof Palette)[]) if (!/^#[0-9a-fA-F]{3,8}$/.test(out.palette[k])) out.palette[k] = base.palette[k];
+  for (const k of Object.keys(DEFAULT_LOOK.palette) as (keyof Palette)[]) if (!/^#[0-9a-fA-F]{3,8}$/.test(out.palette[k])) out.palette[k] = base.palette[k];
   const seen = new Set<SectionKey>();
   const sections: Section[] = [];
   for (const s of Array.isArray(d.sections) ? d.sections : base.sections) {
@@ -490,8 +541,8 @@ export function normalizeInviteData(raw: unknown, fallback: InviteData): InviteD
 /* ---------------- Pricing ---------------- */
 
 export const PRICES = {
-  INR: { amount: 49900, display: "₹499", label: "India: UPI, cards, netbanking, wallets" },
-  USD: { amount: 600, display: "$6", label: "International cards (US, UK, EU and more)" },
+  INR: { amount: 19900, display: "₹199", label: "India: UPI, cards, netbanking, wallets" },
+  USD: { amount: 300, display: "$3", label: "International cards (US, UK, EU and more)" },
 } as const;
 export type Currency = keyof typeof PRICES;
 export const isCurrency = (c: unknown): c is Currency => typeof c === "string" && c in PRICES;

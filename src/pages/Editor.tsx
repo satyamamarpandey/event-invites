@@ -20,6 +20,10 @@ import { makeShareImage, uploadBlob, uploadPhoto } from "@/lib/image";
 import { api, signIn, useMe } from "@/lib/api";
 import { fallbackTemplate, getTemplate, templatesFor } from "@/templates/registry";
 import { applyLook } from "@/lib/templates";
+import { LOGO_STYLES, logoParts, logoSvg, resolveLogoStyle, type LogoStyle } from "@shared/logo";
+import { downloadLogoPng, downloadLogoSvg } from "@/lib/logo";
+import type { TemplateDef } from "@/templates/types";
+import { themeVars, logoFontOf, useGoogleFonts } from "@/invite/Renderer";
 import TemplateThumb from "@/components/TemplateThumb";
 
 type Props = {
@@ -53,6 +57,57 @@ function timezones(): string[] {
     if (all?.length) return Array.from(new Set([...COMMON_TZ, ...all]));
   } catch {}
   return COMMON_TZ;
+}
+
+const LOGO_FONTS = ["Playfair Display", "Bodoni Moda", "Cormorant Garamond", "Cinzel", "Italiana", "Marcellus"];
+
+function LogoPicker({ data, tpl, up }: { data: InviteData; tpl: TemplateDef; up: (f: (d: InviteData) => void) => void }) {
+  const current = resolveLogoStyle(data.logo?.style, tpl.look.logoStyle, data.occasion);
+  const font = logoFontOf(data, tpl);
+  const [busy, setBusy] = useState("");
+  useGoogleFonts([font, ...LOGO_FONTS]);
+  const parts = logoParts(data);
+  const setLogo = (patch: Partial<NonNullable<InviteData["logo"]>>) => up((d) => void (d.logo = { style: "auto", showDate: true, ...(d.logo || {}), ...patch }));
+  const file = `logo-${(parts.a + (parts.b ?? "")).toLowerCase()}`;
+  const run = async (kind: string, f: () => Promise<void>) => {
+    setBusy(kind);
+    try { await f(); } finally { setBusy(""); }
+  };
+  const drawn = current === "text" ? "botanical" : current;
+  return (
+    <>
+      <p className="hint">Made from your initials ({parts.b ? `${parts.a} & ${parts.b}` : parts.a}). It appears on the opening screen, the top of the invite, the closing, and as the icon of your link.</p>
+      <div className="logo-grid" style={themeVars(data)}>
+        {LOGO_STYLES.map((l) => (
+          <button key={l.id} type="button" className={`logo-opt ${current === l.id ? "on" : ""}`} onClick={() => setLogo({ style: l.id as LogoStyle })} title={l.label}>
+            <span className="logo-opt-art" dangerouslySetInnerHTML={{ __html: logoSvg({ ...parts, style: l.id, ink: "var(--c-primary)", accent: "var(--c-accent)", bg: "var(--c-surface)", heading: "var(--f-heading)", script: "var(--f-script)", font: `"${font}", serif`, uid: `pick-${l.id}` }) }} />
+            <span className="logo-opt-label">{l.label}</span>
+          </button>
+        ))}
+        <button type="button" className={`logo-opt logo-opt-text ${current === "text" ? "on" : ""}`} onClick={() => setLogo({ style: "text" })}>
+          <span className="logo-opt-art"><span style={{ fontFamily: "var(--f-heading)", color: "var(--c-primary)", fontSize: 22 }}>{parts.b ? `${parts.a} & ${parts.b}` : parts.a}</span></span>
+          <span className="logo-opt-label">Plain text</span>
+        </button>
+      </div>
+      <div className="ed-row">
+        <Text label="Initials" value={data.monogram} onChange={(v) => up((d) => void (d.monogram = v))} placeholder={parts.b ? `${parts.a} & ${parts.b}` : parts.a} />
+        <label>
+          Letter style
+          <select className="field" value={font} onChange={(e) => setLogo({ font: e.target.value })}>
+            {LOGO_FONTS.map((f) => <option key={f} value={f}>{f}</option>)}
+          </select>
+        </label>
+      </div>
+      <label className="check">
+        <input type="checkbox" checked={data.logo?.showDate !== false} onChange={(e) => setLogo({ showDate: e.target.checked })} /> Show the date under the logo
+      </label>
+      <div className="btn-row">
+        <button type="button" className="btn btn-sm btn-ghost" disabled={!!busy} onClick={() => run("png", () => downloadLogoPng(data, drawn, font, file))}>{busy === "png" ? "Preparing…" : "Download PNG"}</button>
+        <button type="button" className="btn btn-sm btn-ghost" disabled={!!busy} onClick={() => run("svg", () => downloadLogoSvg(data, drawn, font, file))}>{busy === "svg" ? "Preparing…" : "Download SVG"}</button>
+      </div>
+      <p className="hint">Use it on save-the-dates, welcome boards, cake toppers or Instagram.</p>
+    </>
+  );
 }
 
 function Group({ title, children, open = false }: { title: string; children: ReactNode; open?: boolean }) {
@@ -278,7 +333,7 @@ function EditorInner({ invite, appUrl, defaultCurrency, driveConnected, driveFol
             ) : (
               <Text label={occ.nameLabels[0]} value={data.name1} onChange={(v) => up((d) => void (d.name1 = v))} />
             )}
-            <Text label="Monogram" value={data.monogram} onChange={(v) => up((d) => void (d.monogram = v))} placeholder="Leave blank to use initials" />
+
             <div className="ed-row">
               <Text label="Wedding date" type="date" value={data.date} onChange={(v) => up((d) => void (d.date = v))} />
               <div className="ed-row">
@@ -314,6 +369,10 @@ function EditorInner({ invite, appUrl, defaultCurrency, driveConnected, driveFol
             </div>
             <Text label="Venue name" value={data.venueName} onChange={(v) => up((d) => void (d.venueName = v))} />
             <Text label="Venue address" area value={data.venueAddress} onChange={(v) => up((d) => void (d.venueAddress = v))} />
+          </Group>
+
+          <Group title="Your logo (initials monogram)">
+            <LogoPicker data={data} tpl={tpl} up={up} />
           </Group>
 
           <Group title="Colours & style">
@@ -374,6 +433,8 @@ function EditorInner({ invite, appUrl, defaultCurrency, driveConnected, driveFol
                 <select value={data.opener} onChange={(e) => up((d) => void (d.opener = e.target.value as InviteData["opener"]))}>
                   <option value="scroll">Scroll unrolls</option>
                   <option value="envelope">Envelope opens</option>
+                  <option value="book">Book cover opens</option>
+                  <option value="doors">Palace doors open</option>
                   <option value="curtain">Curtains part</option>
                   <option value="box">Gift box unwraps</option>
                   <option value="fade">Monogram fade</option>
@@ -424,6 +485,13 @@ function EditorInner({ invite, appUrl, defaultCurrency, driveConnected, driveFol
             <Text label="Headline above names" value={data.hero.eyebrow} onChange={(v) => up((d) => void (d.hero.eyebrow = v))} />
             <Text label="Line below names" value={data.hero.tagline} onChange={(v) => up((d) => void (d.hero.tagline = v))} />
             <Text label="Subtitle" value={data.hero.subtitle} onChange={(v) => up((d) => void (d.hero.subtitle = v))} />
+            <label className="check">
+              <input type="checkbox" checked={!!data.hero.scratchReveal} onChange={(e) => up((d) => void (d.hero.scratchReveal = e.target.checked))} /> Scratch-to-reveal the date
+            </label>
+            <Text label="Greeting on personal guest links" value={data.hero.greeting ?? ""} placeholder="Dear (or Respected, Hello…)" onChange={(v) => up((d) => void (d.hero.greeting = v))} />
+            <label className="check">
+              <input type="checkbox" checked={!!data.hero.typeNames} onChange={(e) => up((d) => void (d.hero.typeNames = e.target.checked))} /> Type the names in, letter by letter
+            </label>
           </Group>
 
           <Group title="Families / hosts">
@@ -435,6 +503,14 @@ function EditorInner({ invite, appUrl, defaultCurrency, driveConnected, driveFol
             <div className="ed-row">
               <Text label="Side 1 names" area value={data.families.side1Text} onChange={(v) => up((d) => void (d.families.side1Text = v))} />
               <Text label="Side 2 names" area value={data.families.side2Text} onChange={(v) => up((d) => void (d.families.side2Text = v))} />
+            </div>
+            <div className="ed-row">
+              <Text label="Elders heading" value={data.families.eldersTitle ?? ""} placeholder="Aashirwad / With the blessings of" onChange={(v) => up((d) => void (d.families.eldersTitle = v))} />
+            </div>
+            <Text label="Blessings of elders / grandparents (one per line)" area value={data.families.elders ?? ""} onChange={(v) => up((d) => void (d.families.elders = v))} />
+            <div className="ed-row">
+              <Text label="A note from the little ones" value={data.families.kidsNote ?? ""} placeholder="Mere chachu ki shaadi mein zaroor aana!" onChange={(v) => up((d) => void (d.families.kidsNote = v))} />
+              <Text label="From (kids' names)" value={data.families.kidsFrom ?? ""} onChange={(v) => up((d) => void (d.families.kidsFrom = v))} />
             </div>
           </Group>
 
@@ -459,6 +535,13 @@ function EditorInner({ invite, appUrl, defaultCurrency, driveConnected, driveFol
           </Group>
 
           <Group title="Schedule & dress codes">
+            <label className="lbl">
+              Layout
+              <select className="field" value={data.eventsLayout ?? "swipe"} onChange={(e) => up((d) => void (d.eventsLayout = e.target.value as "list" | "swipe"))}>
+                <option value="swipe">Swipeable cards</option>
+                <option value="list">One below another</option>
+              </select>
+            </label>
             {data.events.map((ev, i) => (
               <div className="ed-sub" key={ev.id}>
                 <div className="ed-sub-head">
@@ -474,6 +557,7 @@ function EditorInner({ invite, appUrl, defaultCurrency, driveConnected, driveFol
                   <Text label="Time" type="time" value={ev.time} onChange={(v) => up((d) => void (d.events[i].time = v))} />
                 </div>
                 <Text label="Where" value={ev.venue} onChange={(v) => up((d) => void (d.events[i].venue = v))} />
+                <Text label="Address (if different from the main venue)" area value={ev.address ?? ""} placeholder="Leave blank if it's at the main venue" onChange={(v) => up((d) => void (d.events[i].address = v))} />
                 <Text label="Description" area value={ev.description} onChange={(v) => up((d) => void (d.events[i].description = v))} />
                 <Text label="Dress code / colour theme" value={ev.dressCode} onChange={(v) => up((d) => void (d.events[i].dressCode = v))} />
                 <div className="swatch-edit">
@@ -564,9 +648,11 @@ function EditorInner({ invite, appUrl, defaultCurrency, driveConnected, driveFol
                   <input type="checkbox" checked={data.rsvp.askDietary} onChange={(e) => up((d) => void (d.rsvp.askDietary = e.target.checked))} /> Ask about dietary needs
                 </label>
                 <Text label="Your own question (optional)" value={data.rsvp.customQuestion} onChange={(v) => up((d) => void (d.rsvp.customQuestion = v))} />
-                <Text label="Max guests per reply" type="number" value={String(data.rsvp.maxGuests)} onChange={(v) => up((d) => void (d.rsvp.maxGuests = Math.min(20, Math.max(1, Number(v) || 1))))} />
+                <Text label="Max people per RSVP (1 = invitee only)" type="number" value={String(data.rsvp.maxGuests)} onChange={(v) => up((d) => void (d.rsvp.maxGuests = Math.min(20, Math.max(1, Number(v) || 1))))} />
               </>
             )}
+            <Text label="WhatsApp group / community invite link (optional)" value={data.whatsappGroup ?? ""} placeholder="https://chat.whatsapp.com/…" onChange={(v) => up((d) => void (d.whatsappGroup = v))} />
+            <Text label="WhatsApp number for RSVPs (optional, with country code)" value={data.rsvp.whatsapp ?? ""} placeholder="+91 98765 43210" onChange={(v) => up((d) => void (d.rsvp.whatsapp = v))} />
             <span className="lbl">Contacts</span>
             {data.rsvp.contacts.map((c, i) => (
               <div className="ed-row" key={i} style={{ gridTemplateColumns: "1fr 1fr auto" }}>

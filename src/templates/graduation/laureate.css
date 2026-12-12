@@ -1,0 +1,67 @@
+.tpl-laureate { --lr-ink-2: color-mix(in srgb, var(--c-primary) 82%, black); font-size: 18px; }
+.tpl-laureate .muted { color: inherit; }
+.tpl-laureate a.pill-strong { color: var(--c-surface); }
+.tpl-laureate .lr-page { position: absolute; inset: 0; background:
+  radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--c-accent) 22%, transparent), transparent 55%),
+  repeating-linear-gradient(90deg, color-mix(in srgb, var(--c-primary) 6%, transparent) 0 1px, transparent 1px 12px); }
+.tpl-laureate .card { border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 24px 40px -22px color-mix(in srgb, var(--c-primary) 60%, transparent); }
+.tpl-laureate .card::before { content: ""; position: absolute; inset: 0; border-top: 5px solid var(--c-primary); pointer-events: none; }
+.tpl-laureate .lr-fl { position: absolute; width: 50px; height: 50px; }
+.tpl-laureate .lr-fl-tl { top: 14px; left: 10px; }
+.tpl-laureate .lr-fl-tr { top: 14px; right: 10px; transform: scaleX(-1); }
+.tpl-laureate .lr-fl-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+.tpl-laureate .lr-fl-br { bottom: 10px; right: 10px; transform: scale(-1); }
+.tpl-laureate .lr-cap { width: 112px; height: 84px; overflow: visible; }
+.tpl-laureate .lr-tassel { transform-origin: 0 0; animation: lrTassel 3.6s ease-in-out infinite; }
+.tpl-laureate .lr-cap-sm { position: absolute; top: 22px; left: 50%; width: 52px; height: 39px; margin-left: -26px; opacity: .9; }
+.tpl-laureate .card-inner { padding-top: 76px; }
+.tpl-laureate .card-wide .card-inner { padding-top: 72px; }
+
+.tpl-laureate .eyebrow { letter-spacing: .28em; font-size: 11px; }
+.tpl-laureate .h-section { font-size: 28px; font-style: italic; }
+.tpl-laureate .h-section::after { content: ""; display: block; width: 46px; height: 3px; margin: 12px auto 0; border-top: 1px solid var(--c-accent); border-bottom: 1px solid var(--c-accent); }
+
+/* hero */
+.tpl-laureate .card-hero .card-inner { padding: 246px 26px 150px; }
+.tpl-laureate .lr-laurel { position: absolute; top: 54px; left: 50%; width: 176px; height: 176px; margin-left: -88px; }
+.tpl-laureate .lr-cap-hero { position: absolute; top: 20px; left: 50%; margin-left: -56px; transform: rotate(-8deg); filter: drop-shadow(0 8px 6px rgba(0,0,0,.2)); animation: lrBob 5s ease-in-out infinite; }
+.tpl-laureate .monogram-lg, .tpl-laureate .invite-logo-hero { display: none; }
+.tpl-laureate .lr-mono { position: absolute; top: 92px; left: 50%; width: 120px; margin-left: -60px; text-align: center; font-family: var(--f-heading); color: var(--c-primary); font-size: 62px; line-height: 100px; font-style: italic; }
+.tpl-laureate .hero-eyebrow { position: relative; padding: 9px 26px; background: var(--c-primary); color: var(--c-surface); letter-spacing: .3em; font-size: 12px; }
+.tpl-laureate .hero-eyebrow::before, .tpl-laureate .hero-eyebrow::after { content: ""; position: absolute; top: 6px; width: 22px; height: 100%; background: color-mix(in srgb, var(--c-primary) 75%, black); z-index: -1; }
+.tpl-laureate .hero-eyebrow::before { left: -12px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 40% 50%); }
+.tpl-laureate .hero-eyebrow::after { right: -12px; clip-path: polygon(0 0, 100% 0, 60% 50%, 100% 100%, 0 100%); }
+.tpl-laureate .names { font-size: 46px; margin: 14px 0 2px; }
+.tpl-laureate .tagline { font-size: 36px; }
+.tpl-laureate .lr-rosette { position: absolute; bottom: 14px; left: 50%; width: 76px; height: 104px; margin-left: -38px; filter: drop-shadow(0 6px 5px rgba(0,0,0,.2)); }
+.tpl-laureate .hero-venue { font-family: var(--f-heading); font-style: italic; font-size: 18px; }
+
+/* details */
+.tpl-laureate .pill { border-radius: 3px; }
+.tpl-laureate .pill-date { white-space: nowrap; font-size: 16px; padding: 10px 16px; }
+.tpl-laureate .seg, .tpl-laureate .field { border-radius: 3px; }
+.tpl-laureate .cd-unit { border-radius: 3px; border: 0; background: var(--c-primary); box-shadow: inset 0 0 0 3px var(--c-primary), inset 0 0 0 4px var(--c-accent); }
+.tpl-laureate .cd-num { color: var(--c-surface); font-size: 28px; }
+.tpl-laureate .cd-label { color: var(--c-petal); opacity: 1; font-size: 10px; }
+.tpl-laureate .story { border-left: 2px solid var(--c-primary); }
+.tpl-laureate .story li::before { width: 13px; height: 13px; left: -30px; background: var(--c-surface); border: 2px solid var(--c-accent); box-sizing: border-box; transform: rotate(45deg); border-radius: 0; }
+.tpl-laureate .story-when { font-family: var(--f-heading); font-style: italic; font-size: 15px; letter-spacing: .08em; }
+.tpl-laureate .event { border-radius: 3px; background: var(--c-surface); border: 1px solid var(--c-accent); box-shadow: inset 0 0 0 4px var(--c-surface), inset 0 0 0 5px color-mix(in srgb, var(--c-primary) 55%, transparent); padding-top: 30px; }
+.tpl-laureate .card-closing .card-inner { padding: 90px 26px 90px; }
+.tpl-laureate .lr-laurel-bg { top: 50%; width: 290px; height: 290px; margin: -145px 0 0 -145px; opacity: .2; }
+.tpl-laureate .orn-divider.lr-div { width: 200px; height: 24px; }
+
+/* opener: a diploma */
+.tpl-laureate .opener { background: radial-gradient(ellipse at 50% 40%, var(--c-surface), var(--c-bg) 70%); }
+.tpl-laureate .scroll-paper { height: 196px; border-left: 1px solid color-mix(in srgb, var(--c-accent) 60%, transparent); border-right: 1px solid color-mix(in srgb, var(--c-accent) 60%, transparent); overflow: hidden; }
+.tpl-laureate .scroll-rod { background: linear-gradient(180deg, color-mix(in srgb, var(--c-primary) 60%, white), var(--c-primary) 45%, color-mix(in srgb, var(--c-primary) 60%, black)); }
+.tpl-laureate .scroll-rod::before, .tpl-laureate .scroll-rod::after { background: var(--c-accent); }
+.tpl-laureate .lr-open { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.tpl-laureate .lr-open .lr-cap { width: 96px; height: 72px; margin-bottom: 8px; }
+.tpl-laureate .lr-open-eyebrow { font-family: var(--f-heading); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--c-accent); }
+.tpl-laureate .lr-open-name { font-family: var(--f-heading); font-style: italic; font-size: 30px; color: var(--c-primary); }
+
+@keyframes lrTassel { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(7deg); } }
+@keyframes lrBob { 0%, 100% { transform: rotate(-8deg) translateY(0); } 50% { transform: rotate(-6deg) translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .tpl-laureate .lr-tassel, .tpl-laureate .lr-cap-hero { animation: none; } }
+.tpl-laureate .pill-date svg { flex: none; }

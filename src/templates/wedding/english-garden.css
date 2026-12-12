@@ -1,0 +1,89 @@
+/* English Garden. Scoped to .tpl-english-garden; colours come from the palette variables. */
+.tpl-english-garden { --eg-ink: color-mix(in srgb, var(--c-primary) 78%, var(--c-text)); --eg-rule: color-mix(in srgb, var(--c-primary) 26%, transparent); }
+.tpl-english-garden .eg-page { position: absolute; inset: 0; background:
+  radial-gradient(60% 34% at 0% 0%, color-mix(in srgb, var(--c-petal) 46%, transparent), transparent 70%),
+  radial-gradient(70% 40% at 100% 100%, color-mix(in srgb, var(--c-primary) 20%, transparent), transparent 70%),
+  radial-gradient(50% 30% at 100% 30%, color-mix(in srgb, var(--c-petal) 26%, transparent), transparent 70%); }
+
+/* botanicals */
+.tpl-english-garden svg { overflow: visible; }
+.tpl-english-garden .eg-stem path { fill: color-mix(in srgb, var(--c-primary) 24%, var(--c-surface)); stroke: var(--eg-ink); stroke-width: .8; stroke-linejoin: round; }
+.tpl-english-garden .eg-line, .tpl-english-garden .eg-stem .eg-line { fill: none; stroke: var(--eg-ink); stroke-width: .9; stroke-linecap: round; }
+.tpl-english-garden .eg-rose path { fill: none; stroke: color-mix(in srgb, var(--c-accent) 86%, var(--c-text)); stroke-width: .85; stroke-linecap: round; stroke-linejoin: round; }
+.tpl-english-garden .eg-rose .eg-wash { fill: color-mix(in srgb, var(--c-petal) 78%, var(--c-surface)); stroke: none; }
+.tpl-english-garden .eg-berries circle { fill: color-mix(in srgb, var(--c-accent) 55%, var(--c-petal)); }
+.tpl-english-garden .eg-spray { position: absolute; width: 150px; height: 150px; opacity: .8; }
+.tpl-english-garden .eg-tl { top: -10px; left: -10px; }
+.tpl-english-garden .eg-tr { top: -10px; right: -10px; transform: scaleX(-1); }
+.tpl-english-garden .eg-br { bottom: -10px; right: -10px; transform: rotate(180deg); }
+.tpl-english-garden .eg-big { width: 250px; height: 250px; opacity: 1; }
+.tpl-english-garden .eg-big.eg-tl { top: -14px; left: -16px; }
+.tpl-english-garden .eg-big.eg-br { bottom: -14px; right: -16px; }
+.tpl-english-garden .eg-sway { transform-origin: 52px 56px; animation: egSway 7s ease-in-out infinite; }
+.tpl-english-garden .eg-br .eg-sway { animation-delay: -3.5s; }
+.tpl-english-garden .eg-sprig { display: block; width: 190px; height: 52px; margin: 2px auto; }
+@keyframes egSway { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.6deg); } }
+
+/* cards */
+.tpl-english-garden .card { border-radius: 20px; box-shadow: 0 1px 2px color-mix(in srgb, var(--c-primary) 14%, transparent), 0 18px 40px -20px color-mix(in srgb, var(--c-primary) 55%, transparent); }
+.tpl-english-garden .card::after { content: ""; position: absolute; inset: 9px; border: 1px solid var(--eg-rule); border-radius: 13px; pointer-events: none; }
+.tpl-english-garden .card-inner { padding-top: 74px; }
+.tpl-english-garden .card-wide .card-inner { padding-top: 70px; }
+
+/* hero */
+.tpl-english-garden .card-hero .card-inner { padding: 96px 24px 150px; }
+.tpl-english-garden .invite-logo-hero { width: 184px; margin-bottom: 16px; }
+.tpl-english-garden .monogram-lg { font-size: 44px; font-style: italic; margin: 60px 0 34px; letter-spacing: .04em; }
+.tpl-english-garden .eyebrow { letter-spacing: .26em; font-size: 11.5px; font-weight: 600; }
+.tpl-english-garden .names { font-family: var(--f-script); font-size: 64px; line-height: 1; margin: 10px 0 6px; }
+.tpl-english-garden .names .and { font-family: var(--f-heading); font-style: italic; text-transform: none; letter-spacing: .04em; font-size: 22px; margin: 4px 0 8px; }
+.tpl-english-garden .tagline { font-family: var(--f-heading); font-style: italic; font-size: 20px; color: var(--c-text); opacity: .86; }
+.tpl-english-garden .hero-venue { font-family: var(--f-heading); font-size: 21px; letter-spacing: .08em; color: var(--c-primary); }
+.tpl-english-garden .hero-venue::before { content: ""; display: block; width: 34px; height: 1px; background: var(--c-accent); margin: 4px auto 12px; }
+
+/* type */
+.tpl-english-garden .h-section { font-style: italic; font-size: 36px; font-weight: 500; letter-spacing: 0; }
+.tpl-english-garden .card-head::after { content: ""; display: block; width: 46px; height: 9px; margin: 12px auto 0; background:
+  radial-gradient(circle, var(--c-accent) 2.4px, transparent 3px) center / 9px 9px no-repeat,
+  linear-gradient(var(--c-accent), var(--c-accent)) left center / 15px 1px no-repeat,
+  linear-gradient(var(--c-accent), var(--c-accent)) right center / 15px 1px no-repeat; }
+.tpl-english-garden .h-item { font-style: italic; font-size: 25px; }
+.tpl-english-garden .names-sm { font-family: var(--f-script); font-size: 38px; }
+.tpl-english-garden .venue-name { font-style: italic; font-size: 36px; }
+
+/* pieces */
+.tpl-english-garden .pill { border-color: color-mix(in srgb, var(--c-primary) 45%, transparent); background: color-mix(in srgb, var(--c-primary) 9%, var(--c-surface)); }
+.tpl-english-garden .pill-strong { background: var(--c-primary); color: var(--c-surface); border-color: var(--c-primary); }
+.tpl-english-garden .pill-ghost { background: transparent; }
+.tpl-english-garden .cd-unit { border: 0; border-radius: 50% / 46%; background: color-mix(in srgb, var(--c-petal) 34%, var(--c-surface)); padding: 16px 0 14px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-accent) 34%, transparent), inset 0 0 0 5px var(--c-surface), inset 0 0 0 6px color-mix(in srgb, var(--c-accent) 22%, transparent); }
+.tpl-english-garden .cd-num { font-size: 30px; font-style: italic; }
+.tpl-english-garden .cd-label { font-size: 9.5px; }
+.tpl-english-garden .event { border-radius: 120px 120px 16px 16px; padding: 46px 18px 26px; border-color: color-mix(in srgb, var(--c-primary) 34%, transparent); background: linear-gradient(color-mix(in srgb, var(--c-petal) 30%, var(--c-surface)), var(--c-surface) 62%); }
+.tpl-english-garden .event-day { font-style: italic; font-size: 30px; }
+.tpl-english-garden .story { border-left-color: color-mix(in srgb, var(--c-primary) 40%, transparent); }
+.tpl-english-garden .story li::before { background: var(--c-surface); border: 1px solid var(--c-accent); box-shadow: inset 0 0 0 2.5px var(--c-surface), inset 0 0 0 6px var(--c-petal); width: 13px; height: 13px; left: -30px; }
+.tpl-english-garden .wish { border-left-color: var(--c-petal); border-radius: 0 14px 14px 0; }
+.tpl-english-garden .seg button.on { background: var(--c-primary); }
+.tpl-english-garden .families-grid > div + div { border-left: 1px solid var(--eg-rule); padding-left: 16px; }
+.tpl-english-garden .card-closing .card-inner { padding-bottom: 64px; }
+
+/* opener: sage envelope with a blush liner */
+.tpl-english-garden .opener { background:
+  radial-gradient(80% 50% at 50% 42%, color-mix(in srgb, var(--c-surface) 80%, transparent), transparent 75%),
+  radial-gradient(60% 40% at 0% 0%, color-mix(in srgb, var(--c-petal) 55%, transparent), transparent 70%),
+  radial-gradient(60% 40% at 100% 100%, color-mix(in srgb, var(--c-primary) 28%, transparent), transparent 70%), var(--c-bg); }
+.tpl-english-garden .envelope { filter: drop-shadow(0 22px 26px color-mix(in srgb, var(--c-primary) 42%, transparent)); }
+.tpl-english-garden .env-back { background: color-mix(in srgb, var(--c-petal) 70%, var(--c-surface)); }
+.tpl-english-garden .env-front { background: linear-gradient(color-mix(in srgb, var(--c-primary) 70%, var(--c-surface)), color-mix(in srgb, var(--c-primary) 86%, var(--c-surface))); }
+.tpl-english-garden .env-flap { background: linear-gradient(color-mix(in srgb, var(--c-primary) 62%, var(--c-surface)), color-mix(in srgb, var(--c-primary) 78%, var(--c-surface))); filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .18)); }
+.tpl-english-garden .env-seal { width: 58px; height: 58px; top: 104px; font-style: italic; font-size: 19px; color: var(--c-surface); background: radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--c-accent) 62%, white), var(--c-accent) 62%, color-mix(in srgb, var(--c-accent) 80%, black)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-accent) 55%, transparent), 0 4px 9px rgba(0, 0, 0, .3); }
+.tpl-english-garden .eg-seal-mono { display: flex; flex-direction: column; align-items: center; }
+.tpl-english-garden .eg-seal-mono .eg-sprig { width: 150px; height: 40px; }
+.tpl-english-garden .eg-seal-mono .monogram { font-style: italic; font-size: 30px; }
+.tpl-english-garden .opener-hint { font-size: 18px; }
+
+/* thumbnail */
+.tpl-english-garden.mode-thumb .card::after { border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) { .tpl-english-garden .eg-sway { animation: none; } }
+.tpl-english-garden .dresscode .eyebrow { letter-spacing: .14em; white-space: nowrap; }

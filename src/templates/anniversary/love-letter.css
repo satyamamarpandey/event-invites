@@ -1,0 +1,65 @@
+.tpl-love-letter .ll-page { position: absolute; inset: 0; background:
+  radial-gradient(circle at 85% 8%, color-mix(in srgb, var(--c-petal) 30%, transparent), transparent 40%),
+  radial-gradient(circle at 8% 60%, color-mix(in srgb, var(--c-surface) 75%, transparent), transparent 42%),
+  radial-gradient(circle at 80% 95%, color-mix(in srgb, var(--c-primary) 18%, transparent), transparent 45%); }
+.tpl-love-letter .muted { color: inherit; }
+.tpl-love-letter .card { border-radius: 4px; border: 9px solid transparent;
+  background: linear-gradient(var(--c-surface), color-mix(in srgb, var(--c-petal) 6%, var(--c-surface))) padding-box,
+    repeating-linear-gradient(-45deg, var(--c-primary) 0 12px, var(--c-surface) 12px 24px, color-mix(in srgb, var(--c-accent) 55%, var(--c-surface)) 24px 36px, var(--c-surface) 36px 48px) border-box;
+  box-shadow: 0 2px 3px rgba(0,0,0,.08), 0 20px 30px -18px color-mix(in srgb, var(--c-primary) 75%, transparent); }
+.tpl-love-letter .card:nth-child(odd) { rotate: -.7deg; }
+.tpl-love-letter .card:nth-child(even) { rotate: .6deg; }
+.tpl-love-letter .card-hero, .tpl-love-letter.mode-thumb .card { rotate: 0deg !important; }
+.tpl-love-letter .ll-lines { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, transparent 0 31px, color-mix(in srgb, var(--c-accent) 16%, transparent) 31px 32px); -webkit-mask-image: linear-gradient(transparent 0, #000 30%, #000 80%, transparent); mask-image: linear-gradient(transparent 0, #000 30%, #000 80%, transparent); }
+.tpl-love-letter .ll-stamp { position: absolute; top: 14px; right: 12px; width: 172px; }
+.tpl-love-letter .ll-beat { transform-box: fill-box; transform-origin: center; animation: llBeat 1.6s ease-in-out infinite; }
+.tpl-love-letter .ll-rose { position: absolute; bottom: 6px; width: 78px; opacity: .9; transform-origin: 40% 100%; animation: llSway 7s ease-in-out infinite; }
+.tpl-love-letter .ll-rose-l { left: 6px; --r: -8deg; rotate: -8deg; }
+.tpl-love-letter .ll-rose-r { right: 6px; scale: -1 1; rotate: 8deg; animation-delay: -3s; }
+.tpl-love-letter .ll-rose-sm { width: 50px; opacity: .5; }
+.tpl-love-letter .ll-seal-close { position: absolute; top: 22px; left: 50%; width: 74px; margin-left: -37px; filter: drop-shadow(0 4px 5px color-mix(in srgb, var(--c-primary) 60%, transparent)); }
+.tpl-love-letter .card-closing .card-inner { padding-top: 108px; }
+.tpl-love-letter.hero-framed .card-hero .card-inner { margin: 0; border: 0; padding: 122px 22px 112px; }
+.tpl-love-letter .hero .monogram-lg, .tpl-love-letter .hero .invite-logo-hero { display: none; }
+.tpl-love-letter .eyebrow { font-family: var(--f-body); font-weight: 600; letter-spacing: .22em; font-size: 11px; }
+.tpl-love-letter .hero-eyebrow { font-family: var(--f-script); text-transform: none; letter-spacing: 0; font-size: 28px; font-weight: 400; color: var(--c-accent); align-self: flex-start; rotate: -3deg; margin-left: 6px; }
+.tpl-love-letter .names { font-size: 54px; font-style: italic; line-height: 1; }
+.tpl-love-letter .names .and { font-family: var(--f-script); font-style: normal; font-size: 40px; text-transform: none; letter-spacing: 0; margin: -2px 0 0; color: var(--c-petal); }
+.tpl-love-letter .tagline { font-size: 29px; color: var(--c-primary); max-width: 290px; }
+.tpl-love-letter .subtitle { font-style: normal; text-transform: uppercase; letter-spacing: .28em; font-size: 11px; font-weight: 600; opacity: 1; color: var(--c-accent); border: 1px solid currentColor; padding: 5px 12px 4px; rotate: -2deg; margin: 6px 0; }
+.tpl-love-letter .h-section { font-style: italic; font-size: 32px; }
+.tpl-love-letter .pill-date { white-space: nowrap; font-size: 14.5px; padding: 10px 14px; background: var(--c-primary); color: var(--c-surface); border-color: var(--c-primary); }
+.tpl-love-letter .hero-venue { font-family: var(--f-script); font-size: 30px; color: var(--c-primary); }
+.tpl-love-letter .ll-stitch { width: 210px; height: 23px; display: block; margin: 4px auto; }
+.tpl-love-letter .cd-unit { border: 1px dashed var(--c-accent); border-radius: 4px; background: color-mix(in srgb, var(--c-petal) 12%, var(--c-surface)); position: relative; }
+.tpl-love-letter .cd-unit:nth-child(odd) { rotate: -2.5deg; }
+.tpl-love-letter .cd-unit:nth-child(even) { rotate: 2deg; }
+.tpl-love-letter .cd-num { font-style: italic; font-size: 32px; }
+.tpl-love-letter .event { border-radius: 4px; border: 1px solid color-mix(in srgb, var(--c-accent) 60%, transparent); background: linear-gradient(90deg, transparent 49.7%, color-mix(in srgb, var(--c-accent) 0%, transparent) 49.7%), color-mix(in srgb, var(--c-petal) 9%, var(--c-surface)); box-shadow: 4px 5px 0 color-mix(in srgb, var(--c-accent) 28%, transparent); }
+.tpl-love-letter .event-day { font-family: var(--f-script); font-size: 38px; color: var(--c-primary); line-height: 1.1; }
+.tpl-love-letter .story { border-left: 2px dashed color-mix(in srgb, var(--c-accent) 70%, transparent); }
+.tpl-love-letter .story li::before { width: 16px; height: 15px; left: -32px; top: 5px; border-radius: 0; background: var(--c-petal); clip-path: path("M8 15 C -4 6, 2 -3, 8 3 C 14 -3, 20 6, 8 15Z"); }
+.tpl-love-letter .story-when { font-family: var(--f-script); font-size: 24px; letter-spacing: 0; }
+.tpl-love-letter .story .h-item { font-style: italic; }
+.tpl-love-letter .field { border-radius: 4px; border-width: 0 0 1.5px; background: color-mix(in srgb, var(--c-petal) 8%, var(--c-surface)); }
+.tpl-love-letter .wish { font-family: var(--f-script); font-size: 22px; line-height: 1.3; border-left: 0; border-radius: 3px; background: color-mix(in srgb, var(--c-petal) 12%, var(--c-surface)); box-shadow: 3px 4px 0 color-mix(in srgb, var(--c-accent) 25%, transparent); }
+.tpl-love-letter .wish p { font-style: normal; }
+.tpl-love-letter .wish:nth-child(odd) { rotate: -1deg; }
+.tpl-love-letter .wish:nth-child(even) { rotate: 1deg; }
+.tpl-love-letter .wish-list { padding: 4px 6px 8px; }
+.tpl-love-letter .names-sm { font-family: var(--f-script); font-size: 44px; }
+.tpl-love-letter .closing-text { font-family: var(--f-script); font-style: normal; font-size: 28px; line-height: 1.25; }
+.tpl-love-letter .map { border-radius: 4px; filter: sepia(.35) saturate(.8); }
+.tpl-love-letter .opener { background: radial-gradient(circle at 50% 40%, var(--c-surface), var(--c-bg) 72%); }
+.tpl-love-letter .env-back { background: color-mix(in srgb, var(--c-bg) 60%, var(--c-primary)); }
+.tpl-love-letter .env-front { background: color-mix(in srgb, var(--c-surface) 82%, var(--c-bg)); }
+.tpl-love-letter .envelope { filter: drop-shadow(0 14px 18px color-mix(in srgb, var(--c-primary) 40%, transparent)); }
+.tpl-love-letter .envelope::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; z-index: 3; border-radius: 0 0 6px 6px; background: repeating-linear-gradient(-45deg, var(--c-primary) 0 10px, var(--c-surface) 10px 20px, var(--c-accent) 20px 30px, var(--c-surface) 30px 40px); }
+.tpl-love-letter .env-flap { background: color-mix(in srgb, var(--c-surface) 65%, var(--c-bg)); filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--c-primary) 35%, transparent)); }
+.tpl-love-letter .env-seal { background: var(--c-primary); font-family: var(--f-script); font-size: 22px; border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%; box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--c-primary) 80%, white), 0 3px 8px rgba(0,0,0,.3); }
+.tpl-love-letter .ll-seal-open { width: 70px; }
+.tpl-love-letter .opener-hint { font-family: var(--f-script); font-style: normal; font-size: 26px; color: var(--c-primary); }
+@keyframes llBeat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.14); } 30% { transform: scale(1); } 45% { transform: scale(1.1); } }
+@keyframes llSway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .tpl-love-letter .ll-beat, .tpl-love-letter .ll-rose { animation: none; } }
+.tpl-love-letter .cd-label { font-size: 9.5px; letter-spacing: .1em; }

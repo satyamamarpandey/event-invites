@@ -1,0 +1,114 @@
+/* Boho Desert. Scoped to .tpl-boho-desert; colours from the palette variables. */
+.tpl-boho-desert { --bd-sand: color-mix(in srgb, var(--c-petal) 55%, var(--c-surface)); --bd-rule: color-mix(in srgb, var(--c-accent) 40%, transparent); font-size: 15.5px; line-height: 1.7; }
+.tpl-boho-desert .bd-page { position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--c-petal) 30%, transparent), transparent 50%, color-mix(in srgb, var(--c-accent) 22%, transparent)); }
+.tpl-boho-desert .bd-blob { position: absolute; background: color-mix(in srgb, var(--c-petal) 50%, transparent); animation: bdMorph 16s ease-in-out infinite; }
+.tpl-boho-desert .bd-b1 { top: -60px; right: -70px; width: 260px; height: 240px; border-radius: 58% 42% 46% 54% / 52% 44% 56% 48%; }
+.tpl-boho-desert .bd-b2 { top: 44%; left: -110px; width: 240px; height: 280px; border-radius: 44% 56% 60% 40% / 48% 58% 42% 52%; background: color-mix(in srgb, var(--c-accent) 22%, transparent); animation-delay: -6s; }
+.tpl-boho-desert .bd-b3 { bottom: -90px; right: -60px; width: 280px; height: 240px; border-radius: 52% 48% 40% 60% / 60% 44% 56% 40%; background: color-mix(in srgb, var(--c-primary) 16%, transparent); animation-delay: -11s; }
+@keyframes bdMorph { 50% { border-radius: 44% 56% 58% 42% / 58% 50% 50% 42%; transform: rotate(8deg) scale(1.05); } }
+@keyframes bdSway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2.4deg); } }
+@keyframes bdSun { 0%, 100% { transform: translateY(5px); } 50% { transform: translateY(-3px); } }
+
+/* botanicals */
+.tpl-boho-desert svg { overflow: visible; }
+.tpl-boho-desert .bd-plume path { fill: none; stroke: color-mix(in srgb, var(--c-petal) 72%, var(--c-surface)); stroke-width: 2.6; stroke-linecap: round; opacity: .85; }
+.tpl-boho-desert .bd-plume .bd-f2 { stroke: color-mix(in srgb, var(--c-petal) 60%, var(--c-accent)); stroke-width: 1.5; }
+.tpl-boho-desert .bd-stalk, .tpl-boho-desert .bd-plume .bd-stalk { fill: none; stroke: color-mix(in srgb, var(--c-accent) 70%, var(--c-petal)); stroke-width: 1.5; opacity: 1; stroke-linecap: round; }
+.tpl-boho-desert .bd-pampas { position: absolute; bottom: -14px; width: 150px; height: 225px; }
+.tpl-boho-desert .bd-pl { left: -22px; }
+.tpl-boho-desert .bd-pr { right: -22px; transform: scaleX(-1); }
+.tpl-boho-desert .bd-small { width: 96px; height: 144px; right: -16px; bottom: -44px; opacity: .85; }
+.tpl-boho-desert .bd-sway { transform-origin: 60px 300px; animation: bdSway 6s ease-in-out infinite; }
+.tpl-boho-desert .bd-sway2 { animation-duration: 7.4s; animation-delay: -2s; }
+.tpl-boho-desert .bd-sway3 { animation-duration: 8.2s; animation-delay: -4s; }
+.tpl-boho-desert .bd-palm path { fill: color-mix(in srgb, var(--c-petal) 50%, var(--c-surface)); stroke: color-mix(in srgb, var(--c-accent) 45%, var(--c-petal)); stroke-width: .7; }
+.tpl-boho-desert .bd-palm-corner { position: absolute; left: -34px; bottom: -22px; width: 150px; transform: rotate(38deg); opacity: .8; }
+.tpl-boho-desert .bd-arches path { fill: none; stroke-width: 12; }
+.tpl-boho-desert .bd-a1 { stroke: var(--c-primary); }
+.tpl-boho-desert .bd-a2 { stroke: color-mix(in srgb, var(--c-accent) 60%, var(--c-petal)); }
+.tpl-boho-desert .bd-a3 { stroke: var(--c-petal); }
+.tpl-boho-desert .bd-sun { fill: color-mix(in srgb, var(--c-petal) 60%, var(--c-surface)); animation: bdSun 6s ease-in-out infinite; }
+.tpl-boho-desert .bd-arches-hero { position: absolute; top: 44px; left: 50%; width: 236px; margin-left: -118px; }
+.tpl-boho-desert .bd-arches-head { position: absolute; top: 32px; left: 50%; width: 72px; margin-left: -36px; }
+.tpl-boho-desert .bd-arches-head path { stroke-width: 11; }
+.tpl-boho-desert .bd-rule { display: block; width: 190px; height: 32px; margin: 4px auto 8px; }
+.tpl-boho-desert .bd-ln { fill: none; stroke: var(--c-accent); stroke-width: 1.4; stroke-linecap: round; }
+.tpl-boho-desert .bd-disc { fill: var(--c-petal); }
+
+/* cards: soft, hand-cut corners */
+.tpl-boho-desert .card { border-radius: 34px 34px 34px 34px / 30px 30px 30px 30px; box-shadow: 0 2px 0 color-mix(in srgb, var(--c-accent) 26%, transparent), 0 26px 44px -26px color-mix(in srgb, var(--c-primary) 80%, transparent); }
+.tpl-boho-desert .card-inner { padding: 92px 28px 58px; }
+.tpl-boho-desert .card-wide .card-inner { padding: 92px 16px 48px; }
+
+/* hero */
+.tpl-boho-desert .card-hero { border-radius: 190px 190px 34px 34px; }
+.tpl-boho-desert .card-hero .card-inner { padding: 96px 24px 190px; }
+.tpl-boho-desert .invite-logo-hero { width: 132px; margin: 66px 0 2px; }
+.tpl-boho-desert .monogram-lg { font-size: 21px; letter-spacing: .1em; height: 78px; display: flex; align-items: flex-end; margin-bottom: 26px; color: var(--c-primary); }
+.tpl-boho-desert .eyebrow { font-family: var(--f-body); font-size: 11px; letter-spacing: .3em; font-weight: 600; }
+.tpl-boho-desert .hero-eyebrow { max-width: 240px; line-height: 1.9; }
+.tpl-boho-desert .names { font-size: 62px; line-height: .98; margin: 10px 0 0; }
+.tpl-boho-desert.hero-stacked .names .name { font-size: 1em; line-height: .98; }
+.tpl-boho-desert .names .and { font-family: var(--f-script); text-transform: none; letter-spacing: 0; font-size: 42px; line-height: .7; margin: 6px 0 2px; }
+.tpl-boho-desert .tagline { font-size: 30px; margin-top: 8px; }
+.tpl-boho-desert .hero-venue { font-family: var(--f-body); text-transform: uppercase; letter-spacing: .28em; font-size: 13px; font-weight: 600; color: var(--c-primary); margin-top: 10px; }
+
+/* type */
+.tpl-boho-desert .h-section { font-size: 35px; letter-spacing: 0; }
+.tpl-boho-desert .card-head::after { content: ""; display: block; width: 44px; height: 6px; margin: 14px auto 0; background: radial-gradient(circle, var(--c-accent) 2.4px, transparent 3px) 0 0 / 19px 6px repeat-x; }
+.tpl-boho-desert .h-item { font-size: 24px; font-weight: 400; }
+.tpl-boho-desert .venue-name { font-size: 36px; }
+.tpl-boho-desert .names-sm { font-family: var(--f-script); font-size: 44px; line-height: 1; }
+.tpl-boho-desert .italic { font-style: normal; }
+.tpl-boho-desert .closing-text { font-family: var(--f-heading); font-size: 23px; line-height: 1.35; color: var(--c-primary); }
+
+/* pieces */
+.tpl-boho-desert .pill { border: 0; background: var(--bd-sand); font-size: 14.5px; letter-spacing: .04em; padding: 12px 22px 10px; }
+.tpl-boho-desert .pill:hover { background: color-mix(in srgb, var(--c-petal) 75%, var(--c-surface)); }
+.tpl-boho-desert .pill-strong { background: var(--c-primary); color: var(--c-surface); text-transform: uppercase; letter-spacing: .2em; font-size: 13px; }
+.tpl-boho-desert .pill-strong:hover { background: color-mix(in srgb, var(--c-primary) 86%, black); }
+.tpl-boho-desert .pill-ghost { background: transparent; box-shadow: inset 0 0 0 1.5px var(--bd-rule); }
+.tpl-boho-desert .cd-unit { border: 0; border-radius: 80px 80px 14px 14px; padding: 24px 0 12px; background: var(--bd-sand); }
+.tpl-boho-desert .cd-unit:nth-child(2n) { background: color-mix(in srgb, var(--c-accent) 24%, var(--c-surface)); }
+.tpl-boho-desert .cd-num { font-size: 32px; line-height: 1.15; }
+.tpl-boho-desert .cd-label { font-size: 9px; font-weight: 600; }
+.tpl-boho-desert .event { border: 0; border-radius: 150px 150px 22px 22px; padding: 56px 20px 28px; background: linear-gradient(var(--bd-sand), color-mix(in srgb, var(--c-petal) 20%, var(--c-surface))); box-shadow: inset 0 0 0 7px var(--c-surface), inset 0 0 0 8.5px var(--bd-rule); }
+.tpl-boho-desert .event-day { font-size: 32px; color: var(--c-primary); line-height: 1.1; }
+.tpl-boho-desert .dresscode { border: 0; }
+.tpl-boho-desert .story { border-left: 2px solid var(--c-petal); }
+.tpl-boho-desert .story li::before { width: 14px; height: 8px; border-radius: 14px 14px 0 0; background: var(--c-primary); left: -30px; top: 7px; }
+.tpl-boho-desert .story-when { font-weight: 600; }
+.tpl-boho-desert .field { border-radius: 16px; border-color: var(--bd-rule); background: color-mix(in srgb, var(--c-surface) 60%, white); }
+.tpl-boho-desert .field::placeholder { font-style: normal; }
+.tpl-boho-desert .wish { border-left: 0; border-radius: 18px; background: var(--bd-sand); }
+.tpl-boho-desert .dropzone { border-radius: 22px; }
+.tpl-boho-desert .map { border-radius: 110px 110px 18px 18px; height: 250px; }
+.tpl-boho-desert .seg button { font-size: 14px; padding-top: 12px; }
+.tpl-boho-desert .faq summary { font-size: 20px; }
+.tpl-boho-desert .families-grid .pre { font-family: var(--f-heading); font-size: 19px; color: var(--c-primary); line-height: 1.35; margin-top: 8px; }
+.tpl-boho-desert .card-closing .card-inner { padding-top: 96px; }
+
+/* opener: linen journal */
+.tpl-boho-desert .opener { background: radial-gradient(70% 50% at 50% 40%, color-mix(in srgb, var(--c-surface) 70%, transparent), transparent 75%), linear-gradient(color-mix(in srgb, var(--c-petal) 40%, var(--c-bg)), var(--c-bg)); }
+.tpl-boho-desert .book-cover-front { background:
+  repeating-linear-gradient(0deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0, 0, 0, .05) 0 1px, transparent 1px 3px),
+  linear-gradient(135deg, color-mix(in srgb, var(--c-primary) 86%, var(--c-petal)), var(--c-primary)); }
+.tpl-boho-desert .book-cover-front::before { border-radius: 120px 120px 6px 6px; border-color: color-mix(in srgb, var(--c-petal) 80%, transparent); outline-color: transparent; inset: 20px 22px 20px 30px; }
+.tpl-boho-desert .book-cover-eyebrow { font-family: var(--f-body); font-size: 9.5px; max-width: 170px; text-align: center; line-height: 1.8; color: var(--c-petal); margin-top: 30px; }
+.tpl-boho-desert .book-cover-rule { background: var(--c-petal); }
+.tpl-boho-desert .bd-crest { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.tpl-boho-desert .bd-crest .bd-arches { width: 104px; }
+.tpl-boho-desert .book-cover-front .bd-a1 { stroke: var(--c-petal); }
+.tpl-boho-desert .book-cover-front .bd-a2 { stroke: color-mix(in srgb, var(--c-petal) 70%, var(--c-primary)); }
+.tpl-boho-desert .book-cover-front .bd-a3 { stroke: color-mix(in srgb, var(--c-petal) 40%, var(--c-primary)); }
+.tpl-boho-desert .book-cover-front .bd-sun { fill: var(--c-surface); }
+.tpl-boho-desert .book-cover-front .monogram { color: var(--c-surface); font-size: 44px; text-shadow: none; }
+.tpl-boho-desert .book-page .monogram { font-size: 34px; }
+.tpl-boho-desert .book-page-text { font-size: 30px; line-height: 1.1; }
+.tpl-boho-desert .opener-hint { font-size: 12px; letter-spacing: .26em; text-transform: uppercase; font-style: normal; }
+
+/* thumbnail */
+.tpl-boho-desert.mode-thumb .card-hero { border-radius: 0; }
+
+@media (prefers-reduced-motion: reduce) { .tpl-boho-desert .bd-sway, .tpl-boho-desert .bd-blob, .tpl-boho-desert .bd-sun { animation: none; } }
+.tpl-boho-desert .dresscode .eyebrow { letter-spacing: .14em; white-space: nowrap; }

@@ -1,0 +1,60 @@
+.tpl-solitaire .so-page { position: absolute; inset: 0; background:
+  radial-gradient(ellipse at 50% -10%, color-mix(in srgb, var(--c-accent) 22%, transparent), transparent 55%),
+  radial-gradient(circle, color-mix(in srgb, var(--c-primary) 55%, transparent) .8px, transparent 1.2px) 0 0 / 46px 46px,
+  radial-gradient(circle, color-mix(in srgb, var(--c-primary) 30%, transparent) .7px, transparent 1.1px) 23px 17px / 46px 46px; }
+.tpl-solitaire .card { border-radius: 4px; border: 1px solid color-mix(in srgb, var(--c-accent) 55%, transparent);
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--c-accent) 12%, var(--c-surface)), var(--c-surface) 60%);
+  box-shadow: 0 20px 50px -20px #000, 0 0 0 5px var(--c-bg), 0 0 0 6px color-mix(in srgb, var(--c-accent) 30%, transparent); }
+.tpl-solitaire .so-corner { position: absolute; width: 58px; height: 58px; }
+.tpl-solitaire .so-tl { top: 9px; left: 9px; }
+.tpl-solitaire .so-br { bottom: 9px; right: 9px; transform: rotate(180deg); }
+.tpl-solitaire .so-bl { bottom: 9px; left: 9px; transform: rotate(-90deg); }
+.tpl-solitaire .so-diamond-hero { position: absolute; top: 22px; left: 50%; width: 300px; margin-left: -150px; }
+.tpl-solitaire .so-ray { animation: soRay 3.6s ease-in-out infinite; }
+.tpl-solitaire .so-f1 { animation: soFacet 4s ease-in-out infinite; }
+.tpl-solitaire .so-f2 { animation: soFacet 4s ease-in-out -1.3s infinite; }
+.tpl-solitaire .so-f3 { animation: soFacet 4s ease-in-out -2.6s infinite; }
+.tpl-solitaire .so-glint { transform-box: fill-box; transform-origin: center; animation: soGlint 2.6s ease-in-out infinite; }
+.tpl-solitaire .so-glint2 { animation-delay: -1.2s; }
+.tpl-solitaire .card-hero .card-inner { padding-top: 218px; padding-bottom: 70px; }
+.tpl-solitaire .muted { color: inherit; opacity: .84; }
+.tpl-solitaire .hero .monogram-lg, .tpl-solitaire .hero .invite-logo-hero { display: none; }
+.tpl-solitaire .eyebrow { font-family: var(--f-body); letter-spacing: .38em; font-size: 11px; }
+.tpl-solitaire .names { font-size: 44px; text-transform: uppercase; letter-spacing: .14em; line-height: 1.05; font-weight: 500; }
+.tpl-solitaire .names .name { background: linear-gradient(100deg, var(--c-accent) 0%, var(--c-primary) 30%, #fff 48%, var(--c-primary) 60%, var(--c-accent) 100%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: soFoil 7s ease-in-out infinite; padding-left: .14em; }
+.tpl-solitaire .names .and { font-family: var(--f-script); font-size: 34px; text-transform: none; letter-spacing: 0; margin: 0; color: var(--c-accent); }
+.tpl-solitaire .tagline { font-size: 28px; color: var(--c-text); opacity: .92; max-width: 290px; }
+.tpl-solitaire .hero .hero-date { margin: 12px 0 2px; }
+.tpl-solitaire .hero .hd-day { font-size: 54px; font-style: italic; }
+.tpl-solitaire .h-section { text-transform: uppercase; letter-spacing: .16em; font-size: 24px; font-weight: 500; }
+.tpl-solitaire .h-item { font-style: italic; letter-spacing: .02em; }
+.tpl-solitaire .pill { border-radius: 2px; letter-spacing: .06em; font-size: 15px; background: transparent; border-color: color-mix(in srgb, var(--c-accent) 70%, transparent); }
+.tpl-solitaire .pill-date { white-space: nowrap; font-size: 14px; padding: 10px 14px; }
+.tpl-solitaire .pill-strong { background: linear-gradient(120deg, var(--c-accent), var(--c-primary) 55%, var(--c-accent)); color: var(--c-bg); border-color: var(--c-primary); font-weight: 500; }
+.tpl-solitaire .seg { border-radius: 2px; }
+.tpl-solitaire .seg button.on { background: var(--c-primary); color: var(--c-bg); }
+.tpl-solitaire .field { border-radius: 2px; background: color-mix(in srgb, var(--c-bg) 55%, var(--c-surface)); }
+.tpl-solitaire .hero-venue { font-family: var(--f-heading); font-style: italic; color: var(--c-primary); font-size: 21px; }
+.tpl-solitaire .so-rule { width: 210px; height: 18px; display: block; margin: 6px auto; }
+.tpl-solitaire .cd-unit { border-radius: 0; border-width: 0 0 0 1px; padding: 6px 0; }
+.tpl-solitaire .cd-unit:first-child { border-left: 0; }
+.tpl-solitaire .cd-num { font-size: 38px; font-style: italic; }
+.tpl-solitaire .cd-label { font-size: 10px; letter-spacing: .24em; }
+.tpl-solitaire .event { border-radius: 2px; background: color-mix(in srgb, var(--c-bg) 45%, var(--c-surface)); box-shadow: inset 0 0 0 5px color-mix(in srgb, var(--c-bg) 45%, var(--c-surface)), inset 0 0 0 6px color-mix(in srgb, var(--c-accent) 35%, transparent); }
+.tpl-solitaire .event-day { color: var(--c-primary); font-style: italic; font-size: 30px; }
+.tpl-solitaire .dresscode { background: var(--c-surface); }
+.tpl-solitaire .story li::before { border-radius: 0; transform: rotate(45deg); width: 9px; height: 9px; left: -27px; }
+.tpl-solitaire .wish { background: color-mix(in srgb, var(--c-bg) 45%, var(--c-surface)); border-radius: 0; }
+.tpl-solitaire .names-sm { font-family: var(--f-script); font-size: 40px; }
+.tpl-solitaire .map { filter: grayscale(.6) contrast(1.05) brightness(.9); border-radius: 2px; }
+.tpl-solitaire .curtain-l, .tpl-solitaire .curtain-r { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--c-surface) 70%, black) 0 14px, color-mix(in srgb, var(--c-surface) 85%, var(--c-accent)) 22px, var(--c-surface) 36px); border-color: var(--c-accent); box-shadow: inset 0 -80px 90px rgba(0,0,0,.55), inset 0 40px 60px rgba(0,0,0,.4); }
+.tpl-solitaire .curtain-center { border-radius: 2px; padding: 22px 30px 14px; background: var(--c-bg); box-shadow: 0 0 0 5px var(--c-bg), 0 0 0 6px var(--c-accent), 0 20px 50px #000; }
+.tpl-solitaire .so-diamond-open { width: 150px; display: block; }
+.tpl-solitaire .opener-curtain .opener-hint { color: var(--c-primary); letter-spacing: .08em; }
+.tpl-solitaire.mode-thumb .card-hero .card-inner { padding-top: 205px; }
+@keyframes soRay { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: .25; } }
+@keyframes soFacet { 0%, 100% { fill-opacity: .12; } 50% { fill-opacity: .6; } }
+@keyframes soGlint { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(.3) rotate(45deg); opacity: .2; } }
+@keyframes soFoil { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .tpl-solitaire .so-ray, .tpl-solitaire .so-f, .tpl-solitaire .so-glint, .tpl-solitaire .names .name { animation: none; } }

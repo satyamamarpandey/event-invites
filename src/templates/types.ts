@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { DrawnLogoStyle } from "@shared/logo";
 import type { EffectKind, InviteData, OccasionId, Opener, Palette, SectionKey } from "@shared/model";
 
 /**
@@ -30,6 +31,8 @@ export type TemplateLook = {
   effect: EffectKind;
   locale: string;
   blessingSymbol?: string;
+  logoStyle?: DrawnLogoStyle; // preferred personalised-logo frame (shared/logo.ts); users can change it
+  logoFont?: string; // font for the logo letters, from FONTS
 };
 
 export type TemplateDef = {

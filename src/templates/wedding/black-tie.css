@@ -1,0 +1,93 @@
+/* Black Tie. Scoped to .tpl-black-tie; gold comes from --c-primary / --c-accent so recolouring works. */
+.tpl-black-tie { --bt-gold: linear-gradient(100deg, var(--c-accent) 0%, var(--c-primary) 28%, color-mix(in srgb, var(--c-petal) 70%, white) 50%, var(--c-primary) 72%, var(--c-accent) 100%); --bt-line: color-mix(in srgb, var(--c-accent) 55%, transparent); }
+.tpl-black-tie .bt-page { position: absolute; inset: 0; background:
+  radial-gradient(70% 40% at 50% 0%, color-mix(in srgb, var(--c-accent) 20%, transparent), transparent 70%),
+  radial-gradient(60% 30% at 50% 100%, color-mix(in srgb, var(--c-accent) 12%, transparent), transparent 70%),
+  repeating-linear-gradient(45deg, color-mix(in srgb, var(--c-accent) 7%, transparent) 0 1px, transparent 1px 16px),
+  repeating-linear-gradient(-45deg, color-mix(in srgb, var(--c-accent) 7%, transparent) 0 1px, transparent 1px 16px); }
+
+/* ornaments */
+.tpl-black-tie .bt-fan, .tpl-black-tie .bt-corner, .tpl-black-tie .bt-rule, .tpl-black-tie .bt-corner { position: absolute; width: 54px; height: 54px; }
+.tpl-black-tie .bt-c1 { top: 8px; left: 8px; }
+.tpl-black-tie .bt-c2 { top: 8px; right: 8px; transform: scaleX(-1); }
+.tpl-black-tie .bt-c3 { bottom: 8px; left: 8px; transform: scaleY(-1); }
+.tpl-black-tie .bt-c4 { bottom: 8px; right: 8px; transform: scale(-1); }
+.tpl-black-tie .bt-fan-head { position: absolute; top: 30px; left: 50%; width: 96px; margin-left: -48px; opacity: .9; }
+.tpl-black-tie .bt-fan-hero { position: absolute; top: 15px; left: 50%; width: 300px; margin-left: -150px; opacity: .5; -webkit-mask-image: linear-gradient(#000 30%, transparent 96%); mask-image: linear-gradient(#000 30%, transparent 96%); transform: scaleY(-1); }
+.tpl-black-tie .bt-fan-foot { position: absolute; bottom: 15px; left: 50%; width: 240px; margin-left: -120px; opacity: .55; }
+.tpl-black-tie .bt-ray { animation: btGlint 4.5s ease-in-out infinite; }
+.tpl-black-tie .bt-ray:nth-of-type(4n) { animation-delay: -1.5s; }
+.tpl-black-tie .bt-ray:nth-of-type(4n + 2) { animation-delay: -3s; }
+.tpl-black-tie .bt-rule { display: block; width: 200px; height: 20px; margin: 8px auto; }
+@keyframes btGlint { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@keyframes btShimmer { to { background-position: -200% 0; } }
+
+/* cards */
+.tpl-black-tie .card { border-radius: 2px; border: 1px solid var(--bt-line); background:
+  radial-gradient(90% 50% at 50% 0%, color-mix(in srgb, var(--c-accent) 12%, transparent), transparent 70%), var(--c-surface);
+  box-shadow: 0 0 0 4px var(--c-bg), 0 0 0 5px color-mix(in srgb, var(--c-accent) 35%, transparent), 0 26px 50px -20px #000; }
+.tpl-black-tie .card-inner { padding: 104px 28px 62px; }
+.tpl-black-tie .card-wide .card-inner { padding: 104px 16px 54px; }
+
+/* hero */
+.tpl-black-tie.hero-framed .card-hero .card-inner { margin: 15px; border: 1px solid var(--bt-line); border-radius: 0; padding: 62px 16px 140px; background: linear-gradient(color-mix(in srgb, var(--c-bg) 55%, transparent), transparent 40%); }
+.tpl-black-tie .invite-logo-hero { width: 176px; margin-bottom: 22px; filter: drop-shadow(0 0 12px color-mix(in srgb, var(--c-primary) 35%, transparent)); }
+.tpl-black-tie .monogram-lg { height: 96px; display: flex; align-items: center; font-size: 26px; letter-spacing: .12em; margin: 0 0 30px; font-weight: 300; }
+.tpl-black-tie .eyebrow { font-size: 11px; letter-spacing: .34em; color: var(--c-accent); }
+.tpl-black-tie .hero-eyebrow { color: var(--c-text); opacity: .85; line-height: 1.8; }
+.tpl-black-tie .names { text-transform: uppercase; font-weight: 300; font-size: 46px; letter-spacing: .16em; margin: 14px 0 10px; padding-left: .16em; }
+.tpl-black-tie .names .name, .tpl-black-tie .monogram, .tpl-black-tie .h-section, .tpl-black-tie .venue-name, .tpl-black-tie .names-sm {
+  background: var(--bt-gold); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: btShimmer 7s linear infinite; }
+.tpl-black-tie .names .and { font-family: var(--f-script); text-transform: none; letter-spacing: 0; font-size: 34px; line-height: 1; margin: 6px 0 2px; color: var(--c-text); opacity: .9; }
+.tpl-black-tie .tagline { font-family: var(--f-body); font-style: italic; font-size: 20px; color: var(--c-text); }
+.tpl-black-tie .hero-venue { font-family: var(--f-heading); text-transform: uppercase; letter-spacing: .3em; font-size: 13px; color: var(--c-primary); margin-top: 14px; }
+
+/* type */
+.tpl-black-tie .h-section { text-transform: uppercase; font-weight: 300; font-size: 25px; letter-spacing: .2em; padding-left: .2em; line-height: 1.3; margin-top: 10px; }
+.tpl-black-tie .card-head::after { content: ""; display: block; width: 120px; height: 7px; margin: 14px auto 4px; background:
+  linear-gradient(90deg, transparent, var(--c-accent) 30%, var(--c-accent) 70%, transparent) center top / 100% 1px no-repeat,
+  linear-gradient(90deg, transparent, var(--c-accent) 30%, var(--c-accent) 70%, transparent) center bottom / 60% 1px no-repeat; }
+.tpl-black-tie .h-item { text-transform: uppercase; letter-spacing: .16em; font-size: 17px; font-weight: 400; }
+.tpl-black-tie .venue-name { text-transform: uppercase; letter-spacing: .14em; font-size: 24px; font-weight: 300; line-height: 1.3; }
+.tpl-black-tie .names-sm { text-transform: uppercase; letter-spacing: .2em; font-size: 19px; font-weight: 300; }
+.tpl-black-tie.invite .muted { opacity: .88; }
+.tpl-black-tie .card-closing .bt-fan-head { display: none; }
+
+/* pieces */
+.tpl-black-tie .pill { border-radius: 0; border-color: var(--c-accent); background: transparent; font-size: 15px; letter-spacing: .04em; box-shadow: inset 0 0 0 3px var(--c-surface), inset 0 0 0 4px color-mix(in srgb, var(--c-accent) 40%, transparent); padding: 12px 20px; }
+.tpl-black-tie .pill:hover { background: color-mix(in srgb, var(--c-accent) 16%, transparent); }
+.tpl-black-tie .pill-strong { background: var(--bt-gold); color: var(--c-bg); border-color: var(--c-primary); box-shadow: none; font-family: var(--f-heading); text-transform: uppercase; letter-spacing: .2em; font-size: 13px; }
+.tpl-black-tie .cd-unit { border-radius: 0; border: 1px solid var(--bt-line); clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px); background: linear-gradient(color-mix(in srgb, var(--c-accent) 20%, transparent), transparent); padding: 14px 0 12px; }
+.tpl-black-tie .cd-num { font-weight: 300; font-size: 30px; }
+.tpl-black-tie .cd-label { font-family: var(--f-heading); font-size: 9px; letter-spacing: .2em; }
+.tpl-black-tie .event { border-radius: 0; border: 1px solid var(--bt-line); background: linear-gradient(color-mix(in srgb, var(--c-accent) 14%, var(--c-surface)), var(--c-surface) 55%); box-shadow: inset 0 0 0 5px var(--c-surface), inset 0 0 0 6px color-mix(in srgb, var(--c-accent) 30%, transparent); padding: 30px 18px; }
+.tpl-black-tie .event-day { font-weight: 300; text-transform: uppercase; letter-spacing: .14em; font-size: 24px; color: var(--c-primary); }
+.tpl-black-tie .dresscode { border-radius: 0; background: color-mix(in srgb, var(--c-bg) 60%, transparent); }
+.tpl-black-tie .story { border-left-color: var(--bt-line); }
+.tpl-black-tie .story li::before { border-radius: 0; transform: rotate(45deg); width: 9px; height: 9px; left: -27px; top: 8px; background: var(--c-primary); }
+.tpl-black-tie .field, .tpl-black-tie .seg, .tpl-black-tie .dropzone, .tpl-black-tie .cal-menu, .tpl-black-tie .rsvp-done, .tpl-black-tie .wish, .tpl-black-tie .map { border-radius: 0; }
+.tpl-black-tie .seg button { font-size: 14px; }
+.tpl-black-tie .seg button.on { background: var(--bt-gold); color: var(--c-bg); }
+.tpl-black-tie .circle { border-radius: 0; }
+.tpl-black-tie .faq summary { font-size: 15px; text-transform: uppercase; letter-spacing: .1em; gap: 10px; }
+.tpl-black-tie .families-grid .eyebrow { margin-bottom: 8px; line-height: 1.7; }
+.tpl-black-tie .card-closing .card-inner { padding-top: 70px; }
+
+/* opener: black velvet curtain with gold trim */
+.tpl-black-tie .curtain-l, .tpl-black-tie .curtain-r { background:
+  repeating-linear-gradient(90deg, color-mix(in srgb, var(--c-surface) 60%, black) 0 14px, color-mix(in srgb, var(--c-surface) 86%, var(--c-accent)) 26px, color-mix(in srgb, var(--c-surface) 60%, black) 40px);
+  box-shadow: inset 0 -60px 80px rgba(0, 0, 0, .6), inset 0 30px 40px rgba(0, 0, 0, .5); }
+.tpl-black-tie .curtain-l { border-right: 2px solid var(--c-primary); }
+.tpl-black-tie .curtain-r { border-left: 2px solid var(--c-primary); }
+.tpl-black-tie .curtain-center { border-radius: 0; padding: 0; background: var(--c-bg); border: 1px solid var(--c-accent); box-shadow: 0 0 0 5px var(--c-bg), 0 0 0 6px var(--c-accent), 0 20px 50px #000; }
+.tpl-black-tie .bt-plaque { display: flex; flex-direction: column; align-items: center; padding: 26px 30px 18px; gap: 6px; }
+.tpl-black-tie .bt-fan-plaque { width: 110px; }
+.tpl-black-tie .bt-plaque .monogram { font-size: 34px; font-weight: 300; letter-spacing: .14em; padding-left: .14em; margin-top: 10px; }
+.tpl-black-tie .bt-plaque .bt-rule { width: 150px; }
+.tpl-black-tie .opener-curtain .opener-hint, .tpl-black-tie .opener-curtain .opener-guest { color: var(--c-primary); font-size: 18px; text-shadow: 0 2px 8px #000; }
+
+/* thumbnail */
+.tpl-black-tie.mode-thumb .card { box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) { .tpl-black-tie .bt-ray, .tpl-black-tie .names .name, .tpl-black-tie .monogram, .tpl-black-tie .h-section, .tpl-black-tie .venue-name, .tpl-black-tie .names-sm { animation: none; } }
+.tpl-black-tie .dresscode .eyebrow { letter-spacing: .14em; white-space: nowrap; }

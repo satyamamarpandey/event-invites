@@ -1,0 +1,58 @@
+.tpl-silver-lining .sl-page { position: absolute; inset: 0; background:
+  linear-gradient(115deg, transparent 30%, color-mix(in srgb, var(--c-surface) 70%, transparent) 46%, transparent 60%),
+  repeating-linear-gradient(90deg, color-mix(in srgb, var(--c-accent) 9%, transparent) 0 1px, transparent 1px 4px),
+  linear-gradient(180deg, color-mix(in srgb, var(--c-surface) 40%, var(--c-bg)), var(--c-bg)); }
+.tpl-silver-lining .muted { color: inherit; }
+.tpl-silver-lining .card { border-radius: 6px; border: 1px solid transparent;
+  background: linear-gradient(180deg, var(--c-surface), color-mix(in srgb, var(--c-petal) 22%, var(--c-surface))) padding-box,
+    linear-gradient(135deg, var(--c-accent), var(--c-surface) 30%, var(--c-accent) 52%, var(--c-surface) 74%, var(--c-accent)) border-box;
+  border-width: 3px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 22px 36px -20px color-mix(in srgb, var(--c-primary) 70%, transparent); }
+.tpl-silver-lining .card::after { content: ""; position: absolute; inset: 8px; border: 1px solid color-mix(in srgb, var(--c-accent) 55%, transparent); pointer-events: none; }
+.tpl-silver-lining .sl-rosette { position: absolute; width: 250px; height: 250px; opacity: .3; animation: slSpin 140s linear infinite; }
+.tpl-silver-lining .sl-r-hero { top: -8px; left: 50%; margin-left: -165px; width: 330px; height: 330px; opacity: .22; }
+.tpl-silver-lining .sl-r-tl { top: -110px; left: -110px; }
+.tpl-silver-lining .sl-r-br { bottom: -110px; right: -110px; }
+.tpl-silver-lining .sl-laurel-hero { position: absolute; top: 52px; left: 50%; width: 210px; height: 210px; margin-left: -105px; }
+.tpl-silver-lining .sl-glint { transform-box: fill-box; transform-origin: center; animation: slGlint 3s ease-in-out infinite; }
+.tpl-silver-lining .sl-sheen { position: absolute; inset: 0; background: linear-gradient(110deg, transparent 40%, color-mix(in srgb, #fff 75%, transparent) 50%, transparent 60%) 0 0 / 300% 100% no-repeat; animation: slSheen 6.5s ease-in-out infinite; mix-blend-mode: soft-light; }
+.tpl-silver-lining .card-hero .card-inner { padding-top: 92px; padding-bottom: 60px; }
+.tpl-silver-lining .hero .monogram-lg { height: 132px; display: flex; align-items: center; justify-content: center; font-family: var(--f-script); font-size: 38px; letter-spacing: 0; margin-bottom: 44px; white-space: nowrap; }
+.tpl-silver-lining .eyebrow { letter-spacing: .28em; font-size: 11px; }
+.tpl-silver-lining .names { font-size: 42px; line-height: 1.1; letter-spacing: .02em; }
+.tpl-silver-lining .names .name { background: linear-gradient(100deg, var(--c-primary) 20%, var(--c-accent) 45%, var(--c-primary) 60%, var(--c-primary)) 0 0 / 240% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: slFoil 8s ease-in-out infinite; padding: 0 4px; }
+.tpl-silver-lining .names .and { font-family: var(--f-script); font-size: 34px; text-transform: none; letter-spacing: 0; margin: 0; }
+.tpl-silver-lining .tagline { font-size: 30px; color: var(--c-primary); max-width: 290px; }
+.tpl-silver-lining .subtitle { font-style: normal; text-transform: uppercase; letter-spacing: .3em; font-size: 12px; opacity: 1; color: var(--c-accent); font-family: var(--f-heading); }
+.tpl-silver-lining .hero .hero-date { margin-top: 10px; }
+.tpl-silver-lining .hero .hd-day { font-size: 52px; font-style: italic; }
+.tpl-silver-lining .h-section { font-size: 26px; font-style: italic; }
+.tpl-silver-lining .pill { border-radius: 4px; font-size: 16px; }
+.tpl-silver-lining .pill-date { white-space: nowrap; font-size: 15px; padding: 9px 14px; background: transparent; }
+.tpl-silver-lining .pill-strong { background: linear-gradient(120deg, var(--c-primary), color-mix(in srgb, var(--c-primary) 70%, var(--c-accent)) 50%, var(--c-primary)); }
+.tpl-silver-lining .hero-venue { font-family: var(--f-heading); font-style: italic; color: var(--c-primary); font-size: 18px; }
+.tpl-silver-lining .sl-knot { width: 210px; height: 22px; display: block; margin: 6px auto; }
+.tpl-silver-lining .cd-unit { border-radius: 50%; aspect-ratio: 1; justify-content: center; padding: 0; border: 1px solid var(--c-accent);
+  background: radial-gradient(circle at 32% 28%, #fff, color-mix(in srgb, var(--c-petal) 55%, var(--c-surface)) 60%, color-mix(in srgb, var(--c-accent) 45%, var(--c-surface)));
+  box-shadow: inset 0 0 0 3px var(--c-surface), inset 0 0 0 4px color-mix(in srgb, var(--c-accent) 55%, transparent), 0 6px 10px -6px color-mix(in srgb, var(--c-primary) 70%, transparent); }
+.tpl-silver-lining .cd-num { font-size: 24px; line-height: 1.15; }
+.tpl-silver-lining .cd-label { font-size: 8.5px; letter-spacing: .1em; opacity: .85; }
+.tpl-silver-lining .event { border-radius: 4px; background: var(--c-surface); box-shadow: inset 0 0 0 5px var(--c-surface), inset 0 0 0 6px color-mix(in srgb, var(--c-accent) 45%, transparent); }
+.tpl-silver-lining .event-day { color: var(--c-primary); font-style: italic; }
+.tpl-silver-lining .story { border-left-style: double; border-left-width: 3px; }
+.tpl-silver-lining .story li::before { left: -30px; background: radial-gradient(circle at 35% 30%, #fff, var(--c-accent)); box-shadow: 0 0 0 3px var(--c-surface), 0 0 0 4px var(--c-accent); }
+.tpl-silver-lining .story-when { font-family: var(--f-heading); font-style: italic; font-size: 15px; letter-spacing: .06em; }
+.tpl-silver-lining .field, .tpl-silver-lining .map, .tpl-silver-lining .dropzone { border-radius: 4px; }
+.tpl-silver-lining .seg { border-radius: 4px; }
+.tpl-silver-lining .names-sm { font-family: var(--f-script); font-size: 42px; }
+.tpl-silver-lining .opener { background: radial-gradient(circle at 50% 40%, var(--c-surface), var(--c-bg) 70%); }
+.tpl-silver-lining .book-cover-front { background: linear-gradient(135deg, color-mix(in srgb, var(--c-primary) 85%, white), var(--c-primary) 40%, color-mix(in srgb, var(--c-primary) 80%, black)); }
+.tpl-silver-lining .book-cover-front .monogram, .tpl-silver-lining .book-page .monogram { font-family: var(--f-script); color: var(--c-petal); }
+.tpl-silver-lining .book-page .monogram { color: var(--c-primary); }
+.tpl-silver-lining .book-cover-front::before { border-color: var(--c-petal); }
+.tpl-silver-lining .book-cover-rule { background: var(--c-petal); }
+.tpl-silver-lining .hero .invite-logo-hero { width: 124px; height: 132px; margin-bottom: 44px; display: flex; align-items: center; justify-content: center; }
+@keyframes slSpin { to { transform: rotate(360deg); } }
+@keyframes slGlint { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.3) rotate(45deg); opacity: .3; } }
+@keyframes slSheen { 0%, 55% { background-position: 120% 0; } 100% { background-position: -60% 0; } }
+@keyframes slFoil { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .tpl-silver-lining .sl-rosette, .tpl-silver-lining .sl-glint, .tpl-silver-lining .sl-sheen, .tpl-silver-lining .names .name { animation: none; } }

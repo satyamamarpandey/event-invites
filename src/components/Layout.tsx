@@ -1,24 +1,48 @@
-import { Link, NavLink } from "react-router-dom";
-import type { ReactNode } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { useEffect, useState, type ReactNode } from "react";
 import { signIn, signOut, useMe } from "@/lib/api";
+import { OCCASIONS } from "@shared/model";
+import { BrandMark } from "@/components/site/icons";
 
 export function SiteHeader() {
   const { me } = useMe();
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 12);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  useEffect(() => setOpen(false), [pathname]);
   return (
-    <header className="site-header">
-      <Link to="/" className="brand"><span className="brand-mark">✦</span> Vowvite</Link>
-      <nav>
-        <NavLink to="/templates">Templates</NavLink>
-        <a href="/#pricing" className="hide-sm">Pricing</a>
+    <header className={`site-header no-print ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}>
+      <Link to="/" className="brand" aria-label="Vowvite home"><BrandMark /> <span>Vowvite</span></Link>
+      <nav className="site-nav" aria-label="Main">
+        <NavLink to="/templates" className="nav-link">Templates</NavLink>
+        <Link to="/#occasions" className="nav-link hide-sm">Occasions</Link>
+        <Link to="/#features" className="nav-link hide-md">Features</Link>
+        <Link to="/#pricing" className="nav-link hide-sm">Pricing</Link>
         {me?.user ? (
           <>
-            <NavLink to="/dashboard">My invites</NavLink>
-            <button className="link-btn" onClick={signOut}>Sign out</button>
+            <NavLink to="/dashboard" className="nav-link">My invites</NavLink>
+            <button className="link-btn nav-link hide-sm" onClick={signOut}>Sign out</button>
           </>
         ) : (
           <button className="btn btn-sm" onClick={() => signIn("/dashboard")}>Sign in</button>
         )}
+        <button className="nav-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((o) => !o)}><i /><i /></button>
       </nav>
+      <div className="nav-sheet" hidden={!open}>
+        <Link to="/templates">All templates</Link>
+        <Link to="/#occasions">Choose an occasion</Link>
+        <Link to="/#features">Features</Link>
+        <Link to="/#how">How it works</Link>
+        <Link to="/#pricing">Pricing</Link>
+        <Link to="/#faq">Questions</Link>
+        {me?.user ? <button className="link-btn" onClick={signOut}>Sign out</button> : <button className="link-btn" onClick={() => signIn("/dashboard")}>Sign in</button>}
+      </div>
     </header>
   );
 }
@@ -27,20 +51,32 @@ export function SiteFooter() {
   const { me } = useMe();
   const email = me?.supportEmail || "hello@example.com";
   return (
-    <footer className="site-footer">
-      <div>
-        <strong>Vowvite</strong>
-        <p>Interactive invitations for weddings and every celebration, for India, the US, the UK and everywhere in between.</p>
+    <footer className="site-footer no-print">
+      <div className="footer-inner">
+        <div className="footer-brand">
+          <Link to="/" className="brand"><BrandMark /> <span>Vowvite</span></Link>
+          <p>Interactive invitations for weddings and every celebration, for India, the US, the UK and everywhere in between.</p>
+        </div>
+        <nav aria-label="Occasions">
+          <h4>Occasions</h4>
+          {OCCASIONS.slice(0, 5).map((o) => <Link key={o.id} to={`/templates/${o.id}`}>{o.label}</Link>)}
+        </nav>
+        <nav aria-label="More occasions">
+          <h4 aria-hidden>&nbsp;</h4>
+          {OCCASIONS.slice(5).map((o) => <Link key={o.id} to={`/templates/${o.id}`}>{o.label}</Link>)}
+        </nav>
+        <nav aria-label="Company">
+          <h4>Vowvite</h4>
+          <Link to="/templates">Templates</Link>
+          <Link to="/#pricing">Pricing</Link>
+          <Link to="/legal/terms">Terms</Link>
+          <Link to="/legal/privacy">Privacy</Link>
+          <Link to="/legal/refunds">Refunds</Link>
+          <Link to="/contact">Contact</Link>
+          <a href={`mailto:${email}`}>{email}</a>
+        </nav>
       </div>
-      <nav>
-        <Link to="/templates">Templates</Link>
-        <Link to="/legal/terms">Terms</Link>
-        <Link to="/legal/privacy">Privacy</Link>
-        <Link to="/legal/refunds">Refunds</Link>
-        <Link to="/contact">Contact</Link>
-        <a href={`mailto:${email}`}>{email}</a>
-      </nav>
-      <p className="tiny">© {new Date().getFullYear()} Vowvite. Payments secured by Razorpay. Your photos stay in your own Google Drive.</p>
+      <p className="tiny footer-legal">© {new Date().getFullYear()} Vowvite. Payments secured by Razorpay. Your photos stay in your own Google Drive.</p>
     </footer>
   );
 }
