@@ -1,0 +1,24 @@
+// Same as wrangler.jsonc but with the site bundled into the Worker (see worker/embedded.ts).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wedding-invites",
+  "main": "worker/embedded.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "invites-db",
+      // Replace with the id printed by `npx wrangler d1 create invites-db`
+      "database_id": "1992d02e-a5f6-4515-81fd-2eb28bc9ca5a",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APP_NAME": "Vowvite",
+    "SUPPORT_EMAIL": "hello@example.com"
+  }
+  // Secrets (set with `npx wrangler secret put NAME`):
+  //   APP_URL, SESSION_SECRET, TOKEN_ENC_KEY, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET,
+  //   RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET
+}

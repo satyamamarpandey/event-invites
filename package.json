@@ -10,7 +10,8 @@
     "typecheck": "tsc -b",
     "db:migrate:local": "wrangler d1 migrations apply invites-db --local",
     "db:migrate:remote": "wrangler d1 migrations apply invites-db --remote",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "deploy:embedded": "npm run build && node scripts/embed-assets.mjs && wrangler deploy -c wrangler.embedded.jsonc"
   },
   "dependencies": {
     "fflate": "^0.8.4",

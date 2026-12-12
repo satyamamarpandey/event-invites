@@ -15,7 +15,7 @@
       "binding": "DB",
       "database_name": "invites-db",
       // Replace with the id printed by `npx wrangler d1 create invites-db`
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "1992d02e-a5f6-4515-81fd-2eb28bc9ca5a",
       "migrations_dir": "migrations"
     }
   ],
