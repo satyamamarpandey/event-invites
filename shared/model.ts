@@ -250,6 +250,32 @@ export const BLESSING_TEXT: Record<string, [string, string]> = {
   "☪": ["Bismillah ir-Rahman ir-Rahim", "In the name of Allah, the Most Gracious, the Most Merciful"],
 };
 
+const HINDU_SYMBOLS = ["ॐ", "श्री", "卐"];
+const DEFAULT_BLESSING_TEXTS = new Set(["", "Shri Ganeshaya Namah", "Om Shri Ganeshaya Namah", "With the blessings of the Almighty", ...Object.values(BLESSING_TEXT).flat(), "With the blessings of the Almighty and our elders"]);
+
+/**
+ * Change the blessing symbol. Default wording follows the symbol (a Hindu invocation never stays under ☪, ੴ, ✝ or ✡);
+ * wording the host typed themselves is kept. "" hides the blessing page.
+ */
+export function setBlessingSymbol(d: InviteData, symbol: string) {
+  const b = d.blessing;
+  const [text, subtext] = BLESSING_TEXT[symbol] ?? ["", ""];
+  d.blessing = {
+    symbol,
+    text: DEFAULT_BLESSING_TEXTS.has(b.text.trim()) ? text : b.text,
+    subtext: DEFAULT_BLESSING_TEXTS.has(b.subtext.trim()) ? subtext : b.subtext,
+  };
+  const sec = d.sections.find((x) => x.key === "blessing");
+  if (sec) sec.enabled = !!symbol;
+}
+
+/** When switching templates: adopt the new template's symbol, and drop a Hindu invocation if the new template belongs to another faith. */
+export function blessingForTemplate(d: InviteData, templateSymbol: string | undefined, tags: string[]) {
+  if (templateSymbol !== undefined && templateSymbol !== d.blessing.symbol) return setBlessingSymbol(d, templateSymbol);
+  const otherFaith = tags.some((t) => ["Muslim", "Sikh", "Christian", "Jewish"].includes(t));
+  if (otherFaith && HINDU_SYMBOLS.includes(d.blessing.symbol)) setBlessingSymbol(d, "");
+}
+
 export const BLESSING_SYMBOLS = [
   { value: "", label: "None" },
   { value: "ॐ", label: "ॐ Om" },

@@ -4,6 +4,7 @@ import Renderer from "@/invite/Renderer";
 import PublishPanel from "@/components/PublishPanel";
 import {
   BLESSING_SYMBOLS,
+  setBlessingSymbol,
   displayTitle,
   EFFECTS,
   FONTS,
@@ -476,7 +477,7 @@ function EditorInner({ invite, appUrl, defaultCurrency, driveConnected, driveFol
           <Group title="Blessing & headlines">
             <label>
               Symbol
-              <select value={data.blessing.symbol} onChange={(e) => up((d) => void (d.blessing.symbol = e.target.value))}>
+              <select value={data.blessing.symbol} onChange={(e) => up((d) => setBlessingSymbol(d, e.target.value))}>
                 {BLESSING_SYMBOLS.map((b) => <option key={b.value} value={b.value}>{b.label}</option>)}
               </select>
             </label>

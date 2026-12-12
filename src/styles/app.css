@@ -162,7 +162,7 @@ h1 em, h2 em { font-style: italic; font-weight: 400; color: var(--maroon); }
 /* The screen itself does not scroll; the invite inside it does. That keeps the opener, the
    particle canvas and the music button pinned to the glass instead of scrolling away. */
 .phone-screen { width: 100%; height: 100%; border-radius: 36px; overflow: hidden; transform: translateZ(0); background: #fff; position: relative; }
-.phone-screen > .invite { height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; font-size: 15px; scrollbar-width: none; }
+.phone-screen > .invite { height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: auto; font-size: 15px; scrollbar-width: none; }
 .phone-screen > .invite::-webkit-scrollbar { display: none; }
 .phone-screen .invite-stack.is-closed { height: 480px; }
 .phone-screen .opener, .phone-screen .petals, .phone-screen .music-btn { position: fixed; }
@@ -530,7 +530,7 @@ details[open] .faq-plus { transform: rotate(45deg); background: var(--maroon); b
   .demo-phone { width: auto; height: auto; padding: 0; border-radius: 0; background: none; box-shadow: none; animation: none; }
   .demo-phone::before, .demo-phone .phone-notch { display: none; }
   .demo-phone .phone-screen { border-radius: 0; overflow: visible; transform: none; height: auto; background: none; }
-  .demo-phone .phone-screen > .invite { height: auto; min-height: 100vh; min-height: 100dvh; overflow-y: visible; font-size: 17px; padding-bottom: 110px; }
+  .demo-phone .phone-screen > .invite { height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; overflow-x: clip; overscroll-behavior: auto; font-size: 17px; padding-bottom: 110px; }
   .demo-phone .invite-stack.is-closed { height: 100vh; }
   .demo-page .music-btn { bottom: 92px; }
   .demo-bar { display: block; position: fixed; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); z-index: 70; border-radius: 20px; background: rgba(24, 18, 16, .86); color: #fff; -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 20px 40px -16px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .12); animation: bar-in .7s var(--ease) .3s both; }

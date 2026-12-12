@@ -9,7 +9,7 @@
   line-height: 1.55;
   font-variant-numeric: lining-nums;
   padding: 24px 14px 40px;
-  overflow-x: hidden;
+  overflow-x: hidden; overflow-x: clip; /* clip: no scroll container, so swipes reach the page */
 }
 .invite a { color: inherit; }
 .invite .italic { font-style: italic; }
