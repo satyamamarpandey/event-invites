@@ -518,3 +518,7 @@
 .invite a.pill-strong, .invite a.pill-strong:hover { color: var(--c-surface); }
 .invite a.pill-wa, .invite a.pill-wa:hover { color: #fff; }
 .invite a.plan-tile { color: var(--c-text); }
+.invite .swatches { display: flex; flex-wrap: nowrap; gap: 0; }
+.invite .swatch { width: 22px; height: 22px; padding: 0; border: 2px solid var(--c-surface); border-radius: 50%; margin-left: -6px; cursor: default; transform: none; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+.invite .swatches .swatch:first-child { margin-left: 0; }
+.invite .swatch:hover { transform: none; }
