@@ -826,7 +826,8 @@ export default function Effects({ kind, palette, burstKey, ambient, intensity = 
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
     const cap = Math.round((spec.cap ?? 150) * (env.small ? 0.75 : 1));
-    const ambientCap = spec.ambientCap ?? 40;
+    const narrow = W > 0 && W < 340;
+    const ambientCap = (spec.ambientCap ?? 40) * (narrow ? 0.4 : 1);
 
     const blank = (): P => ({ x: 0, y: 0, vx: 0, vy: 0, size: 6, rot: 0, vr: 0, life: 0, max: Infinity, color: pick(colors), phase: rnd(0, TAU), flip: 1, alt: Math.random(), z: 1, a: rnd(0, TAU), va: 0, b: rnd(0, TAU), vb: 0, k: 0 });
     const spawn = (burst: boolean) => {
@@ -835,12 +836,13 @@ export default function Effects({ kind, palette, burstKey, ambient, intensity = 
       p.rot = rnd(0, TAU);
       if (spec.from === "anywhere") p.max = 30;
       spec.init(p, env, burst);
+      if (narrow) p.size *= 0.7; // phone-sized invitations: smaller pieces that leave the words readable
       s.parts.push(p);
     };
 
     const t0 = performance.now();
     if (burstKey > 0) {
-      s.spawnLeft = Math.round(spec.count * intensity * (env.small ? 0.7 : 1));
+      s.spawnLeft = Math.round(spec.count * intensity * (narrow ? 0.35 : env.small ? 0.7 : 1));
       s.spawnUntil = t0 + (spec.from === "burstTop" ? 700 : spec.from === "anywhere" ? 1500 : 4500);
     }
     s.last = t0;

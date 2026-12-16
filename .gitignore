@@ -5,3 +5,7 @@ dist
 .env
 *.tsbuildinfo
 worker/static.generated.ts
+test-results/
+.claude/settings.local.json
+qa/screenshots/
+.playwright-mcp/

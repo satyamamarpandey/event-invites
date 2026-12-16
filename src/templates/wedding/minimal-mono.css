@@ -33,7 +33,7 @@
 .tpl-minimal-mono .hero-eyebrow { margin-top: 150px; max-width: 60%; line-height: 1.8; }
 .tpl-minimal-mono .names { font-size: 84px; line-height: .92; letter-spacing: -.03em; margin: 8px 0 6px; }
 .tpl-minimal-mono.hero-stacked .names .name { font-size: 1em; line-height: .92; }
-.tpl-minimal-mono .names .name { display: block; overflow-wrap: anywhere; }
+.tpl-minimal-mono .names .name { display: block; }
 .tpl-minimal-mono .names .and { font-style: italic; text-transform: none; letter-spacing: 0; font-size: 30px; color: var(--c-accent); margin: 2px 0 0 4px; line-height: 1.2; }
 .tpl-minimal-mono .card.in-view .names .name { animation: mmUp 1s cubic-bezier(.2, .7, .2, 1) both; }
 .tpl-minimal-mono .card.in-view .names .name-2 { animation-delay: .18s; }

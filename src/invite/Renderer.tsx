@@ -1,12 +1,19 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { soloPlay } from "@/lib/solo";
+import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import type { InviteData, Section } from "@shared/model";
 import { displayTitle, monogramOf } from "@shared/model";
 import { logoDate, logoParts, logoSvg, resolveLogoStyle } from "@shared/logo";
 import type { TemplateDef } from "@/templates/types";
+import { replyKey } from "@/lib/guest";
+import { cleanGuestName, fieldCopy } from "@shared/fields";
+import { hostLine, sameText } from "@shared/samples";
 import { dateParts, formatDate, formatDayMonth, formatTime, googleCalendarUrl, icsContent, outlookCalendarUrl, zonedToUtc, type CalEvent } from "@/lib/datetime";
 import { uploadPhoto } from "@/lib/image";
 import Effects from "./Effects";
+import { useAutoFitText } from "./autofit";
 import "./invite.css";
+import "./responsive.css";
 
 export type PublicWish = { id: string; name: string; message: string };
 export type PublicPhoto = { id: string; url: string; uploaderName?: string | null };
@@ -23,6 +30,25 @@ export type RendererProps = {
   initialPhotos?: PublicPhoto[];
   showOpener?: boolean;
   banner?: ReactNode;
+  /** Fires when the guest starts opening the invitation. */
+  onOpen?: () => void;
+  /** Fires once the opening has finished and the invitation is showing. */
+  onOpened?: () => void;
+  /** Showcase autoplay (homepage phone): open by itself, hold the opening, never start the song, drop the "tap" hint. */
+  autoOpen?: boolean;
+  /** Offers "Edit my name" beside the greeting on a shared link. */
+  onEditName?: () => void;
+  /** Offers "Open as another guest": a different person on the same device. */
+  onSwitchGuest?: () => void;
+  /** This guest's session on a shared link: their reply is tied to it. */
+  guestKey?: string;
+  hold?: boolean;
+  silent?: boolean;
+  hideOpenHint?: boolean;
+  /** The welcome screen already greeted the guest by name, so the opening doesn't repeat it. */
+  hideOpenerGuest?: boolean;
+  /** True when a long name had to be drawn much smaller than the template's size. */
+  onTightFit?: (tight: boolean) => void;
 };
 
 const loadedFonts = new Set<string>();
@@ -61,7 +87,8 @@ export function isDark(hex: string) {
 }
 
 export default function Renderer(props: RendererProps) {
-  const { data: raw, template: tpl, mode, slug, guestName, eventIds, initialWishes = [], initialPhotos = [], showOpener = true, banner } = props;
+  const { data: raw, template: tpl, mode, slug, eventIds, initialWishes = [], initialPhotos = [], showOpener = true, banner } = props;
+  const guestName = cleanGuestName(props.guestName);
   const data = useMemo(() => (eventIds?.length ? { ...raw, events: raw.events.filter((e) => eventIds.includes(e.id)) } : raw), [raw, eventIds]);
   const thumb = mode === "thumb";
   useGoogleFonts([data.headingFont, data.bodyFont, data.scriptFont, logoFontOf(data, tpl)]);
@@ -69,8 +96,15 @@ export default function Renderer(props: RendererProps) {
   const [opened, setOpened] = useState(thumb || !showOpener || data.opener === "none");
   const [opening, setOpening] = useState(false);
   const [burst, setBurst] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useAutoFitText(rootRef, props.onTightFit);
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
+  const song = data.music.off ? "" : data.music.url;
+  const [unavailable, setUnavailable] = useState(false);
+  // silence the song when it is replaced, removed or the invitation goes away
+  useEffect(() => { setPlaying(false); setUnavailable(false); const a = audioRef.current; return () => a?.pause(); }, [song]);
+  const openLeft = useRef(0);
 
   useEffect(() => {
     if (!showOpener || data.opener === "none") {
@@ -79,21 +113,38 @@ export default function Renderer(props: RendererProps) {
     }
   }, [showOpener, data.opener, thumb]);
 
+  // the opening lasts as long as its CSS animation; holding it keeps the remaining time
+  useEffect(() => {
+    if (!opening || opened || props.hold) return;
+    const started = performance.now();
+    const id = window.setTimeout(() => {
+      setOpened(true);
+      setBurst((b) => b + 1);
+    }, openLeft.current);
+    return () => {
+      window.clearTimeout(id);
+      openLeft.current = Math.max(0, openLeft.current - (performance.now() - started));
+    };
+  }, [opening, opened, props.hold]);
+
+  useEffect(() => { if (opened) props.onOpened?.(); }, [opened]);
+
   const open = () => {
     if (opening) return;
     setOpening(true);
-    if (data.music.url && audioRef.current) audioRef.current.play().then(() => setPlaying(true)).catch(() => {});
-    setTimeout(() => {
-      setOpened(true);
-      setBurst((b) => b + 1);
-    }, data.opener === "fade" ? 450 : 1400);
+    props.onOpen?.();
+    // browsers may refuse; the button then stays on "play"
+    if (song && !props.silent && audioRef.current) audioRef.current.play().catch(() => {});
+    openLeft.current = data.opener === "fade" ? 450 : 1400;
   };
+
+  useEffect(() => { if (props.autoOpen && !opened) open(); }, [props.autoOpen]);
 
   const toggleMusic = () => {
     const a = audioRef.current;
     if (!a) return;
-    if (a.paused) a.play().then(() => setPlaying(true)).catch(() => {});
-    else { a.pause(); setPlaying(false); }
+    if (a.paused) a.play().catch(() => {});
+    else a.pause();
   };
 
   const sections = data.sections.filter((s) => s.enabled && (!thumb || s.key === "hero"));
@@ -102,34 +153,41 @@ export default function Renderer(props: RendererProps) {
 
   return (
     <div
-      className={`invite ${tpl.className} hero-${tpl.heroVariant ?? "classic"} occ-${data.occasion} mode-${mode} ${dark ? "invite-dark" : ""} ${data.largeText ? "invite-large" : ""}`}
+      ref={rootRef}
+      className={`invite ${tpl.className} hero-${tpl.heroVariant ?? "classic"} occ-${data.occasion} mode-${mode} ${dark ? "invite-dark" : ""} ${!thumb && song ? "has-music" : ""}`}
       style={themeVars(data)}
     >
       {!thumb && <div className="invite-page-decor" aria-hidden>{Decor?.({ slot: "page", index: 0, data })}</div>}
       {banner}
-      {!thumb && data.music.url && (
+      {!thumb && song && (
         <>
-          <audio ref={audioRef} src={data.music.url} loop preload="none" />
-          {opened && (
-            <button className={`music-btn ${playing ? "is-playing" : ""}`} onClick={toggleMusic} aria-label={playing ? "Pause music" : "Play music"}>
-              <span className="eq"><i /><i /><i /></span>
+          <audio ref={audioRef} src={song} loop preload="none" onPlay={(e) => { soloPlay(e.currentTarget); setPlaying(true); }} onPause={() => setPlaying(false)} onError={() => setUnavailable(true)} />
+          {opened && !unavailable && (
+            <button type="button" className={`music-btn ${playing ? "is-playing" : ""}`} onClick={toggleMusic} aria-label={playing ? "Pause music" : "Play music"} title={playing ? "Pause music" : "Play music"}>
+              {playing ? <span className="eq"><i /><i /><i /></span> : <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden><path d="M8 5.500v13l11-6.500z" /></svg>}
             </button>
           )}
         </>
       )}
 
-      {!opened && <Opener data={data} tpl={tpl} opening={opening} onOpen={open} guestName={guestName} />}
+      {!opened && <Opener data={data} tpl={tpl} opening={opening} onOpen={open} guestName={props.hideOpenerGuest ? undefined : guestName} hideHint={props.hideOpenHint} />}
       {!thumb && <Effects kind={data.effect} palette={data.palette} burstKey={burst} ambient={data.effectAlways} />}
 
       <div className={`invite-stack ${opened ? "is-open" : "is-closed"}`}>
         {guestName && opened && (
           <p className="guest-greeting">
             {data.hero.greeting?.trim() || "Dear"} <strong>{guestName}</strong>, you are warmly invited
+            {(props.onEditName || props.onSwitchGuest) && (
+              <span className="guest-actions">
+                {props.onEditName && <button type="button" className="guest-change" onClick={props.onEditName}>Edit my name</button>}
+                {props.onSwitchGuest && <button type="button" className="guest-change" onClick={props.onSwitchGuest}>Not you? Open as another guest</button>}
+              </span>
+            )}
           </p>
         )}
         {sections.map((s, i) => (
           <SectionCard key={s.key} section={s} index={i} data={data} tpl={tpl} instant={thumb}>
-            {renderSection(s, data, tpl, mode, slug, initialWishes, initialPhotos, i)}
+            {renderSection(s, data, tpl, mode, slug, initialWishes, initialPhotos, i, guestName, props.guestKey)}
           </SectionCard>
         ))}
         {!thumb && (
@@ -164,7 +222,11 @@ function SectionCard({ section, index, data, tpl, children, instant }: { section
       <div className="card-inner">
         {showHead && (
           <header className="card-head">
-            <p className="eyebrow">{data.nameMode === "couple" ? `For ${displayTitle(data)}` : displayTitle(data)}</p>
+            <p className="eyebrow">
+              {data.nameMode === "couple"
+                ? <><span className="keep">For {data.name1 || "…"}</span> <span className="keep">& {data.name2 || "…"}</span></>
+                : displayTitle(data)}
+            </p>
             <h2 className="h-section">{section.title}</h2>
           </header>
         )}
@@ -187,20 +249,20 @@ export function Divider({ data, tpl, index = 0 }: { data: InviteData; tpl: Templ
   );
 }
 
-function renderSection(s: Section, d: InviteData, tpl: TemplateDef, mode: RendererProps["mode"], slug: string | undefined, wishes: PublicWish[], photos: PublicPhoto[], i: number) {
+function renderSection(s: Section, d: InviteData, tpl: TemplateDef, mode: RendererProps["mode"], slug: string | undefined, wishes: PublicWish[], photos: PublicPhoto[], i: number, guestName?: string, guestKey?: string) {
   switch (s.key) {
     case "blessing": return <Blessing d={d} tpl={tpl} />;
     case "hero": return <Hero d={d} tpl={tpl} mode={mode} />;
     case "countdown": return <Countdown d={d} />;
     case "plan": return <Plan d={d} />;
-    case "families": return <Families d={d} />;
+    case "families": return <Families d={d} title={s.title} />;
     case "story": return <Story d={d} />;
     case "events": return <Events d={d} />;
     case "gallery": return <Gallery d={d} />;
-    case "wishes": return <Wishes d={d} mode={mode} slug={slug} initial={wishes} />;
+    case "wishes": return <Wishes key={guestName ?? ""} d={d} mode={mode} slug={slug} initial={wishes} guestName={guestName} />;
     case "album": return <Album d={d} mode={mode} slug={slug} initial={photos} />;
     case "venue": return <Venue d={d} />;
-    case "rsvp": return <Rsvp d={d} mode={mode} slug={slug} />;
+    case "rsvp": return <Rsvp key={`${guestKey ?? ""}:${guestName ?? ""}`} d={d} mode={mode} slug={slug} guestName={guestName} guestKey={guestKey} />;
     case "faq": return <Faq d={d} />;
     case "closing": return <Closing d={d} tpl={tpl} index={i} />;
   }
@@ -230,13 +292,13 @@ export function InviteLogo({ d, tpl, where, withDate = false }: { d: InviteData;
   return <div className={`invite-logo invite-logo-${where} lg-${style}`} dangerouslySetInnerHTML={{ __html: svg }} />;
 }
 
-function Opener({ data, tpl, opening, onOpen, guestName }: { data: InviteData; tpl: TemplateDef; opening: boolean; onOpen: () => void; guestName?: string }) {
+function Opener({ data, tpl, opening, onOpen, guestName, hideHint }: { data: InviteData; tpl: TemplateDef; opening: boolean; onOpen: () => void; guestName?: string; hideHint?: boolean }) {
   const art = tpl.Decor?.({ slot: "opener", index: 0, data });
   const logo = <InviteLogo d={data} tpl={tpl} where="opener" />;
   const mono = art ?? (logo && resolveLogoStyle(data.logo?.style, tpl.look.logoStyle, data.occasion) !== "text" ? logo : <span className="monogram">{monogramOf(data)}</span>);
   const hint = { scroll: "Tap the scroll to open", envelope: "Tap to open the envelope", book: "Tap the cover to open", doors: "Tap to open the doors", curtain: "Tap to raise the curtain", box: "Tap to unwrap", fade: "Tap to open", none: "" }[data.opener];
   return (
-    <div className={`opener opener-${data.opener} ${opening ? "is-opening" : ""}`} onClick={onOpen} role="button" tabIndex={0} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onOpen()}>
+    <div className={`opener opener-${data.opener} ${opening ? "is-opening" : ""} ${guestName ? "has-guest" : ""}`} onClick={onOpen} role="button" tabIndex={0} aria-label={`${hideHint ? "Open the invitation" : hint}${guestName ? ` for ${guestName}` : ""}`} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(); } }}>
       {data.opener === "scroll" && (
         <div className="scroll">
           <div className="scroll-rod" />
@@ -290,8 +352,17 @@ function Opener({ data, tpl, opening, onOpen, guestName }: { data: InviteData; t
         </div>
       )}
       {data.opener === "fade" && <div className="fade-card">{mono}<Divider data={data} tpl={tpl} /></div>}
-      {guestName && <p className="opener-guest">For {guestName}</p>}
-      <p className="opener-hint">{hint}</p>
+      {(guestName || !hideHint) && (
+        <div className="opener-foot">
+          {guestName && (
+            <p className="opener-guest">
+              <span className="og-intro">{fieldCopy(data.occasion).guestIntro}</span>
+              <strong className="og-name"><Words text={guestName} /></strong>
+            </p>
+          )}
+          {!hideHint && <p className="opener-hint">{hint}</p>}
+        </div>
+      )}
     </div>
   );
 }
@@ -331,8 +402,8 @@ function CalendarButton({ d }: { d: InviteData }) {
   return (
     <div className="cal-wrap">
       <button className="pill pill-date" onClick={() => setMenu((m) => !m)} aria-expanded={menu}>
-        <CalIcon /> {formatDate(d.date, d.locale)}
-        {d.time ? ` · ${formatTime(d.time, d.locale, d.timeFormat)}` : ""}
+        <CalIcon /> <span className="dt-date">{formatDate(d.date, d.locale)}</span>
+        {d.time && <span className="dt-time">{formatTime(d.time, d.locale, d.timeFormat)}</span>}
       </button>
       <p className="tiny italic muted">Tap the date to add it to your calendar</p>
       <div className={`cal-menu ${menu ? "is-open" : ""}`}>
@@ -403,16 +474,42 @@ function Countdown({ d }: { d: InviteData }) {
   );
 }
 
+const graphemes = (s: string) =>
+  "Segmenter" in Intl ? Array.from(new Intl.Segmenter().segment(s), (x) => x.segment) : Array.from(s);
+
+/** A name as unbreakable words, so lines only break at real spaces (never at a hyphen or inside a word). */
+function Words({ text }: { text: string }) {
+  return <>{text.split(/(\s+)/).map((word, i) => (/^\s*$/.test(word) ? " " : <span key={i} className="typed-word">{word}</span>))}</>;
+}
+
 /** Letters appear one by one (with a caret) once the hero card scrolls into view. Pure CSS: see .names-typed in invite.css. */
 function Typed({ text, on, start }: { text: string; on: boolean; start: number }) {
-  if (!on) return <>{text}</>;
+  if (!on) return <Words text={text} />;
   return (
     <span className="typed" aria-hidden>
-      {Array.from(text).map((ch, i) => (
-        <span key={i} className="typed-ch" style={{ "--ci": start + i } as CSSProperties}>{ch === " " ? "\u00a0" : ch}</span>
-      ))}
+      {/* letters are grouped by word so lines can only break at real spaces */}
+      {text.split(/(\s+)/).reduce<{ at: number; out: ReactNode[] }>((acc, word, w) => {
+        const at = acc.at;
+        acc.out.push(/^\s*$/.test(word) ? " " : (
+          <span key={w} className="typed-word">
+            {graphemes(word).map((ch, i) => <span key={i} className="typed-ch" style={{ "--ci": start + at + i } as CSSProperties}>{ch}</span>)}
+          </span>
+        ));
+        return { at: at + graphemes(word).length, out: acc.out };
+      }, { at: 0, out: [] }).out}
     </span>
   );
+}
+
+/** Jump to a section inside this invitation only, so a phone preview never scrolls the page around it. */
+function scrollToSection(e: MouseEvent<HTMLAnchorElement>) {
+  e.preventDefault();
+  const invite = e.currentTarget.closest<HTMLElement>(".invite");
+  const target = invite?.querySelector<HTMLElement>(e.currentTarget.getAttribute("href")!);
+  if (!invite || !target) return;
+  if (/(auto|scroll)/.test(getComputedStyle(invite).overflowY))
+    invite.scrollTo({ top: invite.scrollTop + target.getBoundingClientRect().top - invite.getBoundingClientRect().top - 12, behavior: "smooth" });
+  else target.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 /** "Plan your day": one-tap tiles for the things guests actually need. */
@@ -420,21 +517,23 @@ function Plan({ d }: { d: InviteData }) {
   const ev = mainCal(d);
   const q = [d.venueName, d.venueAddress].filter(Boolean).join(", ");
   const tiles: { icon: ReactNode; title: string; sub: string; href?: string; onClick?: () => void; download?: string }[] = [];
-  tiles.push({ icon: <CalIcon />, title: "Save the date", sub: "Add to your calendar", href: googleCalendarUrl(ev) });
-  if (q) tiles.push({ icon: <PinIcon />, title: "Directions", sub: d.venueName || "Open in Maps", href: mapsUrl(q) });
-  if (d.whatsappGroup?.trim()) tiles.push({ icon: <WaIcon />, title: "Join the group", sub: "WhatsApp updates", href: d.whatsappGroup.trim() });
-  if (d.sections.some((s) => s.key === "rsvp" && s.enabled)) tiles.push({ icon: <span className="plan-glyph">✓</span>, title: "RSVP", sub: "Let us know", href: "#s-rsvp" });
-  if (d.sections.some((s) => s.key === "wishes" && s.enabled)) tiles.push({ icon: <span className="plan-glyph">♡</span>, title: "Send a wish", sub: "Leave your blessings", href: "#s-wishes" });
-  if (d.sections.some((s) => s.key === "album" && s.enabled)) tiles.push({ icon: <CameraIcon />, title: "Share photos", sub: "Add to our album", href: "#s-album" });
+  tiles.push({ icon: <CalIcon />, title: "Save the Date", sub: "Add to calendar", href: googleCalendarUrl(ev) });
+  if (q) tiles.push({ icon: <PinIcon />, title: "Directions", sub: "Get directions", href: mapsUrl(q) });
+  if (d.whatsappGroup?.trim()) tiles.push({ icon: <WaIcon />, title: "Join the Group", sub: "WhatsApp updates", href: d.whatsappGroup.trim() });
+  if (d.sections.some((s) => s.key === "rsvp" && s.enabled)) tiles.push({ icon: <span className="plan-glyph">✓</span>, title: "RSVP", sub: "Confirm attendance", href: "#s-rsvp" });
+  if (d.sections.some((s) => s.key === "wishes" && s.enabled)) tiles.push({ icon: <span className="plan-glyph">♡</span>, title: "Send a Wish", sub: "Share blessings", href: "#s-wishes" });
+  if (d.sections.some((s) => s.key === "album" && s.enabled)) tiles.push({ icon: <CameraIcon />, title: "Share Photos", sub: "Upload memories", href: "#s-album" });
   return (
-    <div className={`plan plan-${Math.min(tiles.length, 4)}`}>
-      {tiles.map((t, i) => (
-        <a key={t.title} className="plan-tile" href={t.href} target={t.href?.startsWith("#") ? undefined : "_blank"} rel="noreferrer" style={{ "--k": i } as CSSProperties}>
-          <span className="plan-icon">{t.icon}</span>
-          <span className="plan-title">{t.title}</span>
-          <span className="plan-sub tiny">{t.sub}</span>
-        </a>
-      ))}
+    <div className="plan-wrap">
+      <div className={`plan plan-${Math.min(tiles.length, 4)}`}>
+        {tiles.map((t, i) => (
+          <a key={t.title} className="plan-tile" href={t.href} target={t.href?.startsWith("#") ? undefined : "_blank"} rel="noreferrer" onClick={t.href?.startsWith("#") ? scrollToSection : undefined} style={{ "--k": i } as CSSProperties}>
+            <span className="plan-icon">{t.icon}</span>
+            <span className="plan-title">{t.title}</span>
+            <span className="plan-sub tiny">{t.sub}</span>
+          </a>
+        ))}
+      </div>
     </div>
   );
 }
@@ -516,12 +615,12 @@ function Scratch({ on, children }: { on: boolean; children: ReactNode }) {
   );
 }
 
-function Families({ d }: { d: InviteData }) {
-  const f = d.families;
+function Families({ d, title }: { d: InviteData; title: string }) {
+  const f = { ...d.families, side1Text: hostLine(d) };
   const sides = [[f.side1Title, f.side1Text], [f.side2Title, f.side2Text]].filter(([t, x]) => t || x);
   return (
     <div className="families">
-      {f.intro && <p className="italic">{f.intro}</p>}
+      {f.intro && !sameText(f.intro, title) && <p className="italic">{f.intro}</p>}
       <div className={`families-grid cols-${sides.length}`}>
         {sides.map(([t, txt], i) => (
           <div key={i}>
@@ -574,8 +673,9 @@ function Events({ d }: { d: InviteData }) {
   const onScroll = () => {
     const el = track.current;
     if (!el) return;
-    const w = el.firstElementChild ? (el.firstElementChild as HTMLElement).offsetWidth : el.clientWidth;
-    setCur(Math.round(el.scrollLeft / Math.max(1, w)));
+    const cards = [...el.children] as HTMLElement[];
+    const from = (c: HTMLElement) => Math.abs(c.offsetLeft - cards[0].offsetLeft - el.scrollLeft);
+    setCur(cards.reduce((best, c, i) => (from(c) < from(cards[best]) ? i : best), 0));
   };
   const go = (i: number) => {
     const el = track.current;
@@ -623,8 +723,12 @@ function Events({ d }: { d: InviteData }) {
       ))}
     </div>
     {swipe && (
-      <div className="swipe-dots" role="tablist">
-        {d.events.map((e, i) => <button key={e.id} role="tab" aria-selected={i === cur} aria-label={e.name} className={i === cur ? "on" : ""} onClick={() => go(i)} />)}
+      <div className="swipe-nav">
+        <button type="button" className="swipe-arrow" aria-label="Previous function" disabled={cur === 0} onClick={() => go(cur - 1)}>‹</button>
+        <div className="swipe-dots" role="tablist">
+          {d.events.map((e, i) => <button key={e.id} role="tab" aria-selected={i === cur} aria-label={e.name} className={i === cur ? "on" : ""} onClick={() => go(i)} />)}
+        </div>
+        <button type="button" className="swipe-arrow" aria-label="Next function" disabled={cur === d.events.length - 1} onClick={() => go(cur + 1)}>›</button>
       </div>
     )}
     </>
@@ -659,28 +763,51 @@ function Gallery({ d }: { d: InviteData }) {
           <button className="circle" onClick={() => go(idx + 1)} disabled={idx >= photos.length - 1} aria-label="Next">›</button>
         </div>
       )}
-      {zoom !== null && (
+      {zoom !== null && createPortal(
         <div className="lightbox" onClick={() => setZoom(null)} role="dialog">
           <img src={photos[zoom]} alt="" />
           <button className="lb-btn lb-prev" onClick={(e) => { e.stopPropagation(); setZoom((z) => (z! - 1 + photos.length) % photos.length); }}>‹</button>
           <button className="lb-btn lb-next" onClick={(e) => { e.stopPropagation(); setZoom((z) => (z! + 1) % photos.length); }}>›</button>
-        </div>
+        </div>,
+        // outside the sections, which measure their own width and would otherwise hold a full-screen layer inside them
+        ref.current?.closest(".invite") ?? document.body,
       )}
     </div>
   );
 }
 
-function Wishes({ d, mode, slug, initial }: { d: InviteData; mode: RendererProps["mode"]; slug?: string; initial: PublicWish[] }) {
+/** One send at a time (a double tap sends once); a lost connection is reported, not swallowed. */
+function useSendOnce(setStatus: (s: string) => void) {
+  const lock = useRef(false);
+  const [sending, setSending] = useState(false);
+  const once = async (run: () => Promise<unknown>) => {
+    if (lock.current) return;
+    lock.current = true;
+    setSending(true);
+    try {
+      await run();
+    } catch {
+      setStatus("Could not send. Check your connection and try again.");
+    } finally {
+      lock.current = false;
+      setSending(false);
+    }
+  };
+  return { sending, once };
+}
+
+function Wishes({ d, mode, slug, initial, guestName }: { d: InviteData; mode: RendererProps["mode"]; slug?: string; initial: PublicWish[]; guestName?: string }) {
   const sample = [
     { id: "s1", name: "Ananya", message: "Wishing you a lifetime of laughter, adventure and love!" },
     { id: "s2", name: "Rahul & Kavya", message: "So happy for you. Save us a spot on the dance floor!" },
   ];
   const [list, setList] = useState<PublicWish[]>(mode === "live" ? initial : initial.length ? initial : sample);
-  const [name, setName] = useState("");
+  const [name, setName] = useState(guestName ?? "");
   const [msg, setMsg] = useState("");
   const [status, setStatus] = useState("");
   const wa = d.wishes.whatsappNumber.replace(/[^\d]/g, "");
-  const send = async () => {
+  const { sending, once } = useSendOnce(setStatus);
+  const send = () => once(async () => {
     if (!name.trim() || !msg.trim()) return setStatus("Please add your name and a message");
     if (mode !== "live" || !slug) {
       setList((l) => [{ id: String(Date.now()), name, message: msg }, ...l]);
@@ -694,14 +821,14 @@ function Wishes({ d, mode, slug, initial }: { d: InviteData; mode: RendererProps
     setList((l) => [j.wish, ...l]);
     setMsg("");
     setStatus("Sent with love ♥");
-  };
+  });
   return (
     <div className="wishes">
       {d.wishes.subtitle && <p className="center italic muted">{d.wishes.subtitle}</p>}
       <input className="field" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} />
       <textarea className="field" placeholder="Write your message" value={msg} onChange={(e) => setMsg(e.target.value)} rows={3} maxLength={1000} />
       <div className="btn-row">
-        <button className="pill" onClick={send}>➤ Send wishes</button>
+        <button className="pill" onClick={send} disabled={sending}>➤ Send wishes</button>
         {wa && <a className="pill pill-ghost" href={`https://wa.me/${wa}?text=${encodeURIComponent(`${msg || "Congratulations!"}${name ? `\n– ${name}` : ""}`)}`} target="_blank" rel="noreferrer">Send on WhatsApp</a>}
       </div>
       {status && <p className="tiny center">{status}</p>}
@@ -821,37 +948,38 @@ function waLink(number: string, text: string) {
   return `https://wa.me/${number.replace(/[^\d]/g, "")}?text=${encodeURIComponent(text)}`;
 }
 
-function Rsvp({ d, mode, slug }: { d: InviteData; mode: RendererProps["mode"]; slug?: string }) {
+function Rsvp({ d, mode, slug, guestName, guestKey }: { d: InviteData; mode: RendererProps["mode"]; slug?: string; guestName?: string; guestKey?: string }) {
   const r = d.rsvp;
-  const [f, setF] = useState({ name: "", contact: "", attending: "yes", guests: 1, events: [] as string[], dietary: "", answer: "", note: "" });
+  const [f, setF] = useState({ name: guestName ?? "", contact: "", attending: "yes", guests: 1, events: [] as string[], dietary: "", answer: "", note: "" });
   const [status, setStatus] = useState("");
   const [done, setDone] = useState(false);
   const set = (k: string, v: unknown) => setF((x) => ({ ...x, [k]: v }));
-  const submit = async () => {
+  const { sending, once } = useSendOnce(setStatus);
+  const submit = () => once(async () => {
     if (!f.name.trim()) return setStatus("Please add your name");
     if (mode !== "live" || !slug) { setDone(true); return setStatus("Preview only: replies are collected once the invite is live"); }
     setStatus("Sending…");
-    const res = await fetch(`/api/public/${slug}/rsvp`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, attending: f.attending === "yes" }) });
+    const res = await fetch(`/api/public/${slug}/rsvp`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, attending: f.attending === "yes", guestKey: guestKey ?? replyKey() }) });
     const j = await res.json().catch(() => ({}));
     if (!res.ok) return setStatus(j.error || "Could not send");
     setDone(true);
     setStatus("");
-  };
+  });
   return (
     <div className="rsvp">
       {r.message && <p className="italic center">{r.message}</p>}
-      {r.deadline && <p className="center tiny">Kindly respond by {formatDate(r.deadline, d.locale, "short")}</p>}
+      {r.deadline && <p className="center tiny">Kindly respond by <span className="dt-date">{formatDate(r.deadline, d.locale, "short")}</span></p>}
       {r.collectForm && (done ? (
         <div className="rsvp-done">
           <div className="rsvp-check">✓</div>
-          <p className="h-item">Thank you{f.name ? `, ${f.name.split(" ")[0]}` : ""}!</p>
+          <p className="h-item">Thank you{f.name ? `, ${f.name.trim()}` : ""}!</p>
           <p className="muted">{f.attending === "yes" ? "We can't wait to celebrate with you." : "You'll be missed. Thank you for letting us know."}</p>
           {status && <p className="tiny">{status}</p>}
         </div>
       ) : (
         <div className="rsvp-form">
-          <input className="field" placeholder="Your name / family name" value={f.name} onChange={(e) => set("name", e.target.value)} maxLength={120} />
-          <input className="field" placeholder="Phone or email" value={f.contact} onChange={(e) => set("contact", e.target.value)} maxLength={120} />
+          <label className="rsvp-field"><span>Your name</span><input className="field" placeholder="Full name" value={f.name} onChange={(e) => set("name", e.target.value)} maxLength={120} /></label>
+          <label className="rsvp-field"><span>Phone or email</span><input className="field" value={f.contact} onChange={(e) => set("contact", e.target.value)} maxLength={120} /></label>
           <div className="seg">
             <button className={f.attending === "yes" ? "on" : ""} onClick={() => set("attending", "yes")}>Joyfully accept</button>
             <button className={f.attending === "no" ? "on" : ""} onClick={() => set("attending", "no")}>Regretfully decline</button>
@@ -875,18 +1003,18 @@ function Rsvp({ d, mode, slug }: { d: InviteData; mode: RendererProps["mode"]; s
                   <span className="eyebrow">Attending</span>
                   {d.events.map((e) => (
                     <label key={e.id}>
-                      <input type="checkbox" checked={f.events.includes(e.name)} onChange={(ev) => set("events", ev.target.checked ? [...f.events, e.name] : f.events.filter((x) => x !== e.name))} /> {e.name}
+                      <input type="checkbox" checked={f.events.includes(e.name)} onChange={(ev) => set("events", ev.target.checked ? [...f.events, e.name] : f.events.filter((x) => x !== e.name))} /> <span>{e.name}</span>
                     </label>
                   ))}
                 </div>
               )}
-              {r.askDietary && <input className="field" placeholder="Dietary needs (vegetarian, Jain, vegan, allergies…)" value={f.dietary} onChange={(e) => set("dietary", e.target.value)} maxLength={200} />}
-              {r.customQuestion && <input className="field" placeholder={r.customQuestion} value={f.answer} onChange={(e) => set("answer", e.target.value)} maxLength={300} />}
+              {r.askDietary && <label className="rsvp-field"><span>Dietary requirements</span><input className="field" placeholder="e.g. vegan" value={f.dietary} onChange={(e) => set("dietary", e.target.value)} maxLength={200} /></label>}
+              {r.customQuestion && <label className="rsvp-field"><span>{r.customQuestion}</span><input className="field" placeholder="Your answer" value={f.answer} onChange={(e) => set("answer", e.target.value)} maxLength={300} /></label>}
             </>
           )}
-          <textarea className="field" placeholder="A note (optional)" rows={2} value={f.note} onChange={(e) => set("note", e.target.value)} maxLength={500} />
-          <button className="pill pill-strong" onClick={submit}>Send RSVP</button>
-          {status && <p className="tiny center">{status}</p>}
+          <label className="rsvp-field"><span>A note (optional)</span><textarea className="field" placeholder="Anything to add?" rows={2} value={f.note} onChange={(e) => set("note", e.target.value)} maxLength={500} /></label>
+          <button className="pill pill-strong" onClick={submit} disabled={sending}>{sending ? "Sending…" : "Send RSVP"}</button>
+          {status && <p className="tiny center" role="status">{status}</p>}
         </div>
       ))}
       {r.whatsapp?.replace(/[^\d]/g, "") && (
@@ -923,8 +1051,13 @@ function Closing({ d, tpl, index }: { d: InviteData; tpl: TemplateDef; index: nu
       <InviteLogo d={d} tpl={tpl} where="closing" />
       <Divider data={d} tpl={tpl} index={index} />
       <p className="italic closing-text">{d.closing.text}</p>
-      <p className="names-sm">{displayTitle(d)}</p>
-      {d.closing.hashtag && <p className="eyebrow">{d.closing.hashtag}</p>}
+      <p className="names-sm"><Words text={displayTitle(d)} /></p>
+      {d.closing.hashtag && (
+        <p className="eyebrow">
+          {/* a long hashtag may wrap between its capitalised words */}
+          {d.closing.hashtag.split(/(?<=[a-z0-9])(?=[A-Z])/).map((part, i) => <Fragment key={i}>{i > 0 && <wbr />}{part}</Fragment>)}
+        </p>
+      )}
       {d.closing.instagram && (
         <a className="pill pill-ghost" target="_blank" rel="noreferrer" href={d.closing.instagram.startsWith("http") ? d.closing.instagram : `https://instagram.com/${d.closing.instagram.replace(/^@/, "")}`}>
           Follow along on Instagram

@@ -12,6 +12,9 @@ const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Responses = lazy(() => import("./pages/Responses"));
 const Editor = lazy(() => import("./pages/Editor"));
 const NewInvite = lazy(() => import("./pages/NewInvite"));
+const CustomDesign = lazy(() => import("./pages/CustomDesign"));
+const MyDesigns = lazy(() => import("./pages/MyDesigns"));
+const AdminDesigns = lazy(() => import("./pages/AdminDesigns"));
 
 /** Scroll to top on navigation, or to the #anchor when the link carries one (e.g. /#pricing). */
 function ScrollManager() {
@@ -21,6 +24,8 @@ function ScrollManager() {
     const from = prev.current;
     prev.current = pathname;
     if (!hash) {
+      // returning from a preview: the gallery restores its own scroll position
+      if (pathname.startsWith("/templates") && sessionStorage.getItem("ei:gal-y")) return;
       // switching occasion tabs inside the gallery keeps your place
       const withinGallery = from !== pathname && from.startsWith("/templates") && pathname.startsWith("/templates");
       if (!withinGallery || window.scrollY < 200) window.scrollTo(0, 0);
@@ -66,6 +71,11 @@ export default function App() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/dashboard/:id" element={<Responses />} />
             <Route path="/edit/:id" element={<Editor />} />
+            <Route path="/custom-design" element={<CustomDesign />} />
+            <Route path="/my-designs" element={<MyDesigns />} />
+            <Route path="/my-designs/:id" element={<MyDesigns />} />
+            <Route path="/admin/custom-designs" element={<AdminDesigns />} />
+            <Route path="/admin/custom-designs/:id" element={<AdminDesigns />} />
             <Route path="/i/:slug" element={<PublicInvite />} />
             <Route path="/legal/terms" element={<Terms />} />
             <Route path="/legal/privacy" element={<Privacy />} />

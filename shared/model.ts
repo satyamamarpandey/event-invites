@@ -119,7 +119,7 @@ export type InviteData = {
   eventsLayout?: "list" | "swipe";
   whatsappGroup?: string; // invite link to a guests' WhatsApp group / community
   faq: { items: FaqItem[] };
-  music: { url: string; name: string };
+  music: { url: string; name: string; off?: boolean }; // off: keep the song but stay silent
   gallery: { subtitle: string; photos: string[] };
   wishes: { subtitle: string; whatsappNumber: string };
   album: { subtitle: string };
@@ -137,7 +137,73 @@ export type InviteData = {
   closing: { text: string; hashtag: string; instagram: string };
   shareImage?: string; // /media/<id> made from the first gallery photo
   shareImageSource?: string;
+  /** Splash shown after a guest accepts. Missing on invitations made before it existed: those keep the old opening. */
+  welcome?: WelcomeScreen;
 };
+
+/* ---------------- Welcome screen ---------------- */
+
+export const WELCOME_ARTWORK = ["photo", "logo", "invitePhoto", "monogram", "template", "none"] as const;
+export const WELCOME_SHAPES = ["circle", "rounded", "arch", "original"] as const;
+export const WELCOME_SIZES = ["small", "medium", "large"] as const;
+export const WELCOME_ANIMATIONS = ["fade", "zoom", "rise", "none"] as const;
+export const WELCOME_DURATIONS = [2, 3, 4, 5] as const;
+export const WELCOME_GREETINGS = ["Especially for", "Dear", "With love for", "An invitation for", "You are invited"];
+
+export type WelcomeScreen = {
+  enabled: boolean;
+  artwork: (typeof WELCOME_ARTWORK)[number];
+  imageUrl: string; // /media/<id>: an uploaded photo or logo, or one of the invitation's photos
+  shape: (typeof WELCOME_SHAPES)[number];
+  size: (typeof WELCOME_SIZES)[number];
+  position: { x: number; y: number; zoom: number }; // focus point in % and zoom 1–3
+  monogram: string; // empty = initials from the names
+  greeting: string;
+  message: string; // empty = "With love, <names>"
+  showMessage: boolean;
+  animation: (typeof WELCOME_ANIMATIONS)[number];
+  duration: (typeof WELCOME_DURATIONS)[number];
+  border: boolean;
+  shadow: boolean;
+};
+
+export const defaultWelcome = (): WelcomeScreen => ({
+  enabled: true, artwork: "monogram", imageUrl: "", shape: "circle", size: "medium", position: { x: 50, y: 50, zoom: 1 },
+  monogram: "", greeting: "Especially for", message: "", showMessage: true, animation: "fade", duration: 3, border: true, shadow: true,
+});
+
+/** Kabir & Ananya → KA, Piyusha → P, The Sharma Family → S. */
+export function welcomeInitials(d: Pick<InviteData, "name1" | "name2" | "nameMode">) {
+  const first = (s: string) => (s || "").replace(/^\s*(the|mr\.?|mrs\.?|ms\.?|dr\.?)\s+/i, "").trim().charAt(0).toUpperCase();
+  return d.nameMode === "couple" ? `${first(d.name1)}${first(d.name2)}` : first(d.name1);
+}
+
+function cleanWelcome(raw: unknown): WelcomeScreen | undefined {
+  if (!raw || typeof raw !== "object") return undefined;
+  const w = raw as Partial<WelcomeScreen>;
+  const def = defaultWelcome();
+  const pick = <T,>(list: readonly T[], v: unknown, fallback: T) => (list.includes(v as T) ? (v as T) : fallback);
+  const text = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
+  const num = (v: unknown, lo: number, hi: number, fallback: number) => (typeof v === "number" && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : fallback);
+  const p = (w.position && typeof w.position === "object" ? w.position : {}) as Partial<WelcomeScreen["position"]>;
+  const imageUrl = typeof w.imageUrl === "string" && /^\/media\/[\w-]+$/.test(w.imageUrl) ? w.imageUrl : "";
+  return {
+    enabled: w.enabled === true,
+    artwork: pick(WELCOME_ARTWORK, w.artwork, def.artwork),
+    imageUrl,
+    shape: pick(WELCOME_SHAPES, w.shape, def.shape),
+    size: pick(WELCOME_SIZES, w.size, def.size),
+    position: { x: num(p.x, 0, 100, 50), y: num(p.y, 0, 100, 50), zoom: num(p.zoom, 1, 3, 1) },
+    monogram: text(w.monogram, 4),
+    greeting: typeof w.greeting === "string" ? w.greeting.slice(0, 60) : def.greeting,
+    message: text(w.message, 200),
+    showMessage: w.showMessage !== false,
+    animation: pick(WELCOME_ANIMATIONS, w.animation, def.animation),
+    duration: pick(WELCOME_DURATIONS, w.duration, def.duration),
+    border: w.border !== false,
+    shadow: w.shadow !== false,
+  };
+}
 
 /* ---------------- Occasions ---------------- */
 
@@ -493,7 +559,7 @@ export function createInviteData(
       ? indian
         ? { intro: "With joy in our hearts, we invite you to celebrate the wedding of our children", side1Title: "The bride's family", side1Text: "Mrs. & Mr. Rohan Sharma", side2Title: "The groom's family", side2Text: "Mrs. & Mr. Vikram Kapoor", eldersTitle: "Aashirwad", elders: "Smt. Kamla Devi & Late Shri Ram Prasad Sharma\nSmt. Savitri & Shri Harish Kapoor", kidsNote: "मेरे चाचू की शादी में ज़रूर आना!", kidsFrom: "Pihu, Aarav & Kiaan" }
         : { intro: "Together with their families", side1Title: "Parents of the bride", side1Text: "Sarah & Michael Bennett", side2Title: "Parents of the groom", side2Text: "Emma & David Clarke" }
-      : { intro: "With love from", side1Title: "", side1Text: s.name1, side2Title: "", side2Text: "" },
+      : { intro: "", side1Title: "", side1Text: s.name1, side2Title: "", side2Text: "" },
     story: {
       items: [
         { id: uid(), when: "2019", title: couple ? "First hello" : "Where it began", text: couple ? "A borrowed umbrella and a conversation that never ended." : "Every great story starts somewhere." },
@@ -515,10 +581,22 @@ export function createInviteData(
     venue: { note: "", showMap: true },
     rsvp: { message: "Kindly let us know if you can make it", deadline: "", contacts: indian ? [{ name: "Rohan", phone: "+91 98XXX XXX01" }] : [], collectForm: true, askDietary: true, customQuestion: "", maxGuests: 6 },
     closing: { text: "We look forward to celebrating with you", hashtag: "", instagram: "" },
+    welcome: defaultWelcome(),
   };
 }
 
 /** Fill in anything missing, drop anything malformed. Used by the worker on every save. */
+/** A function saved with missing details must not break the page that lists it. */
+function completeEvent(raw: unknown, i: number): EventItem {
+  const e = (raw && typeof raw === "object" ? raw : {}) as Partial<EventItem>;
+  const text = (v: unknown) => (typeof v === "string" ? v : "");
+  return {
+    ...e,
+    id: text(e.id) || `event-${i + 1}`, name: text(e.name), date: text(e.date), time: text(e.time), venue: text(e.venue),
+    description: text(e.description), dressCode: text(e.dressCode), colors: Array.isArray(e.colors) ? e.colors : [],
+  };
+}
+
 export function normalizeInviteData(raw: unknown, fallback: InviteData): InviteData {
   const d = (raw && typeof raw === "object" ? raw : {}) as Partial<InviteData>;
   const str = (v: unknown, def: string, max = 2000) => (typeof v === "string" ? v.slice(0, max) : def);
@@ -540,7 +618,7 @@ export function normalizeInviteData(raw: unknown, fallback: InviteData): InviteD
     logo: { style: "auto", showDate: true, ...(base.logo || {}), ...(d.logo || {}) },
     story: { items: Array.isArray(d.story?.items) ? d.story!.items.slice(0, 20) : base.story.items },
     faq: { items: Array.isArray(d.faq?.items) ? d.faq!.items.slice(0, 30) : base.faq.items },
-    events: Array.isArray(d.events) ? d.events.slice(0, 30) : base.events,
+    events: Array.isArray(d.events) ? d.events.slice(0, 30).map(completeEvent) : base.events,
   };
   out.occasion = getOccasion(out.occasion).id;
   out.name1 = str(out.name1, "", 80);
@@ -550,6 +628,10 @@ export function normalizeInviteData(raw: unknown, fallback: InviteData): InviteD
   if (out.logo?.font && !FONTS.includes(out.logo.font)) delete out.logo.font;
   out.gallery.photos = (Array.isArray(out.gallery.photos) ? out.gallery.photos : []).filter((u) => typeof u === "string" && u.startsWith("/media/")).slice(0, 40);
   if (out.music.url && !out.music.url.startsWith("/media/")) out.music = { url: "", name: "" };
+  // only what the saved invitation itself says: an older invitation must not gain a welcome screen
+  const welcome = cleanWelcome(d.welcome);
+  if (welcome) out.welcome = welcome;
+  else delete out.welcome;
   for (const k of Object.keys(DEFAULT_LOOK.palette) as (keyof Palette)[]) if (!/^#[0-9a-fA-F]{3,8}$/.test(out.palette[k])) out.palette[k] = base.palette[k];
   const seen = new Set<SectionKey>();
   const sections: Section[] = [];

@@ -1,4 +1,5 @@
 import type { TemplateDef } from "../types";
+import DecorBand from "@/invite/DecorBand";
 import "./oh-baby.css";
 
 /* Oh Baby: a gender-neutral boho shower. A painted rainbow, a tiny clothesline and stitched edges. */
@@ -88,7 +89,7 @@ const template: TemplateDef = {
   Decor: ({ slot, section, index }) => {
     if (slot === "page") return <div className="ob-page" />;
     if (slot === "hero") return <Rainbow className="ob-rainbow-hero" />;
-    if (slot === "card") return section === "hero" ? null : index % 2 ? <Line /> : <div className="ob-dots" />;
+    if (slot === "card") return section === "hero" ? null : index % 2 ? <DecorBand><Line /></DecorBand> : <div className="ob-dots" />;
     if (slot === "divider") return <Hearts />;
     if (slot === "opener") return <Rainbow className="ob-rainbow-open" />;
     return null;

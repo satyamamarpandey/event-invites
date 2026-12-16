@@ -16,6 +16,15 @@ const PATHS: Record<string, ReactNode> = {
   elders: <><path d="M12 20.500s-7-4.300-7-9.700A3.800 3.800 0 0112 8.300a3.800 3.800 0 017 2.500c0 5.400-7 9.700-7 9.700z" /><path d="M12 3v2.500M7.500 4.500l1 1.800M16.500 4.500l-1 1.800" /></>,
   palette: <><path d="M12 3a9 9 0 100 18c1.400 0 2-1 2-2 0-1.500-1-2-.500-3.200.400-1 1.500-1.300 3-1.300 2.500 0 4.500-1.500 4.500-4C21 6.500 17 3 12 3z" /><circle cx="7.500" cy="11.500" r="1" /><circle cx="10.500" cy="7.500" r="1" /><circle cx="15" cy="7.500" r="1" /></>,
   lock: <><rect x="5" y="10.500" width="14" height="10" rx="2.500" /><path d="M8 10.500V8a4 4 0 018 0v2.500M12 14.500v2.500" /></>,
+  share: <><circle cx="6" cy="12" r="2.500" /><circle cx="18" cy="6" r="2.500" /><circle cx="18" cy="18" r="2.500" /><path d="M8.200 10.800l7.600-3.600M8.200 13.200l7.600 3.600" /></>,
+  link2: <path d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1 1M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1-1" />,
+  heart: <path d="M12 20.500s-7.500-4.600-7.500-10.200A4.200 4.200 0 0112 7.800a4.200 4.200 0 017.500 2.500c0 5.600-7.500 10.200-7.500 10.200z" />,
+  search: <><circle cx="11" cy="11" r="6.500" /><path d="M16 16l4.500 4.500" /></>,
+  pause: <path d="M8 5.500v13M16 5.500v13" />,
+  expand: <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />,
+  sliders: <path d="M4 7h9M17 7h3M4 17h3M11 17h9M13 4.500v5M7 14.500v5" />,
+  sort: <path d="M7 5v14M7 19l-3-3M7 19l3-3M17 19V5M17 5l-3 3M17 5l3 3" />,
+  clock: <><circle cx="12" cy="12" r="8.500" /><path d="M12 7.500V12l3 2" /></>,
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
   check: <path d="M5 12.500l4.500 4.500L19 7" />,
   play: <path d="M8 5.500v13l11-6.500z" />,
@@ -35,11 +44,7 @@ export default function Icon({ name, size = 22, className }: { name: string; siz
   );
 }
 
-export function BrandMark({ size = 26 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden className="brand-mark">
-      <path d="M16 2.500c1.200 7.600 5.900 12.300 13.500 13.500C21.900 17.200 17.200 21.900 16 29.500 14.800 21.900 10.100 17.200 2.500 16 10.100 14.800 14.800 10.100 16 2.500z" fill="currentColor" />
-      <circle cx="16" cy="16" r="13.200" stroke="currentColor" strokeWidth=".8" opacity=".55" />
-    </svg>
-  );
+/** Approved Option B wax seal (public/brand/seal.png). The serif wordmark is set as text beside it. */
+export function BrandMark({ size = 40 }: { size?: number }) {
+  return <img src="/brand/seal.png" width={size} height={size} alt="" aria-hidden className="brand-seal" decoding="async" />;
 }

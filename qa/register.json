@@ -1,0 +1,209 @@
+{
+  "defects": [
+    {
+      "ref": "QA-01",
+      "severity": "P0",
+      "title": "Two open editor tabs: the older tab silently overwrote newer edits",
+      "cause": "Autosave sent the whole invitation with no version check",
+      "fix": "Each save carries the version it was based on; the server refuses a stale save (409) and the editor asks to reload (worker/index.ts, src/pages/Editor.tsx)",
+      "retest": "site-recovery: two-tab checks PASS",
+      "status": "Fixed"
+    },
+    {
+      "ref": "QA-02",
+      "severity": "P1",
+      "title": "An edit made while offline was never saved unless the customer typed again",
+      "cause": "A failed autosave only retried on the next change",
+      "fix": "Failed saves retry after 5 s and when the connection returns; saves run one at a time",
+      "retest": "site-recovery: back-online check PASS",
+      "status": "Fixed"
+    },
+    {
+      "ref": "QA-03",
+      "severity": "P1",
+      "title": "Guest page went blank when a stored function was missing details",
+      "cause": "normalizeInviteData kept event objects as sent, so a missing field crashed the page",
+      "fix": "Server fills in every event field when saving and reading (shared/model.ts completeEvent)",
+      "retest": "guests250 17/17 PASS, round trip 52/52 PASS",
+      "status": "Fixed"
+    },
+    {
+      "ref": "QA-04",
+      "severity": "P2",
+      "title": "Small gold headings, template card labels and the footer brand name were hard to read",
+      "cause": "Colours below WCAG AA (2.9:1, 3.1:1 and 1.65:1)",
+      "fix": "Darker gold on light backgrounds, light brand name on the dark footer (src/styles/refinements.css)",
+      "retest": "axe: 11 of 12 pages clean",
+      "status": "Fixed"
+    },
+    {
+      "ref": "QA-05",
+      "severity": "P2",
+      "title": "RSVP filter on the guest list had no label; the scrollable guest table could not be reached by keyboard",
+      "cause": "Missing aria-label and tabindex",
+      "fix": "Label and keyboard-reachable region added (src/pages/Responses.tsx)",
+      "retest": "axe /dashboard/:id PASS",
+      "status": "Fixed"
+    },
+    {
+      "ref": "QA-06",
+      "severity": "P2",
+      "title": "Dashboard jumped while loading (layout shift 0.39)",
+      "cause": "Banner, list and custom-design section appeared at different moments",
+      "fix": "Page waits for both loads and keeps its height (src/pages/Dashboard.tsx)",
+      "retest": "perf: CLS 0 PASS",
+      "status": "Fixed"
+    },
+    {
+      "ref": "QA-07",
+      "severity": "P2",
+      "title": "Colour palette sheet on phones left a 32 px gap on the right",
+      "cause": "A desktop max-width still applied in the phone layout",
+      "fix": "max-width removed for the phone sheet",
+      "retest": "site-gallery 32/32 PASS",
+      "status": "Fixed"
+    },
+    {
+      "ref": "QA-08",
+      "severity": "P2",
+      "title": "Accept Invitation button text too faint on Balloon Pop (3.5:1 at 17 px)",
+      "cause": "Template colours used for the button",
+      "fix": "Button text is now 19 px bold (WCAG large text, 3:1 required)",
+      "retest": "round trip 52/52 PASS with the readability check",
+      "status": "Fixed"
+    },
+    {
+      "ref": "QA-09",
+      "severity": "P3",
+      "title": "Guest welcome card shifted slightly after loading (layout shift 0.10)",
+      "cause": "Card was centred vertically while fonts loaded",
+      "fix": "Fixed top margin",
+      "retest": "perf: /i/:slug CLS PASS",
+      "status": "Fixed"
+    },
+    {
+      "ref": "QA-10",
+      "severity": "P3",
+      "title": "Small headline above the names on the Rajwada invitation is below WCAG AA contrast",
+      "cause": "Template palette (gold on ivory); the same can apply to other templates and to customer-chosen colours",
+      "fix": "Not changed: altering template colours changes their design. Needs your decision",
+      "retest": "axe /i/:slug?to=… FAIL",
+      "status": "Open"
+    },
+    {
+      "ref": "QA-11",
+      "severity": "P1",
+      "title": "Production configuration: support email is still the placeholder hello@example.com",
+      "cause": "wrangler.jsonc vars",
+      "fix": "You set SUPPORT_EMAIL (contact page, emails and security.txt use it)",
+      "retest": "Verified with a test address only",
+      "status": "Open (configuration)"
+    },
+    {
+      "ref": "QA-12",
+      "severity": "P2",
+      "title": "Name auto-fit measured stale sizes for visitors with reduced motion turned on",
+      "cause": "The reduced-motion rule gives every property a 0.01ms transition, so a changed font size is not reported until the next frame; long names could overflow",
+      "fix": "src/invite/autofit.ts measures with transitions switched off and restores them afterwards",
+      "retest": "Welcome names matrix 82/82, template journeys 52/52, layout matrix 1716/1716",
+      "status": "Fixed"
+    }
+  ],
+  "manual": [
+    {
+      "area": "Auth",
+      "scenario": "Real Google sign-in: new account, existing account, cancel, return address",
+      "status": "BLOCKED",
+      "actual": "Needs a Google account; the redirect to Google and refusal of outside return addresses are tested"
+    },
+    {
+      "area": "Auth",
+      "scenario": "Clerk email sign-up, verification code, wrong/expired code, resend, password reset",
+      "status": "BLOCKED",
+      "actual": "Needs your Clerk test instance and a test inbox"
+    },
+    {
+      "area": "Auth",
+      "scenario": "Account deletion",
+      "status": "NOT APPLICABLE",
+      "actual": "No account deletion feature exists"
+    },
+    {
+      "area": "Dashboard",
+      "scenario": "Duplicate invitation; dashboard search, sorting, pagination",
+      "status": "NOT APPLICABLE",
+      "actual": "Not features of the dashboard"
+    },
+    {
+      "area": "Drive",
+      "scenario": "Connect Drive, upload real MP3/M4A/photos, replace, disconnect, reconnect, guest playback",
+      "status": "BLOCKED",
+      "actual": "Needs a Google account; the interface states and server limits are tested"
+    },
+    {
+      "area": "Payment",
+      "scenario": "Razorpay test checkout window: success, failure, cancel, pending",
+      "status": "BLOCKED",
+      "actual": "Needs your Razorpay test keys in a browser; server signature and webhook checks are tested with signed fixtures"
+    },
+    {
+      "area": "Links",
+      "scenario": "Production domain in links and previews",
+      "status": "BLOCKED",
+      "actual": "Needs APP_URL set to the real domain"
+    },
+    {
+      "area": "Email",
+      "scenario": "Real email delivery (Resend)",
+      "status": "BLOCKED",
+      "actual": "No mail provider configured; messages are stored in the outbox (tested)"
+    },
+    {
+      "area": "Devices",
+      "scenario": "Physical phones, tablets, WhatsApp in-app browser, real keyboards",
+      "status": "NOT TESTED",
+      "actual": "All results are browser emulation"
+    },
+    {
+      "area": "Performance",
+      "scenario": "Lighthouse scores",
+      "status": "NOT TESTED",
+      "actual": "Lighthouse not installed; Core Web Vitals measured in the browser instead (lab, local)"
+    },
+    {
+      "area": "Homepage demo",
+      "scenario": "Automatic move to the next template",
+      "status": "NOT APPLICABLE",
+      "actual": "Your earlier instruction: keep looping the chosen occasion; verified"
+    },
+    {
+      "area": "Responsive",
+      "scenario": "Template layout matrix in Firefox and WebKit",
+      "status": "NOT TESTED",
+      "actual": "Key journeys run in Firefox and WebKit; the full matrix ran in Chromium only"
+    },
+    {
+      "area": "Template names",
+      "scenario": "Name fitting matrix for the last 20 templates (shards 9-13 of 13)",
+      "status": "NOT TESTED",
+      "actual": "Stopped by Claude Code when memory ran low; the first 32 templates passed 2240/2240. These 20 passed the same matrix in the previous session, before this audit"
+    },
+    {
+      "area": "Template layout",
+      "scenario": "Events layout (shard 1 of 2) and viewport/opener layout audits after the welcome screen change",
+      "status": "NOT TESTED",
+      "actual": "Stopped by the system for low memory; earlier results from before the change are kept for shard 2 and viewports"
+    },
+    {
+      "area": "Welcome screen",
+      "scenario": "Real Google Drive upload of a welcome photo or logo, and its loading for guests",
+      "status": "BLOCKED",
+      "actual": "Needs a Google account; validation, the Drive step and the editor upload flow are tested with simulated Drive responses"
+    }
+  ],
+  "notes": {
+    "features": 28,
+    "templates": 52,
+    "templatesTested": 52
+  }
+}

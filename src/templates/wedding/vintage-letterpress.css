@@ -45,7 +45,7 @@
 .tpl-vintage-letterpress .events, .tpl-vintage-letterpress .gallery-track { margin: 0 -8px; }
 
 /* hero */
-.tpl-vintage-letterpress.hero-framed .card-hero .card-inner { margin: 0; border: 0; border-radius: 0; padding: 108px 34px 146px; }
+.tpl-vintage-letterpress.hero-framed .card-hero .card-inner { margin: 0; border: 0; border-radius: 0; padding: 108px min(34px, 8%) 146px; }
 .tpl-vintage-letterpress .invite-logo-hero { width: 150px; margin-bottom: 12px; }
 .tpl-vintage-letterpress .monogram-lg { font-size: 22px; font-style: italic; letter-spacing: .08em; margin-bottom: 14px; }
 .tpl-vintage-letterpress .eyebrow { font-size: 10.5px; letter-spacing: .3em; }

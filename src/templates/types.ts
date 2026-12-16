@@ -47,4 +47,7 @@ export type TemplateDef = {
   Decor?: (p: DecorProps) => ReactNode;
   order?: number; // sort order inside its occasion (lower first)
   badge?: string; // e.g. "New", "Bestseller"
+  popularity?: number; // optional: drives "Most Popular" (falls back to the Bestseller badge)
+  addedAt?: string; // optional ISO date: drives "Newest First" (falls back to the New badge)
+  updatedAt?: string; // optional ISO date: drives "Recently Updated"
 };

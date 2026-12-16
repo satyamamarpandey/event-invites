@@ -8,7 +8,11 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/i/*", "/media/*"]
+    "run_worker_first": [
+      "/api/*", "/i/*", "/media/*",
+      "/", "/templates", "/templates/*", "/demo/*", "/custom-design", "/legal/*", "/contact",
+      "/robots.txt", "/sitemap.xml", "/llms.txt", "/llm.txt", "/llms-full.txt", "/humans.txt", "/.well-known/security.txt"
+    ]
   },
   "d1_databases": [
     {
@@ -21,7 +25,7 @@
   ],
   "vars": {
     "APP_NAME": "Event Invites",
-    "SUPPORT_EMAIL": "hello@example.com"
+    "SUPPORT_EMAIL": "contact@brandsap.com"
   }
   // Secrets (set with `npx wrangler secret put NAME`):
   //   APP_URL, SESSION_SECRET, TOKEN_ENC_KEY, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET,

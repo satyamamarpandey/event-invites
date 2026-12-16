@@ -1,4 +1,5 @@
 import type { TemplateDef } from "../types";
+import DecorBand from "@/invite/DecorBand";
 import "./hearth.css";
 
 /* Festoon lights on a drooping wire */
@@ -100,8 +101,8 @@ const template: TemplateDef = {
     );
     if (slot === "hero") return <Cottage />;
     if (slot === "card") {
-      if (section === "closing") return (<><Lights /><Wreath /></>);
-      return <Lights flip={index % 2 === 1} />;
+      if (section === "closing") return (<><DecorBand><Lights /></DecorBand><Wreath /></>);
+      return <DecorBand><Lights flip={index % 2 === 1} /></DecorBand>;
     }
     if (slot === "divider") return (
       <svg viewBox="0 0 200 20" className="orn-divider ht-div" aria-hidden>

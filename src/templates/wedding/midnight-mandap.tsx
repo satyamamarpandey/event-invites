@@ -1,4 +1,5 @@
 import type { TemplateDef } from "../types";
+import DecorBand from "@/invite/DecorBand";
 import { monogramOf } from "@shared/model";
 import "./midnight-mandap.css";
 
@@ -95,7 +96,7 @@ const template: TemplateDef = {
   Decor: ({ slot, section, data }) => {
     if (slot === "page") return <div className="mm-page"><i className="mm-stars" /><i className="mm-stars mm-stars-2" /><i className="mm-moon" /></div>;
     if (slot === "hero") return (<><Curtain /><Mandap /></>);
-    if (slot === "card") return section === "hero" ? null : <Lights />;
+    if (slot === "card") return section === "hero" ? null : <DecorBand><Lights /></DecorBand>;
     if (slot === "divider") return <Divider />;
     if (slot === "opener") return <div className="mm-open"><svg viewBox="-12 -12 24 24" className="mm-open-spark" aria-hidden><Spark /></svg><span className="monogram">{monogramOf(data)}</span><Divider /></div>;
     return null;

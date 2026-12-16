@@ -75,6 +75,17 @@ Also edit `APP_NAME` and `SUPPORT_EMAIL` in `wrangler.jsonc`, and add your custo
 
 Prices live in `shared/model.ts` (`PRICES`).
 
+### Custom design service ("Personalize It for Me")
+
+Customers send requests at `/custom-design` and track them under *My Custom Designs*. The team manages them at `/admin/custom-designs`.
+
+1. Apply the database migration: `npm run db:migrate:local`, and `npm run db:migrate:remote` before deploying.
+2. Set `ADMIN_EMAILS` (comma-separated Google sign-in emails). Without it nobody can open the admin page.
+3. Set `TEAM_EMAIL` for new-request notices (defaults to `SUPPORT_EMAIL`).
+4. To send email, set `RESEND_API_KEY` and `MAIL_FROM` (a sender verified at resend.com). Without them, messages are stored and the admin page shows how many are waiting.
+
+Use `npx wrangler secret put NAME` for production. Quotations and design payments are handled by your team; the site charges nothing for a request. Attached files are stored privately in D1 (up to 5 MB each, 60 MB per account); move them to R2 if volume grows.
+
 ### 4. Deploy from GitHub
 
 In the repo, go to *Settings → Secrets and variables → Actions* and add:
@@ -113,3 +124,21 @@ Every push to `main` then typechecks, builds, applies D1 migrations and deploys.
   - publish the Google OAuth app
   - set `SUPPORT_EMAIL` in `wrangler.jsonc`
   - optionally add a custom domain, then update `APP_URL` and the Google/Razorpay URLs
+
+## Search and AI discoverability
+
+The Worker serves `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `humans.txt` and per-page titles, descriptions and structured data, all built from `APP_URL`. Published invitations (`/i/*`) are never indexed. `security.txt` appears once `SUPPORT_EMAIL` is a real address.
+
+After deploying:
+
+1. Set `APP_URL` to the public address and `SUPPORT_EMAIL` to a real mailbox.
+2. In Google Search Console, add the site, set `GOOGLE_SITE_VERIFICATION` to the meta tag code, verify, and submit `/sitemap.xml`. Gemini and Google Search use the same crawl.
+3. Do the same in Bing Webmaster Tools with `BING_SITE_VERIFICATION` (Bing also feeds ChatGPT search).
+
+## Invitation links and guest personalisation
+
+- Links are built from the Worker's `APP_URL`: set it to the public website (`https://yourdomain.com`, no trailing slash). No separate front-end variable is needed. On a localhost address the editor labels links as local previews.
+- Before deploying this version run `npm run db:migrate:remote` (adds `0003_links_and_guests.sql`; additive only). Locally: `npm run db:migrate:local`.
+- One link serves every guest: they enter a name, which stays in their browser. Group links (`/i/g-…`) receive only the chosen functions from the server. `?to=Name` links still work.
+- Changing a published link keeps the old one as a redirect; used addresses are never given to another invitation.
+- `npm run build && npm run test:flow` checks publishing, links, guests and music states against a throwaway local database.

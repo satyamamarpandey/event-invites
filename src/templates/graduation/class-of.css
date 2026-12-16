@@ -38,7 +38,7 @@
 .tpl-class-of .co-s2 { width: 18px; height: 18px; top: 120px; right: 20px; color: var(--c-accent); animation: coSpin 6s linear infinite reverse; }
 .tpl-class-of .monogram-lg, .tpl-class-of .invite-logo-hero { display: none; }
 .tpl-class-of .hero-eyebrow { padding: 7px 14px 6px; background: var(--c-accent); color: var(--c-surface); transform: rotate(-3deg); letter-spacing: .18em; font-size: 12px; }
-.tpl-class-of .names { font-weight: 700; text-transform: uppercase; font-size: 50px; letter-spacing: -.04em; line-height: .95; margin: 14px 0 6px; overflow-wrap: anywhere; }
+.tpl-class-of .names { font-weight: 700; text-transform: uppercase; font-size: 50px; letter-spacing: -.04em; line-height: .95; margin: 14px 0 6px; }
 .tpl-class-of .names-single .name-1 { font-size: 1.3em; }
 .tpl-class-of .tagline { font-size: 27px; color: var(--c-accent); transform: rotate(-2deg); }
 .tpl-class-of .subtitle { font-style: normal; font-weight: 500; }

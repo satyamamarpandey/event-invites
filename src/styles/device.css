@@ -1,0 +1,20 @@
+/* Editor: the invitation previewed at a real tablet or laptop width */
+.device-switch { display: inline-flex; padding: 3px; gap: 2px; background: #fff; border: 1px solid var(--line-strong); border-radius: 999px; }
+.device-switch button { min-height: 32px; padding: 0 12px; font: 500 13px var(--sans); color: var(--ink-soft); background: none; border: 0; border-radius: 999px; cursor: pointer; }
+.device-switch button.on { background: var(--maroon); color: #fff; }
+.device-switch button:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
+.device-pane { position: relative; z-index: 1; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 64px 16px 16px; box-sizing: border-box; }
+/* with a device frame the tools sit above it in the flow, so however many rows they wrap to, the frame starts below them */
+.ed-preview:has(> .device-pane) { flex-direction: column; align-items: stretch; justify-content: flex-start; }
+.ed-preview:has(> .device-pane) > .ed-preview-tools { position: static; justify-content: flex-end; padding: 14px 16px 0; }
+.ed-preview:has(> .device-pane) > .device-pane { flex: 1; min-height: 0; height: auto; padding-top: 16px; }
+.device-frame { position: relative; flex: none; border-radius: 18px; background: #1d1a17; padding: 0; box-shadow: 0 0 0 10px #1d1a17, 0 30px 60px -20px rgba(0,0,0,.45); overflow: hidden; }
+.device-desktop { border-radius: 10px; box-shadow: 0 0 0 8px #2a2622, 0 30px 60px -20px rgba(0,0,0,.45); }
+.device-note { margin: 8px 0 0; font-size: 12px; color: var(--ink-soft); }
+/* the screen is laid out at the device's full size, then reduced as one picture; its fixed layers stay inside it */
+.device-screen { position: relative; overflow: hidden; background: #fff; transform-origin: top left; }
+.device-screen > .invite { height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.device-screen .invite-stack.is-closed { height: 0; }
+.device-full { position: fixed; inset: 0; z-index: 200; background: #fff; }
+.device-full .device-screen { width: 100%; height: 100%; transform: translateZ(0); }
+.device-close { position: absolute; top: 12px; right: 12px; z-index: 5; box-shadow: 0 6px 18px rgba(0,0,0,.2); }

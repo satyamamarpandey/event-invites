@@ -19,7 +19,7 @@
 .tpl-neon-nights .card-closing .card-inner { padding-bottom: 86px; }
 .tpl-neon-nights .hero .monogram-lg, .tpl-neon-nights .hero .invite-logo-hero { display: none; }
 .tpl-neon-nights .eyebrow { font-family: var(--f-body); font-weight: 500; letter-spacing: .3em; font-size: 11px; text-shadow: 0 0 10px var(--c-accent); }
-.tpl-neon-nights .names { font-weight: 700; font-size: 60px; line-height: 1; text-transform: uppercase; letter-spacing: .04em; color: #fff; margin: 12px 0 2px; overflow-wrap: anywhere;
+.tpl-neon-nights .names { font-weight: 700; font-size: 60px; line-height: 1; text-transform: uppercase; letter-spacing: .04em; color: #fff; margin: 12px 0 2px;
   text-shadow: 0 0 4px #fff, 0 0 12px var(--c-primary), 0 0 26px var(--c-primary), 0 0 50px var(--c-primary); animation: nnFlicker 5s linear infinite; }
 .tpl-neon-nights .names .and { color: var(--c-accent); text-shadow: 0 0 10px var(--c-accent); }
 .tpl-neon-nights .tagline { font-size: 44px; color: #fff; text-shadow: 0 0 4px #fff, 0 0 12px var(--c-accent), 0 0 28px var(--c-accent); transform: rotate(-4deg); margin: 2px 0 12px; }

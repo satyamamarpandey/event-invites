@@ -9,3 +9,20 @@ RAZORPAY_KEY_SECRET=
 RAZORPAY_WEBHOOK_SECRET=
 # Local testing only: publish without paying (ignored unless APP_URL is localhost)
 DEV_BYPASS_PAYMENT=false
+
+# Custom design service
+# Emails (comma-separated) that may manage requests at /admin/custom-designs
+ADMIN_EMAILS=
+# Where new-request notices go (defaults to SUPPORT_EMAIL)
+TEAM_EMAIL=
+# Optional email sending through resend.com. Leave empty while testing: messages are only stored.
+RESEND_API_KEY=
+MAIL_FROM=
+
+# Optional: codes from Google Search Console and Bing Webmaster Tools
+GOOGLE_SITE_VERIFICATION=
+BING_SITE_VERIFICATION=
+
+# Optional: sign in through Clerk (both or neither). The VITE_ one is read at build time.
+VITE_CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=

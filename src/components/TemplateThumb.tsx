@@ -2,12 +2,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Renderer from "@/invite/Renderer";
 import type { TemplateDef } from "@/templates/types";
 import { dataFromTemplate } from "@/lib/templates";
+import type { InviteData } from "@shared/model";
 
 const VIRTUAL_WIDTH = 390; // the invite is laid out at phone width, then scaled to fit
 
 /** Real, live-rendered hero card of a template, scaled down. Mounts lazily when it nears the viewport. */
-export default function TemplateThumb({ t }: { t: TemplateDef }) {
-  const data = useMemo(() => dataFromTemplate(t), [t]);
+export default function TemplateThumb({ t, data: override }: { t: TemplateDef; data?: InviteData }) {
+  const base = useMemo(() => dataFromTemplate(t), [t]);
+  const data = override ?? base;
   const ref = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   const [near, setNear] = useState(false);

@@ -21,6 +21,9 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
+        env:
+          # public key, read at build time; leave the variable unset to keep Clerk sign-in off
+          VITE_CLERK_PUBLISHABLE_KEY: ${{ vars.VITE_CLERK_PUBLISHABLE_KEY }}
       - name: Apply D1 migrations
         uses: cloudflare/wrangler-action@v3
         with:

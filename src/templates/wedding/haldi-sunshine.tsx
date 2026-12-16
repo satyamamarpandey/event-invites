@@ -1,4 +1,5 @@
 import type { TemplateDef } from "../types";
+import DecorBand from "@/invite/DecorBand";
 import "./haldi-sunshine.css";
 
 const LEAF = "#5f8f3e";
@@ -91,7 +92,7 @@ const template: TemplateDef = {
   Decor: ({ slot, section, index }) => {
     if (slot === "page") return <div className="hs-page"><i /></div>;
     if (slot === "hero") return <Sun />;
-    if (slot === "card") return (<><div className={`hs-splash hs-splash-${index % 3}`} /><Toran long={section === "hero"} /></>);
+    if (slot === "card") return (<><div className={`hs-splash hs-splash-${index % 3}`} /><DecorBand><Toran long={section === "hero"} /></DecorBand></>);
     if (slot === "divider") return <Divider />;
     return null;
   },

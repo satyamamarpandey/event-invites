@@ -1,32 +1,21 @@
 import { Link } from "react-router-dom";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import Layout from "@/components/Layout";
-import Renderer from "@/invite/Renderer";
 import Effects from "@/invite/Effects";
 import TemplateThumb from "@/components/TemplateThumb";
-import { OCCASIONS, PRICES, getOccasion, type Currency, type Palette } from "@shared/model";
-import { TEMPLATES, templatesFor } from "@/templates/registry";
-import type { TemplateDef } from "@/templates/types";
-import { dataFromTemplate } from "@/lib/templates";
+import { FAQS } from "@shared/faq";
+import { PRICES, getOccasion, type Currency, type Palette } from "@shared/model";
+import { TEMPLATES } from "@/templates/registry";
 import { useMe } from "@/lib/api";
 import OccasionPicker from "@/components/site/OccasionPicker";
 import Reveal from "@/components/site/Reveal";
 import Icon, { BrandMark } from "@/components/site/icons";
-import { OccasionIcon } from "@/components/site/occasions";
+import HeroPhone from "@/components/site/HeroPhone";
+import OccasionMarquee from "@/components/site/OccasionMarquee";
+import HeroHighlights from "@/components/site/HeroHighlights";
 
 const HERO_PALETTE: Palette = { primary: "#6e1a26", accent: "#b48a3c", background: "#faf6ee", surface: "#fffdf8", text: "#2a2420", petal: "#e59aa6" };
 const CTA_PALETTE: Palette = { primary: "#f3dc94", accent: "#d9b45a", background: "#1a0b10", surface: "#1a0b10", text: "#ffffff", petal: "#f3dc94" };
-
-/** One showpiece per occasion for the hero phone and the showcase rail. */
-function featured(): TemplateDef[] {
-  const out: TemplateDef[] = [];
-  for (const o of OCCASIONS) {
-    const list = templatesFor(o.id);
-    const best = list.find((t) => t.badge === "Bestseller") ?? list[0];
-    if (best) out.push(best);
-  }
-  return out.length ? out : TEMPLATES.slice(0, 1);
-}
 
 const SMALL_FEATURES: { icon: string; title: string; text: string }[] = [
   { icon: "palette", title: "Your own monogram", text: "Your initials become a logo: botanical interlock, crest or wreath, on the seal and the opening." },
@@ -48,7 +37,7 @@ const COMPARE: [string, string, string][] = [
   ["Guests and RSVPs", "Unlimited", "Capped, or charged per guest"],
   ["Photos", "Unlimited, in your own Google Drive", "Capped (often around 30), on their servers"],
   ["How long it stays online", "12 months after the event", "Often expires in about 3 months"],
-  ["Time to go live", "Minutes. You do it yourself", "2 to 8 days, done for you"],
+  ["Time to go live", "Minutes yourself, or within 7 days by our team", "2 to 8 days, done for you"],
   ["Changes after sending", "Unlimited edits, free", "Revisions cost extra"],
   ["Personal logo", "Monogram from your initials, included", "A paid extra, if offered"],
   ["Designs", "{count} templates across 10 occasions", "A handful, mostly weddings"],
@@ -60,18 +49,6 @@ const STEPS = [
   { title: "Pick a design", text: "Open any template as a guest would. Try colours on it before you commit." },
   { title: "Make it yours", text: "Names, functions, dress codes, photos, music, fonts and colours. Everything saves as you type." },
   { title: "Publish and share", text: "Pay once, get your link, and send it on WhatsApp. Edit any time, even after it is live." },
-];
-
-const FAQS = [
-  { q: "Is it really a one-time price?", a: "Yes. Designing is free for as long as you like. You pay once when you publish an invitation, and that covers every guest, every RSVP and every edit. No subscription, no per-guest fee." },
-  { q: "Can I change details after sending the link?", a: "Any time. Venue moved, timings changed, one more function added: edit and save, and every guest sees the latest version on the same link." },
-  { q: "Where do my photos go?", a: "Into a folder in your own Google Drive. We never keep your pictures on our servers, and the app can only see files it created. You can delete a photo, or the whole folder, whenever you want." },
-  { q: "Do guests need an app or an account?", a: "No. They tap the link and it opens in the browser on any phone, tablet or laptop. RSVP, wishes and photo uploads work without signing in." },
-  { q: "How do I see who is coming?", a: "Your dashboard shows every reply with guest counts per function, dietary needs and notes. Download it as a CSV for the caterer or print a clean guest list." },
-  { q: "Can each family get a personal invite?", a: "Yes. Create a personal link per guest or family. It greets them by name and shows only the functions they are invited to." },
-  { q: "How long does the invitation stay online?", a: "For at least 12 months after the event date, so it doubles as a keepsake with all the wishes and photos." },
-  { q: "What if I am not happy with it?", a: "Write to us within 7 days of payment and we refund you in full. Your photos stay in your Drive either way." },
-  { q: "I am outside India. Can I pay?", a: "Yes. In India you pay in rupees with UPI, cards, netbanking or wallets. Everywhere else, international cards are charged in US dollars." },
 ];
 
 function useCountdown() {
@@ -89,11 +66,7 @@ export default function Home() {
   const { me } = useMe();
   const [cur, setCur] = useState<Currency | null>(null);
   const currency = cur ?? me?.currency ?? "INR";
-  const picks = useMemo(featured, []);
-  const [pick, setPick] = useState(0);
-  const demo = picks[Math.min(pick, picks.length - 1)];
-  const demoData = useMemo(() => dataFromTemplate(demo), [demo]);
-  const [replay, setReplay] = useState(0);
+  const previewId = (TEMPLATES.find((t) => t.badge === "Bestseller") ?? TEMPLATES[0])?.id;
   const cd = useCountdown();
   const rail = useMemo(() => {
     const best = TEMPLATES.filter((t) => t.badge);
@@ -107,77 +80,39 @@ export default function Home() {
       <section className="l-hero">
         <div className="l-hero-bg" aria-hidden />
         <div className="site-fx" aria-hidden>
-          <Effects kind="petals" palette={HERO_PALETTE} burstKey={1} ambient intensity={0.4} />
+          <Effects kind="petals" palette={HERO_PALETTE} burstKey={1} ambient intensity={0.18} />
         </div>
         <div className="l-hero-inner">
           <div className="l-hero-copy">
             <p className="kicker hero-in" style={{ "--d": "0ms" } as CSSProperties}><span className="kicker-line" /> Interactive invitations</p>
-            <h1 className="hero-in" style={{ "--d": "90ms" } as CSSProperties}>
-              Invitations your guests <em>open,</em> feel and remember.
+            <h1 className="hero-write">
+              <span className="ln">Invitations <em><span>worth opening.</span></em></span>
+              <span className="ln">Celebrations <em><span>worth remembering.</span></em></span>
             </h1>
             <p className="lead hero-in" style={{ "--d": "200ms" } as CSSProperties}>
-              A wax seal breaks, petals fall, your names appear. Then the dates, the maps, the RSVP and everyone&apos;s wishes, all in one link you share on WhatsApp.
+              From the first invitation to the last photograph, bring everyone together in one beautiful place. Create personalized digital invitations with music, stunning animations, live RSVPs, heartfelt wishes and shared photo albums.
             </p>
             <div className="cta hero-in" style={{ "--d": "300ms" } as CSSProperties}>
-              <Link className="btn btn-lg" to="/#occasions">Choose your occasion <Icon name="arrow" size={18} /></Link>
-              <Link className="btn btn-lg btn-ghost" to="/templates">Browse all designs</Link>
+              <Link className="btn btn-lg" to="/#occasions">Create Your Invitation <Icon name="arrow" size={18} /></Link>
+              <Link className="btn btn-lg btn-ghost" to={previewId ? `/demo/${previewId}` : "/templates"}><Icon name="play" size={16} className="ico-play" /> Live Preview</Link>
             </div>
-            <div className="hero-quick hero-in" style={{ "--d": "400ms" } as CSSProperties}>
-              <span className="hero-quick-label">I&apos;m planning a</span>
-              <div className="hero-quick-row">
-                {OCCASIONS.map((o) => (
-                  <Link key={o.id} to={`/templates/${o.id}`} className="quick-chip"><OccasionIcon id={o.id} size={18} /> {o.label}</Link>
-                ))}
-              </div>
-            </div>
-            <ul className="badges hero-in" style={{ "--d": "500ms" } as CSSProperties}>
-              <li>Free to design</li>
-              <li>{PRICES[currency].display} once, when you publish</li>
-              <li>Photos stay in your Drive</li>
+            <ul className="hero-assure hero-in" style={{ "--d": "400ms" } as CSSProperties}>
+              <li>One-time payment</li>
+              <li>No subscription</li>
+              <li>No watermark</li>
             </ul>
           </div>
 
           <div className="l-hero-stage hero-in" style={{ "--d": "260ms" } as CSSProperties}>
-            <div className="stage-halo" aria-hidden />
-            <div className="float-chip chip-a" aria-hidden>
-              <span className="fc-dot ok"><Icon name="check" size={14} /></span>
-              <span><b>The Mehtas</b> are attending<small>4 guests · Sangeet, Wedding</small></span>
-            </div>
-            <div className="float-chip chip-b" aria-hidden>
-              <span className="fc-dot heart">♥</span>
-              <span><b>Nani</b> sent a wish<small>&ldquo;Bahut bahut ashirwad, beta&rdquo;</small></span>
-            </div>
-            <div className="phone phone-hero">
-              <div className="phone-notch" aria-hidden />
-              <div className="phone-screen"><Renderer key={`${demo.id}-${replay}`} data={demoData} template={demo} mode="demo" /></div>
-            </div>
-            <div className="stage-tools">
-              <div className="stage-tabs" role="tablist" aria-label="Sample invitations">
-                {picks.slice(0, 5).map((t, i) => (
-                  <button key={t.id} role="tab" aria-selected={i === pick} className={i === pick ? "on" : ""} onClick={() => { setPick(i); setReplay((r) => r + 1); }}>
-                    {getOccasion(t.occasion).label.split(" ")[0]}
-                  </button>
-                ))}
-              </div>
-              <button className="stage-replay" onClick={() => setReplay((r) => r + 1)}><Icon name="replay" size={15} /> Replay</button>
-            </div>
-            <p className="tiny muted stage-hint">This is a live invitation. Tap it to open.</p>
+            <HeroPhone />
           </div>
+
+          <HeroHighlights />
         </div>
       </section>
 
       {/* ---------- marquee ---------- */}
-      <div className="marquee" aria-hidden>
-        <div className="marquee-track">
-          {[0, 1].map((k) => (
-            <span key={k}>
-              {["Weddings", "Sangeet nights", "Nikah", "Anand Karaj", "First birthdays", "Golden anniversaries", "Godh bharai", "Griha pravesh", "Diwali parties", "Convocations", "Retirements", "Engagements"].map((w) => (
-                <i key={w}>{w}<b>✦</b></i>
-              ))}
-            </span>
-          ))}
-        </div>
-      </div>
+      <OccasionMarquee />
 
       {/* ---------- occasion picker ---------- */}
       <OccasionPicker />
@@ -213,6 +148,23 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      {/* ---------- custom design service ---------- */}
+      <section className="l-section cd-section" id="custom">
+        <Reveal as="header" className="sec-head">
+          <h2>Love the Design? <em>Let Us Personalize It for You.</em></h2>
+          <p className="sub">Share your details, photos and ideas. Our team will create a beautiful digital invitation tailored to your celebration and deliver it within 7 days.</p>
+        </Reveal>
+        <ul className="cd-points">
+          {([["palette", "Designed around your vision"], ["elders", "Personalized by our team"], ["calendar", "Delivered within 7 days"], ["sparkle", "Made for every occasion"]] as const).map(([icon, text]) => (
+            <li key={text}><span className="ico"><Icon name={icon} /></span>{text}</li>
+          ))}
+        </ul>
+        <div className="cta">
+          <Link className="btn btn-lg" to="/custom-design">Personalize It for Me</Link>
+          <Link className="btn btn-lg btn-ghost" to="/templates">Explore Templates</Link>
+        </div>
+      </section>
 
       {/* ---------- features ---------- */}
       <section className="l-section" id="features">
@@ -370,6 +322,16 @@ export default function Home() {
               <li key={x}><Icon name="check" size={16} /> {x}</li>
             ))}
           </ul>
+        </Reveal>
+        <Reveal className="cd-price">
+          <div>
+            <h3>Custom Design by Our Team</h3>
+            <ul>
+              {["Professionally personalized invitation", "Custom wording and styling", "Photo and music integration", "Your design preferences", "Delivery within 7 days"].map((x) => <li key={x}>{x}</li>)}
+            </ul>
+            <p>Priced by quotation. You send your requirements, we reply with a price, and work is charged only after you approve it. No automatic charges.</p>
+          </div>
+          <Link className="btn btn-lg" to="/custom-design">Request a Quote</Link>
         </Reveal>
       </section>
 

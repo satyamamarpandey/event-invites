@@ -35,7 +35,7 @@
   background: radial-gradient(circle at 32% 28%, #fff, color-mix(in srgb, var(--c-petal) 55%, var(--c-surface)) 60%, color-mix(in srgb, var(--c-accent) 45%, var(--c-surface)));
   box-shadow: inset 0 0 0 3px var(--c-surface), inset 0 0 0 4px color-mix(in srgb, var(--c-accent) 55%, transparent), 0 6px 10px -6px color-mix(in srgb, var(--c-primary) 70%, transparent); }
 .tpl-silver-lining .cd-num { font-size: 24px; line-height: 1.15; }
-.tpl-silver-lining .cd-label { font-size: 8.5px; letter-spacing: .1em; opacity: .85; }
+.tpl-silver-lining .cd-label { font-size: 9px; letter-spacing: .1em; opacity: .85; }
 .tpl-silver-lining .event { border-radius: 4px; background: var(--c-surface); box-shadow: inset 0 0 0 5px var(--c-surface), inset 0 0 0 6px color-mix(in srgb, var(--c-accent) 45%, transparent); }
 .tpl-silver-lining .event-day { color: var(--c-primary); font-style: italic; }
 .tpl-silver-lining .story { border-left-style: double; border-left-width: 3px; }

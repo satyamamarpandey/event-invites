@@ -66,6 +66,8 @@
 .tpl-signing-off .story-when { font-family: var(--f-script); font-size: 22px; letter-spacing: 0; font-weight: 700; }
 .tpl-signing-off .event { border: 0; border-radius: 4px; background: var(--c-surface); box-shadow: 0 0 0 2px var(--c-primary), 6px 6px 0 color-mix(in srgb, var(--c-primary) 22%, transparent); }
 .tpl-signing-off .events { padding-bottom: 20px; }
+/* one function: no swipe bleed, so the card sits in the middle */
+.tpl-signing-off .events:has(> .event:only-child) { margin-inline: 0; padding-inline: 0; }
 .tpl-signing-off .wish { border-left: 0; border-radius: 4px; background: var(--c-petal); transform: rotate(-1deg); box-shadow: 0 8px 10px -8px rgba(0,0,0,.3); }
 .tpl-signing-off .wish:nth-child(even) { transform: rotate(1.2deg); background: color-mix(in srgb, var(--c-accent) 28%, var(--c-surface)); }
 .tpl-signing-off .wish p { font-family: var(--f-script); font-style: normal; font-size: 23px; line-height: 1.15; color: var(--c-primary); }

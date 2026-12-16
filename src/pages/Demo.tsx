@@ -1,9 +1,13 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import Renderer from "@/invite/Renderer";
 import UseTemplateButton from "@/components/UseTemplateButton";
 import { getTemplate, templatesFor } from "@/templates/registry";
 import { dataFromTemplate } from "@/lib/templates";
+import PersonalizePanel from "@/components/site/PersonalizePanel";
+import ShareMenu from "@/components/site/ShareMenu";
+import { applyPersonal, usePersonal } from "@/lib/personalize";
+import { pushRecent } from "@/lib/recent";
 import { getOccasion, type Palette } from "@shared/model";
 import Icon, { BrandMark } from "@/components/site/icons";
 import NotFound from "./NotFound";
@@ -38,13 +42,17 @@ function Swatches({ original, value, onPick }: { original: Palette; value: Palet
 
 export default function Demo() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const t = getTemplate(id);
   const base = useMemo(() => (t ? dataFromTemplate(t) : null), [t]);
   const [palette, setPalette] = useState<Palette | null>(null);
   const [replay, setReplay] = useState(0);
   const [tray, setTray] = useState(false);
   useEffect(() => { setPalette(null); setTray(false); }, [id]);
-  const data = useMemo(() => (base && palette ? { ...base, palette } : base), [base, palette]);
+  const personal = usePersonal();
+  useEffect(() => { if (t) pushRecent(t.id); }, [t]);
+  // preview only: the visitor's details are applied to an in-memory copy and never saved or published
+  const data = useMemo(() => { const d = base && palette ? { ...base, palette } : base; return d ? applyPersonal(d, personal.values) : d; }, [base, palette, personal.values]);
   if (!t || !base || !data) return <NotFound />;
 
   const occ = getOccasion(t.occasion);
@@ -53,6 +61,16 @@ export default function Demo() {
   const next = siblings.length > 1 ? siblings[(idx + 1) % siblings.length] : null;
   const prev = siblings.length > 1 ? siblings[(idx - 1 + siblings.length) % siblings.length] : null;
   const p = data.palette;
+  // swipe the top bar to move through the designs you were browsing (falls back to this occasion)
+  const order = (sessionStorage.getItem("ei:gal-list") ?? "").split(",").filter(Boolean);
+  const seq = order.includes(t.id) ? order : siblings.map((s) => s.id);
+  const step = (dir: number) => navigate(`/demo/${seq[(seq.indexOf(t.id) + dir + seq.length) % seq.length]}`, { replace: true });
+  const swipe = {
+    onTouchStart: (e: React.TouchEvent<HTMLElement>) => { e.currentTarget.dataset.sx = String(e.touches[0].clientX); },
+    onTouchEnd: (e: React.TouchEvent<HTMLElement>) => { const dx = e.changedTouches[0].clientX - Number(e.currentTarget.dataset.sx); if (seq.length > 1 && Math.abs(dx) > 60) step(dx < 0 ? 1 : -1); },
+  };
+  // back to the gallery exactly as left (filters and scroll position)
+  const back = (e: React.MouseEvent) => { if (sessionStorage.getItem("ei:gal-y")) { e.preventDefault(); navigate(-1); } };
   const name = STORIES.find((s) => s.palette.primary === p.primary && s.palette.background === p.background)?.name;
 
   return (
@@ -62,7 +80,7 @@ export default function Demo() {
       <aside className="demo-side">
         <Link to="/" className="brand"><BrandMark /> <span>Event Invites</span></Link>
         <div className="demo-info">
-          <Link to={`/templates/${t.occasion}`} className="demo-back"><Icon name="back" size={16} /> {occ.label} designs</Link>
+          <Link to={`/templates/${t.occasion}`} className="demo-back" onClick={back}><Icon name="back" size={16} /> {occ.label} designs</Link>
           <p className="kicker">{occ.label} invitation{t.badge ? ` · ${t.badge}` : ""}</p>
           <h1>{t.name}</h1>
           <p className="demo-desc">{t.description}</p>
@@ -74,9 +92,13 @@ export default function Demo() {
             <p className="hint">Just a taste. In the editor you can change every colour, font, word and section.</p>
           </div>
 
+          <div className="demo-block"><PersonalizePanel occasion={t.occasion} /></div>
+
           <div className="demo-cta">
-            <UseTemplateButton templateId={t.id} label="Use this template" className="btn btn-lg" />
+            <UseTemplateButton templateId={t.id} label="Customize Yourself" className="btn btn-lg" />
+            <Link className="btn btn-lg btn-ghost" to={`/custom-design?template=${t.id}`}>Personalize It for Me</Link>
             <button className="btn btn-lg btn-ghost" onClick={() => setReplay((r) => r + 1)}><Icon name="replay" size={17} /> Replay opening</button>
+            <ShareMenu templateId={t.id} name={t.name} />
           </div>
           <p className="tiny muted">Free to design. Pay only when you publish.</p>
         </div>
@@ -103,13 +125,15 @@ export default function Demo() {
             <Swatches original={t.look.palette} value={p} onPick={(x) => setPalette(x === t.look.palette ? null : x)} />
           </div>
         )}
-        <div className="demo-bar-row">
-          <Link to={`/templates/${t.occasion}`} className="bar-btn" aria-label={`Back to ${occ.label} designs`}><Icon name="back" size={18} /></Link>
+        <div className="demo-bar-row" {...swipe}>
+          <Link to={`/templates/${t.occasion}`} onClick={back} className="bar-btn" aria-label={`Back to ${occ.label} designs`}><Icon name="back" size={18} /></Link>
           <div className="bar-title"><b>{t.name}</b><small>{occ.label} · preview</small></div>
           <button className={`bar-btn ${tray ? "on" : ""}`} aria-label="Try colours" aria-expanded={tray} onClick={() => setTray((x) => !x)}><Icon name={tray ? "close" : "palette"} size={18} /></button>
           <button className="bar-btn" aria-label="Replay opening" onClick={() => setReplay((r) => r + 1)}><Icon name="replay" size={17} /></button>
+          <ShareMenu templateId={t.id} name={t.name} className="bar-btn" />
           <UseTemplateButton templateId={t.id} label="Use this" className="btn btn-sm bar-cta" />
         </div>
+        <Link className="bar-alt" to={`/custom-design?template=${t.id}`}>Personalize It for Me</Link>
       </div>
     </div>
   );

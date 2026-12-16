@@ -1,4 +1,5 @@
 import type { TemplateDef } from "../types";
+import DecorBand from "@/invite/DecorBand";
 import "./noel.css";
 
 const needles = (pts: [number, number, number][], len = 13) =>
@@ -118,8 +119,8 @@ const template: TemplateDef = {
     if (slot === "hero") return (<><Wreath /><Snowscape /></>);
     if (slot === "card") {
       if (section === "hero") return <div className="nl-rule" />;
-      if (section === "closing") return (<><div className="nl-rule" /><Garland /><Snowscape /></>);
-      return (<><div className="nl-rule" />{index % 2 === 0 ? <Garland /> : <div className="nl-flakes" />}</>);
+      if (section === "closing") return (<><div className="nl-rule" /><DecorBand><Garland /></DecorBand><Snowscape /></>);
+      return (<><div className="nl-rule" />{index % 2 === 0 ? <DecorBand><Garland /></DecorBand> : <div className="nl-flakes" />}</>);
     }
     if (slot === "divider") return <Holly />;
     return null;

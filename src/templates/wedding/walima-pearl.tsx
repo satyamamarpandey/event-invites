@@ -1,4 +1,5 @@
 import type { TemplateDef } from "../types";
+import DecorBand from "@/invite/DecorBand";
 import { monogramOf } from "@shared/model";
 import "./walima-pearl.css";
 
@@ -130,7 +131,7 @@ const template: TemplateDef = {
       return (
         <>
           <PearlDefs />
-          {index % 2 === 0 ? (<><Flourish className="wp-fl wp-fl-tl" /><Flourish className="wp-fl wp-fl-br" /></>) : <Strands />}
+          {index % 2 === 0 ? (<><Flourish className="wp-fl wp-fl-tl" /><Flourish className="wp-fl wp-fl-br" /></>) : <DecorBand><Strands /></DecorBand>}
         </>
       );
     }
