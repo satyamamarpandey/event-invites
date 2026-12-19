@@ -60,6 +60,8 @@ export default function MusicPanel({ music, driveConnected, onConnect, onUpload,
   const [progress, setProgress] = useState<number | null>(null);
   const [problem, setProblem] = useState("");
   const [uploaded, setUploaded] = useState(false);
+  const [rights, setRights] = useState(false);
+  const [length, setLength] = useState(0);
 
   const choose = async (input: HTMLInputElement) => {
     const file = input.files?.[0];
@@ -71,7 +73,7 @@ export default function MusicPanel({ music, driveConnected, onConnect, onUpload,
     setProgress(0);
     try {
       const url = await onUpload(file, setProgress);
-      onChange({ url, name: file.name });
+      onChange({ url, name: file.name, rights: true });
       setUploaded(true);
     } catch (e) {
       setProblem(e instanceof Error ? e.message : "Upload failed. Please try again.");
@@ -82,7 +84,7 @@ export default function MusicPanel({ music, driveConnected, onConnect, onUpload,
   const picker = (label: string, cls: string) => (
     <label className={`btn btn-sm ${cls} mp-pick`}>
       <Icon name="music" size={16} /> {label}
-      <input type="file" accept={AUDIO_ACCEPT} className="sr-only" disabled={progress !== null} onChange={(e) => choose(e.target)} />
+      <input type="file" accept={AUDIO_ACCEPT} className="sr-only" disabled={progress !== null || !rights} onChange={(e) => choose(e.target)} />
     </label>
   );
 
@@ -103,6 +105,12 @@ export default function MusicPanel({ music, driveConnected, onConnect, onUpload,
         <div className="ed-sub">
           <p className="mp-name"><Icon name="music" size={16} /> {music.name || "Your song"}</p>
           <Player src={music.url} />
+          <audio src={music.url} preload="metadata" onLoadedMetadata={(e) => setLength(Math.floor(e.currentTarget.duration) || 0)} />
+          {length > 1 && (
+            <label className="mp-vol">Song starts at {clock(music.start ?? 0)}
+              <input type="range" min={0} max={length - 1} step={1} value={Math.min(music.start ?? 0, length - 1)} onChange={(e) => onChange({ ...music, start: Number(e.target.value) })} />
+            </label>
+          )}
           <label className="check mp-on"><input type="checkbox" checked={!music.off} onChange={(e) => onChange({ ...music, off: !e.target.checked })} /> Play as background music</label>
           <div className="mp-actions">
             {driveConnected && picker("Replace Song", "btn-ghost")}
@@ -110,6 +118,7 @@ export default function MusicPanel({ music, driveConnected, onConnect, onUpload,
           </div>
         </div>
       ) : driveConnected && picker("Upload Your Song", "btn-ghost")}
+      {driveConnected && <label className="check"><input type="checkbox" checked={rights} onChange={(e) => setRights(e.target.checked)} /> I own this song or have permission to use it in my invitation and video</label>}
       <p className="hint">{AUDIO_HINT}</p>
       {uploaded && music.url && progress === null && <p className="hint" role="status">Upload complete. Your song is saved in your Google Drive.</p>}
       {progress !== null && <p className="hint" role="status"><progress max={100} value={progress} aria-label="Upload progress" /> {progress < 100 ? `Uploading ${progress}%` : "Saving to your Drive…"}</p>}

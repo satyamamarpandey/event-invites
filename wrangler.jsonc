@@ -23,8 +23,11 @@
       "migrations_dir": "migrations"
     }
   ],
+  "browser": { "binding": "BROWSER" },
   "vars": {
     "APP_NAME": "Event Invites",
+    // set to "true" to charge for the PDF and video add-on
+    "EXPORTS_PAID": "false",
     "SUPPORT_EMAIL": "contact@brandsap.com"
   }
   // Secrets (set with `npx wrangler secret put NAME`):

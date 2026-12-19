@@ -702,3 +702,6 @@
 .invite .pill-date.is-stacked .dt-time::before { content: none; }
 .invite .pill-date.is-stacked .dt-time { flex-basis: 100%; }
 .invite .card-head .eyebrow .keep { white-space: nowrap; }
+
+/* the full date, shown only in the PDF (print.css) */
+.print-date { display: none; }

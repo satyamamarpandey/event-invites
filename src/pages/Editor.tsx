@@ -34,7 +34,7 @@ import { themeVars, logoFontOf, useGoogleFonts } from "@/invite/Renderer";
 import TemplateThumb from "@/components/TemplateThumb";
 
 type Props = {
-  invite: { id: string; slug: string; template: string; paid: boolean; data: InviteData; updatedAt?: number };
+  invite: { id: string; slug: string; template: string; paid: boolean; data: InviteData; updatedAt?: number; exportsPaid?: boolean };
   appUrl: string;
   defaultCurrency: Currency;
   driveConnected: boolean;
@@ -167,6 +167,7 @@ function EditorInner({ invite, appUrl, defaultCurrency, driveConnected, driveFol
   const [template, setTemplate] = useState(invite.template);
   const [slug, setSlug] = useState(invite.slug);
   const [paid, setPaid] = useState(invite.paid);
+  const { me } = useMe();
   const [save, setSave] = useState<"saved" | "saving" | "dirty" | "error" | "stale">("saved");
   const [showPreview, setShowPreview] = useState(false);
   const [previewKey, setPreviewKey] = useState(0);
@@ -397,6 +398,8 @@ function EditorInner({ invite, appUrl, defaultCurrency, driveConnected, driveFol
               inviteId={invite.id}
               slug={slug}
               paid={paid}
+              exportsPaid={!!invite.exportsPaid}
+              chargeExports={!!me?.exportsPaid}
               siteUrl={appUrl}
               defaultCurrency={defaultCurrency}
               couple={displayTitle(data)}

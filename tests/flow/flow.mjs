@@ -94,9 +94,11 @@ try {
   // Google is not contacted: the upload answer is stubbed
   await host.route("**/upload?kind=music", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify({ id: "s", url: "/brand/none.mp3" }) }));
   const mp3 = Buffer.concat(Array.from({ length: 60 }, () => { const f = Buffer.alloc(417); f.set([0xff, 0xfb, 0x90, 0x00]); return f; }));
+  check("music: upload waits for the rights tick", await music.locator("input[type=file]").isDisabled());
+  await music.getByRole("checkbox", { name: /permission to use it/ }).check();
   await music.locator("input[type=file]").setInputFiles({ name: "our-song.mp3", mimeType: "audio/mpeg", buffer: mp3 });
   await music.getByText("Upload complete").waitFor({ timeout: 8000 }).catch(() => {});
-  check("music uploaded: name, preview, replace, remove, on/off", (await music.getByText("our-song.mp3").count()) === 1 && (await music.getByRole("button", { name: "Play preview" }).count()) === 1 && (await music.getByText("Replace Song").count()) === 1 && (await music.getByRole("button", { name: "Remove Song" }).count()) === 1 && (await music.getByRole("checkbox").count()) === 1);
+  check("music uploaded: name, preview, replace, remove, on/off", (await music.getByText("our-song.mp3").count()) === 1 && (await music.getByRole("button", { name: "Play preview" }).count()) === 1 && (await music.getByText("Replace Song").count()) === 1 && (await music.getByRole("button", { name: "Remove Song" }).count()) === 1 && (await music.getByRole("checkbox", { name: "Play as background music" }).count()) === 1);
   await music.screenshot({ path: `${out}/music-uploaded.png` });
   await music.locator("input[type=file]").setInputFiles({ name: "notes.mp3", mimeType: "audio/mpeg", buffer: Buffer.from("not a song at all, just text") });
   await music.locator(".mp-error").first().waitFor({ timeout: 5000 }).catch(() => {});

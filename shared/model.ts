@@ -119,7 +119,7 @@ export type InviteData = {
   eventsLayout?: "list" | "swipe";
   whatsappGroup?: string; // invite link to a guests' WhatsApp group / community
   faq: { items: FaqItem[] };
-  music: { url: string; name: string; off?: boolean }; // off: keep the song but stay silent
+  music: { url: string; name: string; off?: boolean; start?: number; rights?: boolean }; // off: keep the song but stay silent · start: seconds into the song · rights: the host confirmed they may use it
   gallery: { subtitle: string; photos: string[] };
   wishes: { subtitle: string; whatsappNumber: string };
   album: { subtitle: string };
@@ -628,6 +628,7 @@ export function normalizeInviteData(raw: unknown, fallback: InviteData): InviteD
   if (out.logo?.font && !FONTS.includes(out.logo.font)) delete out.logo.font;
   out.gallery.photos = (Array.isArray(out.gallery.photos) ? out.gallery.photos : []).filter((u) => typeof u === "string" && u.startsWith("/media/")).slice(0, 40);
   if (out.music.url && !out.music.url.startsWith("/media/")) out.music = { url: "", name: "" };
+  if (out.music.start !== undefined) out.music.start = Math.min(3600, Math.max(0, Number(out.music.start) || 0));
   // only what the saved invitation itself says: an older invitation must not gain a welcome screen
   const welcome = cleanWelcome(d.welcome);
   if (welcome) out.welcome = welcome;
@@ -653,5 +654,10 @@ export const PRICES = {
   USD: { amount: 300, display: "$3", label: "International cards (US, UK, EU and more)" },
 } as const;
 export type Currency = keyof typeof PRICES;
+/** The optional PDF and video add-on. Charged only while the Worker's EXPORTS_PAID is "true". */
+export const EXPORT_PRICES: Record<Currency, { amount: number; display: string }> = {
+  INR: { amount: 5000, display: "₹50" },
+  USD: { amount: 100, display: "$1" },
+};
 export const isCurrency = (c: unknown): c is Currency => typeof c === "string" && c in PRICES;
 export const currencyForCountry = (country?: string | null): Currency => ((country || "").toUpperCase() === "IN" ? "INR" : "USD");

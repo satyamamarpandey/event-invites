@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { PRICES, type Currency } from "@shared/model";
+import { PRICES, EXPORT_PRICES, type Currency } from "@shared/model";
+import Downloads, { ExportsChoice } from "./share/Downloads";
 import { api } from "@/lib/api";
 import LivePanel from "./share/LivePanel";
 import SlugField from "./share/SlugField";
@@ -26,6 +27,10 @@ type Props = {
   inviteId: string;
   slug: string;
   paid: boolean;
+  /** This invitation has already bought the PDF and video add-on. */
+  exportsPaid: boolean;
+  /** The add-on currently costs money. */
+  chargeExports: boolean;
   siteUrl: string;
   defaultCurrency: Currency;
   couple: string;
@@ -39,17 +44,29 @@ type Props = {
   onSlugChange: (s: string) => Promise<string | null>;
 };
 
-export default function PublishPanel({ inviteId, slug, paid, siteUrl, defaultCurrency, couple, photoHint, shareNoun, leftovers, events, onPaid, onSlugChange }: Props) {
+const totalDisplay = (c: Currency, addon: boolean) => {
+  if (!addon) return PRICES[c].display;
+  const total = (PRICES[c].amount + EXPORT_PRICES[c].amount) / 100;
+  return `${PRICES[c].display.charAt(0)}${total}`;
+};
+
+export default function PublishPanel({ inviteId, slug, paid, siteUrl, defaultCurrency, couple, exportsPaid, chargeExports, photoHint, shareNoun, leftovers, events, onPaid, onSlugChange }: Props) {
   const [currency, setCurrency] = useState<Currency>(defaultCurrency);
   const [phase, setPhase] = useState<"idle" | "opening" | "confirming">("idle");
   const [err, setErr] = useState("");
+  const [wantExports, setWantExports] = useState(false);
+  const [boughtExports, setBoughtExports] = useState(exportsPaid);
 
   // sharing is switched on only once a signed-out visitor can really open the invitation
   const confirmLive = async () => {
     setPhase("confirming");
     for (let i = 0; i < 6; i++) {
       const r = await fetch(`/api/public/${slug}?seen=1`, { credentials: "omit" }).then((x) => x.json()).catch(() => null);
-      if (r?.live) return onPaid();
+      if (r?.live) {
+        if (wantExports) setBoughtExports(true);
+        setPhase("idle");
+        return onPaid();
+      }
       await new Promise((done) => setTimeout(done, 2000));
     }
     setErr("Your payment is still being confirmed. Please refresh in a minute. You won't be charged twice.");
@@ -60,7 +77,7 @@ export default function PublishPanel({ inviteId, slug, paid, siteUrl, defaultCur
     setErr("");
     setPhase("opening");
     try {
-      const o = await api<{ alreadyPaid?: boolean; keyId: string; orderId: string; amount: number; currency: string; prefill: Record<string, string> }>("/api/checkout", { method: "POST", json: { inviteId, currency } });
+      const o = await api<{ alreadyPaid?: boolean; keyId: string; orderId: string; amount: number; currency: string; prefill: Record<string, string> }>("/api/checkout", { method: "POST", json: { inviteId, currency, exports: wantExports } });
       if (o.alreadyPaid) return void (await confirmLive());
       await loadCheckout();
       const rzp = new window.Razorpay!({
@@ -118,8 +135,9 @@ export default function PublishPanel({ inviteId, slug, paid, siteUrl, defaultCur
             ))}
           </div>
           <p className="hint">{PRICES[currency].label}</p>
+          <ExportsChoice currency={currency} charge={chargeExports} checked={wantExports} onChange={setWantExports} />
           <button className="btn" onClick={pay} disabled={phase !== "idle"}>
-            {phase === "opening" ? "Opening payment…" : phase === "confirming" ? "Confirming your payment…" : `Pay ${PRICES[currency].display} & publish`}
+            {phase === "opening" ? "Opening payment…" : phase === "confirming" ? "Confirming your payment…" : `Pay ${totalDisplay(currency, chargeExports && wantExports)} & publish`}
           </button>
           {err && <p className="hint" role="alert" style={{ color: "#a12" }}>{err}</p>}
           </div>
@@ -128,6 +146,8 @@ export default function PublishPanel({ inviteId, slug, paid, siteUrl, defaultCur
         <>
           <LivePanel inviteId={inviteId} slug={slug} siteUrl={siteUrl} events={events} message={`We would love to celebrate with you. Open your ${shareNoun} and join us for the celebration.`} />
           <SlugField inviteId={inviteId} slug={slug} siteUrl={siteUrl} published onChange={onSlugChange} />
+          <Downloads inviteId={inviteId} slug={slug} currency={currency} charge={chargeExports} owned={boughtExports} wanted={wantExports} onWant={setWantExports} onBuy={pay} busy={phase !== "idle"} />
+          {err && <p className="hint" role="alert" style={{ color: "#a12" }}>{err}</p>}
         </>
       )}
 

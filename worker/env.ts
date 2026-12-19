@@ -10,6 +10,10 @@ export type Env = {
   TOKEN_ENC_KEY: string;
   GOOGLE_CLIENT_ID: string;
   GOOGLE_CLIENT_SECRET: string;
+  /** Hosted browser used to make PDFs. */
+  BROWSER?: Fetcher;
+  /** "true" charges for the PDF and video add-on; anything else gives it free. */
+  EXPORTS_PAID?: string;
   RAZORPAY_KEY_ID?: string;
   RAZORPAY_KEY_SECRET?: string;
   RAZORPAY_WEBHOOK_SECRET?: string;
