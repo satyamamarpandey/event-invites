@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef } from "react";
-import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import Home from "./pages/Home";
 import Templates from "./pages/Templates";
 import Demo from "./pages/Demo";
@@ -79,7 +79,6 @@ export default function App() {
             <Route path="/i/:slug" element={<PublicInvite />} />
             <Route path="/legal/terms" element={<Terms />} />
             <Route path="/legal/privacy" element={<Privacy />} />
-            <Route path="/legal/refunds" element={<Navigate to="/legal/terms" replace />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

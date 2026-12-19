@@ -132,6 +132,8 @@ export function registerSeo(app: Hono<{ Bindings: Env }>) {
   file("/llm.txt", "text/plain", (env) => llms(env, false));
   file("/llms-full.txt", "text/plain", (env) => llms(env, true));
   file("/humans.txt", "text/plain", humans);
+  // the old refund page: the policy now lives in the Terms
+  app.get("/legal/refunds", (c) => c.redirect("/legal/terms", 301));
   // security.txt needs a real mailbox, so it stays off while SUPPORT_EMAIL is the placeholder
   app.get("/.well-known/security.txt", (c) => {
     if (!c.env.SUPPORT_EMAIL || c.env.SUPPORT_EMAIL.endsWith("@example.com")) return c.notFound();
