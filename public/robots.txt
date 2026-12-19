@@ -1,5 +1,0 @@
-User-agent: *
-Disallow: /i/
-Disallow: /edit/
-Disallow: /dashboard
-Disallow: /api/

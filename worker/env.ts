@@ -4,6 +4,8 @@ export type Env = {
   APP_NAME: string;
   SUPPORT_EMAIL: string;
   APP_URL: string;
+  GOOGLE_SITE_VERIFICATION?: string;
+  BING_SITE_VERIFICATION?: string;
   SESSION_SECRET: string;
   TOKEN_ENC_KEY: string;
   GOOGLE_CLIENT_ID: string;
@@ -12,6 +14,13 @@ export type Env = {
   RAZORPAY_KEY_SECRET?: string;
   RAZORPAY_WEBHOOK_SECRET?: string;
   DEV_BYPASS_PAYMENT?: string;
+  /** Comma-separated emails that may manage custom design requests. */
+  ADMIN_EMAILS?: string;
+  /** Where new-request notices go. Falls back to SUPPORT_EMAIL. */
+  TEAM_EMAIL?: string;
+  /** Optional mail provider (Resend). Without both, messages wait in the outbox. */
+  RESEND_API_KEY?: string;
+  MAIL_FROM?: string;
 };
 
 export const now = () => Date.now();

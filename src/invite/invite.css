@@ -218,7 +218,6 @@
 .opener.is-opening { opacity: 0; }
 .opener-fade.is-opening { transition-delay: 0s; }
 .opener-hint { font-style: italic; opacity: 0.75; animation: pulse 2s ease-in-out infinite; }
-.opener-guest { font-family: var(--f-heading); color: var(--c-primary); font-size: 20px; margin: 0; }
 @keyframes pulse { 50% { opacity: 0.35; } }
 
 .scroll { width: 300px; display: flex; flex-direction: column; align-items: center; }
@@ -325,8 +324,7 @@
 .is-opening .curtain-l { transform: translateX(-100%); }
 .is-opening .curtain-r { transform: translateX(100%); }
 .is-opening .curtain-center { opacity: 0; }
-.opener-curtain .opener-hint, .opener-curtain .opener-guest { position: absolute; bottom: 12%; z-index: 3; color: var(--c-surface); }
-.opener-curtain .opener-guest { bottom: 17%; }
+.opener-curtain .opener-hint { color: var(--c-surface); }
 
 /* gift box opener */
 .giftbox { position: relative; width: 220px; height: 200px; }
@@ -409,8 +407,7 @@
 .events.events-list .event { flex: none; width: 100%; }
 
 /* ---------- WhatsApp RSVP ---------- */
-.pill-wa { display: flex; justify-content: center; gap: 8px; margin: 14px auto 0; width: max-content; background: #25d366; border-color: #25d366; color: #fff; }
-.pill-wa:hover { background: #1ebe5b; }
+.pill-wa { display: flex; justify-content: center; gap: 8px; margin: 14px auto 0; width: max-content; }
 
 @media (prefers-reduced-motion: reduce) {
   .book-cover, .opener-book .book { animation: none !important; transition-duration: .01s; }
@@ -516,9 +513,192 @@
 /* ---------- Guard invites against site-wide styles ---------- */
 .invite .card-decor svg, .invite .invite-page-decor svg, .invite .invite-logo svg, .invite .opener svg { max-width: none; }
 .invite a.pill-strong, .invite a.pill-strong:hover { color: var(--c-surface); }
-.invite a.pill-wa, .invite a.pill-wa:hover { color: #fff; }
+.invite.invite a.pill-wa, .invite.invite a.pill-wa:hover { background: #117a3b; border-color: #117a3b; color: #fff; }
+.invite.invite a.pill-wa:hover { background: #0e6932; }
 .invite a.plan-tile { color: var(--c-text); }
 .invite .swatches { display: flex; flex-wrap: nowrap; gap: 0; }
 .invite .swatch { width: 22px; height: 22px; padding: 0; border: 2px solid var(--c-surface); border-radius: 50%; margin-left: -6px; cursor: default; transform: none; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
 .invite .swatches .swatch:first-child { margin-left: 0; }
 .invite .swatch:hover { transform: none; }
+
+/* ---------- Fit the invitation to its own width (phones, previews and full screens alike) ---------- */
+.invite { overflow-wrap: break-word; }
+.invite-stack, .invite-stack > *, .invite .card-inner { min-width: 0; }
+.invite .card-inner :where(input:not([type="checkbox"], [type="radio"]), textarea, select) { width: 100%; max-width: 100%; box-sizing: border-box; }
+.invite .pill { max-width: 100%; box-sizing: border-box; }
+.invite .pill-wa { width: max-content; max-width: 100%; }
+.invite .cal-menu { min-width: min(220px, 100%); }
+/* decorations stay near the edges so headings and buttons remain readable */
+.invite .fx-canvas { -webkit-mask-image: linear-gradient(90deg, #000 0 8%, rgba(0,0,0,.2) 24% 76%, #000 92%); mask-image: linear-gradient(90deg, #000 0 8%, rgba(0,0,0,.2) 24% 76%, #000 92%); }
+
+/* opening: sized from the screen it is on */
+.invite .opener { container-type: size; }
+.invite .opener .scroll { width: min(300px, 100cqw - 56px); }
+.invite .opener .scroll-rod { width: 100%; }
+.invite .opener .scroll-paper { width: 87%; min-height: 0; }
+.invite .opener.is-opening .scroll-paper { height: min(380px, 100cqh - 190px); }
+.invite .scroll-paper .invite-logo-opener { width: 112px; }
+.invite .opener .opener-hint {
+  opacity: 1; margin: 0; padding: 7px 16px; max-width: calc(100cqw - 32px); box-sizing: border-box; text-align: center; font-weight: 600;
+  color: var(--c-primary); background: color-mix(in srgb, var(--c-surface) 94%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c-accent) 55%, transparent); border-radius: 999px; animation: hint-breathe 2.4s ease-in-out infinite;
+}
+.invite.tpl-minimal-mono .opener .opener-hint, .invite.tpl-boho-desert .opener .opener-hint, .invite.tpl-coastal-blue .opener .opener-hint { font-size: 13px; letter-spacing: .14em; }
+@keyframes hint-breathe { 50% { transform: scale(1.04); } }
+@container (max-width: 340px) { .envelope, .book { zoom: .84; } .giftbox { zoom: .92; } .doors { width: calc(100cqw - 40px); } }
+@container (max-width: 260px) { .envelope, .book { zoom: .7; } .giftbox { zoom: .82; } }
+@container (max-height: 520px) { .book { zoom: .72; } .doors { height: 66cqh; } }
+
+/* "Plan your day": equal columns, equal rows, no lonely half-empty row */
+.plan-wrap { container-type: inline-size; }
+.invite .plan { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+.invite .plan-tile { min-width: 0; min-height: 44px; box-sizing: border-box; justify-content: flex-start; }
+.invite .plan-tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.invite .plan-title, .invite .plan-sub { max-width: 100%; line-height: 1.25; text-wrap: balance; }
+@container (max-width: 236px) {
+  .invite .plan { grid-template-columns: minmax(0, 1fr); }
+  .invite .plan-tile { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; row-gap: 0; align-items: center; text-align: left; padding: 10px 12px; }
+  .invite .plan-icon { grid-row: span 2; }
+}
+/* too narrow for icon beside text: stack them so words are never split */
+@container (max-width: 200px) { .invite .plan-tile { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 10px 6px; } }
+
+/* countdown, families and RSVP controls in narrow cards */
+.invite .countdown { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.invite .cd-unit { min-width: 0; }
+@container (max-width: 290px) { .invite .cd-unit .cd-num { font-size: 22px; } .invite .cd-unit .cd-label { font-size: 9px; letter-spacing: .02em; } }
+.invite .families, .invite .rsvp { container-type: inline-size; }
+.invite .families-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.invite .families-grid.cols-1 { grid-template-columns: minmax(0, 1fr); }
+@container (max-width: 270px) {
+  .invite .families-grid { grid-template-columns: minmax(0, 1fr); }
+  .invite .seg { grid-template-columns: minmax(0, 1fr); border-radius: 16px; }
+  .invite .row-label { flex-wrap: wrap; justify-content: center; text-align: center; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .invite .opener .opener-hint { animation: none; } }
+
+/* ---------- very narrow screens (about 280px and below) ---------- */
+.invite .card-inner { padding-left: min(26px, 7%); padding-right: min(26px, 7%); }
+.invite .card-wide .card-inner { padding-left: min(16px, 5%); padding-right: min(16px, 5%); }
+.invite .hero > * { max-width: 100%; min-width: 0; box-sizing: border-box; }
+.invite.invite .pill-date { white-space: normal; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 6px; text-align: center; height: auto; }
+.invite .cal-menu { box-sizing: border-box; max-width: 100%; }
+.invite .opener .fade-card { max-width: calc(100cqw - 32px); box-sizing: border-box; overflow-wrap: anywhere; }
+.invite .opener .fade-card > * { max-width: 100%; }
+/* neither block holds anything position:fixed, so both can be measured as containers */
+.invite .card-hero .card-inner, .invite .card-countdown .card-inner { container-type: inline-size; }
+@container (max-width: 250px) {
+  .invite.invite .hero .names { font-size: min(36px, 15cqw); max-width: 100%; }
+  .invite.invite .hero .names .name { font-size: 1em; max-width: 100%; }
+  .invite.invite .hero .hero-date { gap: 6px; max-width: 100%; flex-wrap: wrap; justify-content: center; }
+  .invite.invite .hero .hero-date > * { min-width: 0; letter-spacing: .04em; }
+  .invite.invite .hero .hd-day { font-size: 34px; }
+  .invite.invite .countdown { gap: 5px; }
+  .invite.invite .countdown .cd-num { font-size: min(22px, 10cqw); }
+  .invite.invite .countdown .cd-label { font-size: 9px; letter-spacing: 0; }
+}
+@container (max-width: 190px) {
+  .invite.invite .countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .invite.invite .countdown .cd-num { font-size: 24px; }
+}
+.invite .other-venue { flex-wrap: wrap; }
+.invite .other-venue > div { min-width: 0; flex: 1 1 170px; }
+.invite .h-section, .invite .names { max-width: 100%; }
+/* names and headings never break inside a word: src/invite/autofit.ts shrinks them instead (more specific than template rules) */
+.invite.invite .hero .names, .invite.invite .hero .names .name, .invite.invite .closing .names-sm { overflow-wrap: normal; word-break: normal; text-wrap: balance; }
+.typed-word { display: inline-block; white-space: nowrap; }
+[data-fit-break] .typed-word { display: inline; white-space: normal; }
+.invite.invite .hero .hero-date > * { overflow-wrap: normal; min-width: min-content; }
+@container (max-width: 230px) { .envelope, .book { zoom: .64; } }
+@container (max-width: 300px) { .invite.invite .countdown .cd-num { font-size: min(24px, 9cqw); } }
+.invite.invite .h-section::after, .invite.invite .h-section::before { max-width: 100%; }
+.invite.tpl-minimal-mono .story li { grid-template-columns: min(76px, 30%) minmax(0, 1fr); }
+@container (max-width: 230px) { .invite.invite .countdown { gap: 3px; } .invite.invite .countdown .cd-unit .cd-label { font-size: 9px; letter-spacing: 0; text-transform: none; } .invite.invite .hero .names .and { font-size: min(22px, 12cqw); } }
+.invite .venue > *, .invite .closing > * { max-width: 100%; min-width: 0; overflow-wrap: break-word; }
+
+/* ---------- RSVP: visible field labels, one checkbox row per function ---------- */
+.invite .rsvp-field { display: flex; flex-direction: column; align-items: stretch; gap: 5px; text-align: left; font-size: 14px; line-height: 1.35; color: inherit; }
+.invite .checks { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 4px; text-align: left; }
+.invite .checks label { display: flex; flex-direction: row; align-items: center; gap: 10px; width: 100%; min-width: 0; min-height: 34px; font-size: inherit; color: inherit; cursor: pointer; }
+.invite .checks input[type="checkbox"] { flex: 0 0 18px; width: 18px; height: 18px; margin: 0; accent-color: var(--c-primary); }
+.invite .checks label span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+/* ---------- Function cards: a lone card fills the width; colour theme stacks when narrow ---------- */
+.invite.invite .events > .event:only-child { flex: 1 1 100%; min-width: 0; margin-inline: auto; }
+.invite .event { container-type: inline-size; }
+.invite .event .dresscode { max-width: 100%; box-sizing: border-box; }
+@container (max-width: 270px) {
+  .invite .event .dresscode { flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 16px; text-align: center; }
+  .invite .event .dresscode > span:not(.swatches) { display: contents; }
+  .invite .event .dresscode .eyebrow { order: -1; letter-spacing: .14em; }
+  .invite .event .dresscode br { display: none; }
+}
+
+/* keep the book cover heading inside its printed border */
+.invite .book-cover-eyebrow { max-width: calc(100% - 68px); margin-inline: auto; text-align: center; letter-spacing: .22em; }
+
+/* narrow invitations (small previews and phones): long function names wrap, carousel cards use the width */
+.invite .card-events .card-inner { container-type: inline-size; }
+.invite.invite .event .h-item { max-width: 100%; overflow-wrap: anywhere; }
+.invite .event .dresscode .eyebrow { max-width: 100%; white-space: normal; }
+@container (max-width: 260px) {
+  .invite.invite .event .h-item { font-size: min(22px, 11cqw); letter-spacing: 0; }
+  .invite.invite .event .dresscode .eyebrow { letter-spacing: .06em; font-size: 10px; }
+}
+@container (max-width: 210px) {
+  .invite.invite .rsvp .rsvp-form .field { padding-left: 8px; padding-right: 8px; letter-spacing: 0; }
+  .invite.invite .rsvp .rsvp-form .field::placeholder { font-size: 13px; letter-spacing: 0; }
+}
+
+/* music control: clear of the home indicator, with room left under the last section */
+.invite .music-btn { bottom: calc(16px + env(safe-area-inset-bottom)); }
+.invite .music-btn:focus-visible { outline: 3px solid var(--c-primary); outline-offset: 3px; }
+.invite.has-music { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+
+/* ---------- opening screen: instruction and the guest's own name ---------- */
+.opener-foot { position: relative; z-index: 5; flex: none; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.invite .opener-curtain .opener-foot { position: absolute; left: 0; right: 0; bottom: 5cqh; }
+.invite .opener-curtain.has-guest .curtain { padding-bottom: 26cqh; }
+/* a nameplate in the template's own card colours: readable over curtains, seams, petals and photos */
+.invite.invite .opener .opener-guest {
+  position: static; display: block; width: min(320px, 100cqw - 32px); box-sizing: border-box; margin: 0; padding: 11px 16px 13px; text-align: center; text-shadow: none;
+  color: var(--c-text); background: var(--c-surface); border: 1px solid color-mix(in srgb, var(--c-accent) 60%, transparent); border-radius: 18px; box-shadow: 0 10px 28px rgba(0, 0, 0, .18);
+}
+.invite .og-intro { display: block; font: italic 400 15px/1.3 var(--f-body); letter-spacing: .03em; animation: og-in .5s ease .15s both; }
+.invite .og-name { display: block; margin-top: 2px; font: 600 clamp(29px, 11cqw, 44px)/1.15 var(--f-heading); color: var(--c-primary); animation: og-in .6s ease .35s both; }
+.invite.invite .opener.has-guest .opener-hint { font-size: 16px; }
+/* the instruction always sits on a card-coloured pill, so it takes the card's heading colour */
+.invite.invite .opener .opener-hint { color: var(--c-primary); }
+@container (max-height: 640px) {
+  .opener-foot { gap: 8px; }
+  .invite.invite .opener .opener-guest { padding: 8px 14px 9px; }
+  .invite .og-name { font-size: clamp(28px, 9cqw, 36px); }
+  .opener.has-guest :where(.envelope, .book, .giftbox, .scroll) { zoom: .8; }
+  .opener.has-guest .doors { height: 60cqh; }
+}
+@keyframes og-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .invite .og-intro, .invite .og-name { animation: none; } }
+
+/* a name is never broken inside a word, wherever a template draws it; src/invite/autofit.ts sizes it to fit */
+.invite.invite .hero .names .name, .invite.invite .og-name, .invite.invite [class*="open-name"] { min-width: 0; max-width: 100%; word-break: normal; overflow-wrap: normal; hyphens: none; }
+.invite .opener :where(.curtain-center, .fade-card) { box-sizing: border-box; max-width: calc(100cqw - 32px); }
+.invite .opener [class*="open-name"] { display: block; text-align: center; }
+/* template art with a fixed pixel width must not push its card, and the name in it, off a narrow screen */
+.invite.invite .opener :where(.curtain-center, .fade-card) > * { max-width: 100%; }
+@container (max-width: 290px) { .invite .opener .curtain-center { padding-left: 16px; padding-right: 16px; } }
+
+/* ---------- functions: whole cards only ---------- */
+.invite.invite .events:not(.events-list) { margin: 0; padding: 4px 8px 14px; gap: 24px; scroll-padding-inline: 8px; align-items: flex-start; }
+.invite.invite .events:not(.events-list) > .event { flex: 0 0 100%; min-width: 0; box-sizing: border-box; }
+@container (min-width: 520px) { .invite.invite .events:not(.events-list) > .event:not(:only-child) { flex-basis: calc(50% - 12px); } }
+.swipe-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 6px; }
+.swipe-nav .swipe-dots { margin: 0; flex-wrap: wrap; }
+.swipe-arrow { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--c-accent) 60%, transparent); background: var(--c-surface); color: var(--c-primary); font: 20px/1 var(--f-body); cursor: pointer; }
+.swipe-arrow:disabled { opacity: .35; cursor: default; }
+
+/* ---------- dates and times are never broken apart ---------- */
+.invite .dt-date, .invite .dt-time, .invite .event-day, .invite .event-date .tiny, .invite .hd-weekday, .invite .hd-month { white-space: nowrap; }
+.invite .pill-date .dt-time::before { content: "· "; }
+.invite .pill-date.is-stacked .dt-time::before { content: none; }
+.invite .pill-date.is-stacked .dt-time { flex-basis: 100%; }
+.invite .card-head .eyebrow .keep { white-space: nowrap; }

@@ -27,7 +27,7 @@
 .tpl-balloon-pop .eyebrow { font-weight: 600; letter-spacing: .16em; font-size: 13px; }
 .tpl-balloon-pop .hero-eyebrow { background: var(--c-petal); color: var(--c-text); padding: 5px 16px 4px; border-radius: 999px; border: 2px solid var(--c-text); transform: rotate(-3deg); }
 .tpl-balloon-pop .names { font-weight: 700; font-size: 62px; line-height: 1; margin: 8px 0 4px; transform: rotate(-3deg); letter-spacing: .01em;
-  text-shadow: 3px 3px 0 var(--c-petal), 6px 6px 0 var(--c-text); animation: bpWobble 3.6s ease-in-out infinite; overflow-wrap: anywhere; }
+  text-shadow: 3px 3px 0 var(--c-petal), 6px 6px 0 var(--c-text); animation: bpWobble 3.6s ease-in-out infinite; }
 .tpl-balloon-pop .tagline { font-size: 30px; color: var(--c-accent); margin-top: 6px; }
 .tpl-balloon-pop .subtitle { font-style: normal; font-weight: 500; opacity: 1; }
 .tpl-balloon-pop .h-section { font-weight: 700; font-size: 32px; }

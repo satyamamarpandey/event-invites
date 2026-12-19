@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { signIn, signOut, useMe } from "@/lib/api";
 import { OCCASIONS } from "@shared/model";
 import { BrandMark } from "@/components/site/icons";
+import SuggestOccasionModal from "@/components/site/SuggestOccasionModal";
 
 export function SiteHeader() {
   const { me } = useMe();
@@ -21,6 +22,7 @@ export function SiteHeader() {
       <Link to="/" className="brand" aria-label="Event Invites home"><BrandMark /> <span>Event Invites</span></Link>
       <nav className="site-nav" aria-label="Main">
         <NavLink to="/templates" className="nav-link">Templates</NavLink>
+        <NavLink to="/custom-design" className="nav-link hide-sm">Custom Design</NavLink>
         <Link to="/#occasions" className="nav-link hide-sm">Occasions</Link>
         <Link to="/#features" className="nav-link hide-md">Features</Link>
         <Link to="/#pricing" className="nav-link hide-sm">Pricing</Link>
@@ -36,6 +38,10 @@ export function SiteHeader() {
       </nav>
       <div className="nav-sheet" hidden={!open}>
         <Link to="/templates">All templates</Link>
+        <Link to="/custom-design">Custom Design</Link>
+        {me?.user && <Link to="/dashboard">My invites</Link>}
+        {me?.user && <Link to="/my-designs">My Custom Designs</Link>}
+        {me?.user?.isAdmin && <Link to="/admin/custom-designs">Design requests</Link>}
         <Link to="/#occasions">Choose an occasion</Link>
         <Link to="/#features">Features</Link>
         <Link to="/#how">How it works</Link>
@@ -49,7 +55,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   const { me } = useMe();
-  const email = me?.supportEmail || "hello@example.com";
+  const email = me?.supportEmail || "contact@brandsap.com";
   return (
     <footer className="site-footer no-print">
       <div className="footer-inner">
@@ -68,6 +74,8 @@ export function SiteFooter() {
         <nav aria-label="Company">
           <h4>Event Invites</h4>
           <Link to="/templates">Templates</Link>
+          <Link to="/custom-design">Custom Design</Link>
+          {me?.user?.isAdmin && <Link to="/admin/custom-designs">Design requests</Link>}
           <Link to="/#pricing">Pricing</Link>
           <Link to="/legal/terms">Terms</Link>
           <Link to="/legal/privacy">Privacy</Link>
@@ -87,6 +95,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <SiteHeader />
       <main>{children}</main>
       <SiteFooter />
+      <SuggestOccasionModal />
     </>
   );
 }

@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { PRICES, type Currency } from "@shared/model";
 import { api } from "@/lib/api";
+import LivePanel from "./share/LivePanel";
+import SlugField from "./share/SlugField";
+import { inviteUrl, isLocalUrl } from "@shared/links";
 
 declare global {
   interface Window {
@@ -23,38 +26,42 @@ type Props = {
   inviteId: string;
   slug: string;
   paid: boolean;
-  appUrl: string;
+  siteUrl: string;
   defaultCurrency: Currency;
   couple: string;
+  photoHint: string;
+  /** What is being shared, e.g. "birthday invitation". */
+  shareNoun: string;
+  /** Details that still show the template's sample text. */
+  leftovers: string[];
   events: { id: string; name: string }[];
   onPaid: () => void;
   onSlugChange: (s: string) => Promise<string | null>;
 };
 
-export default function PublishPanel({ inviteId, slug, paid, appUrl, defaultCurrency, couple, events, onPaid, onSlugChange }: Props) {
+export default function PublishPanel({ inviteId, slug, paid, siteUrl, defaultCurrency, couple, photoHint, shareNoun, leftovers, events, onPaid, onSlugChange }: Props) {
   const [currency, setCurrency] = useState<Currency>(defaultCurrency);
-  const [busy, setBusy] = useState(false);
+  const [phase, setPhase] = useState<"idle" | "opening" | "confirming">("idle");
   const [err, setErr] = useState("");
-  const [slugDraft, setSlugDraft] = useState(slug);
-  const [slugMsg, setSlugMsg] = useState("");
-  const [guest, setGuest] = useState("");
-  const [copied, setCopied] = useState("");
-  const url = `${appUrl}/i/${slug}`;
-  const [only, setOnly] = useState<string[]>([]);
-  const guestParams = new URLSearchParams();
-  if (guest.trim()) guestParams.set("to", guest.trim());
-  if (only.length && only.length < events.length) guestParams.set("ev", only.join(","));
-  const guestUrl = guestParams.toString() ? `${url}?${guestParams.toString()}` : url;
+
+  // sharing is switched on only once a signed-out visitor can really open the invitation
+  const confirmLive = async () => {
+    setPhase("confirming");
+    for (let i = 0; i < 6; i++) {
+      const r = await fetch(`/api/public/${slug}?seen=1`, { credentials: "omit" }).then((x) => x.json()).catch(() => null);
+      if (r?.live) return onPaid();
+      await new Promise((done) => setTimeout(done, 2000));
+    }
+    setErr("Your payment is still being confirmed. Please refresh in a minute. You won't be charged twice.");
+    setPhase("idle");
+  };
 
   const pay = async () => {
     setErr("");
-    setBusy(true);
+    setPhase("opening");
     try {
       const o = await api<{ alreadyPaid?: boolean; keyId: string; orderId: string; amount: number; currency: string; prefill: Record<string, string> }>("/api/checkout", { method: "POST", json: { inviteId, currency } });
-      if (o.alreadyPaid) {
-        onPaid();
-        return;
-      }
+      if (o.alreadyPaid) return void (await confirmLive());
       await loadCheckout();
       const rzp = new window.Razorpay!({
         key: o.keyId,
@@ -66,11 +73,17 @@ export default function PublishPanel({ inviteId, slug, paid, appUrl, defaultCurr
         prefill: o.prefill,
         theme: { color: "#6e1a26" },
         handler: async (r: Record<string, string>) => {
-          const v = await fetch("/api/checkout/verify", { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(r) });
-          if (v.ok) onPaid();
-          else setErr("Payment received but verification failed. It will be confirmed automatically in a minute; refresh to check.");
+          setPhase("confirming");
+          const v = await fetch("/api/checkout/verify", { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(r) }).catch(() => null);
+          if (!v?.ok) setErr("Payment received. We are still confirming it.");
+          await confirmLive();
         },
-        modal: { ondismiss: () => setBusy(false) },
+        modal: {
+          ondismiss: () => {
+            setPhase((p) => (p === "confirming" ? p : "idle"));
+            setErr((e) => e || "Payment was cancelled. Your invitation is saved as a draft.");
+          },
+        },
       });
       rzp.on("payment.failed", (r: unknown) => {
         const d = (r as { error?: { description?: string } })?.error?.description;
@@ -79,43 +92,24 @@ export default function PublishPanel({ inviteId, slug, paid, appUrl, defaultCurr
       rzp.open();
     } catch (e) {
       setErr((e as Error).message);
-    } finally {
-      setBusy(false);
+      setPhase("idle");
     }
   };
 
-  const copy = async (text: string, what: string) => {
-    await navigator.clipboard.writeText(text).catch(() => {});
-    setCopied(what);
-    setTimeout(() => setCopied(""), 1800);
-  };
-
-  const saveSlug = async () => {
-    setSlugMsg("");
-    const e = await onSlugChange(slugDraft.trim().toLowerCase());
-    setSlugMsg(e || "Saved ✓");
-  };
-
-  const shareText = `You're invited! ${couple} 💌\n${guestUrl}`;
-
   return (
     <div className="ed-fields">
-      <label>
-        Your link
-        <div className="share-url">
-          <span className="hint" style={{ alignSelf: "center", whiteSpace: "nowrap" }}>/i/</span>
-          <input type="text" value={slugDraft} onChange={(e) => setSlugDraft(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"))} />
-          <button className="btn btn-sm btn-ghost" onClick={saveSlug} disabled={slugDraft === slug}>Save</button>
-        </div>
-      </label>
-      {slugMsg && <p className="hint">{slugMsg}</p>}
-
       {!paid ? (
-        <div className="publish-box">
-          <strong>Publish your invitation</strong>
-          <p className="hint">
-            Designing is free. Publish once to switch on your link, RSVPs, wishes and the photo album. You can keep editing after publishing.
-          </p>
+        <>
+          <p className="share-title">Your invitation link <span className="status status-draft">DRAFT</span></p>
+          <SlugField inviteId={inviteId} slug={slug} siteUrl={siteUrl} published={false} onChange={onSlugChange} />
+          <p className="hint">🔒 Your invitation link will become active once you complete payment and publish your invitation.</p>
+          <a className="btn btn-sm btn-ghost" href={`/i/${slug}`} target="_blank" rel="noreferrer">Preview privately</a>
+          <div className="publish-box">
+            <strong>Publish your invitation</strong>
+            <p className="hint">
+              Designing is free. Publish once to switch on your link, RSVPs, wishes and the photo album. You can keep editing after publishing.
+            </p>
+            {isLocalUrl(siteUrl) && <p className="local-note">{inviteUrl(siteUrl, slug)} is a local preview that cannot be shared. Use Razorpay test keys only here.</p>}
           <div className="currency-toggle" style={{ alignSelf: "flex-start", marginBottom: 0 }}>
             {(Object.keys(PRICES) as Currency[]).map((c) => (
               <a key={c} href="#" className={currency === c ? "on" : ""} onClick={(e) => { e.preventDefault(); setCurrency(c); }}>
@@ -124,51 +118,23 @@ export default function PublishPanel({ inviteId, slug, paid, appUrl, defaultCurr
             ))}
           </div>
           <p className="hint">{PRICES[currency].label}</p>
-          <button className="btn" onClick={pay} disabled={busy}>
-            {busy ? "Opening payment…" : `Pay ${PRICES[currency].display} & publish`}
+          <button className="btn" onClick={pay} disabled={phase !== "idle"}>
+            {phase === "opening" ? "Opening payment…" : phase === "confirming" ? "Confirming your payment…" : `Pay ${PRICES[currency].display} & publish`}
           </button>
-          {err && <p className="hint" style={{ color: "#a12" }}>{err}</p>}
-        </div>
+          {err && <p className="hint" role="alert" style={{ color: "#a12" }}>{err}</p>}
+          </div>
+        </>
       ) : (
-        <div className="publish-box" style={{ background: "#eef6ec", borderColor: "#cfe3c9" }}>
-          <strong>✓ Your invitation is live</strong>
-          <div className="share-url">
-            <input type="text" readOnly value={url} onFocus={(e) => e.target.select()} />
-            <button className="btn btn-sm" onClick={() => copy(url, "link")}>{copied === "link" ? "Copied" : "Copy"}</button>
-          </div>
-          <div className="inv-actions">
-            <a className="btn btn-sm btn-gold" href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noreferrer">Share on WhatsApp</a>
-            <a className="btn btn-sm btn-ghost" href={`mailto:?subject=${encodeURIComponent(`You're invited · ${couple}`)}&body=${encodeURIComponent(shareText)}`}>Email</a>
-            <a className="btn btn-sm btn-ghost" href={url} target="_blank" rel="noreferrer">Open</a>
-          </div>
-        </div>
+        <>
+          <LivePanel inviteId={inviteId} slug={slug} siteUrl={siteUrl} events={events} message={`We would love to celebrate with you. Open your ${shareNoun} and join us for the celebration.`} />
+          <SlugField inviteId={inviteId} slug={slug} siteUrl={siteUrl} published onChange={onSlugChange} />
+        </>
       )}
 
-      <div className="ed-sub">
-        <div className="ed-sub-head">Personal link for a guest</div>
-        <p className="hint">Adds &ldquo;Dear …&rdquo; on the opening screen. Make one per family and send it to them directly.</p>
-        <input type="text" placeholder="e.g. Sharma family" value={guest} onChange={(e) => setGuest(e.target.value)} />
-        {events.length > 1 && (
-          <>
-            <p className="hint">Show only these functions (leave all unticked to show everything):</p>
-            <div className="checks" style={{ display: "flex", flexWrap: "wrap", gap: "6px 14px", fontSize: 14 }}>
-              {events.map((e) => (
-                <label key={e.id} className="check">
-                  <input type="checkbox" checked={only.includes(e.id)} onChange={(ev) => setOnly((o) => (ev.target.checked ? [...o, e.id] : o.filter((x) => x !== e.id)))} />
-                  {e.name || "Untitled"}
-                </label>
-              ))}
-            </div>
-          </>
-        )}
-        {(guest.trim() || only.length > 0) && (
-          <div className="inv-actions">
-            <button className="btn btn-sm btn-ghost" onClick={() => copy(guestUrl, "guest")}>{copied === "guest" ? "Copied" : "Copy link"}</button>
-            <a className="btn btn-sm btn-ghost" href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noreferrer">WhatsApp</a>
-          </div>
-        )}
-      </div>
-      <p className="hint">The link preview on WhatsApp, iMessage and social apps uses your first pre-wedding photo. Apps cache previews, so set your photos before sharing.</p>
+      {leftovers.length > 0 && (
+        <p className="hint" role="status"><strong>Check before sharing:</strong> these still show sample text: {leftovers.join(", ")}.</p>
+      )}
+      <p className="hint">The link preview on WhatsApp, iMessage and social apps uses your first {photoHint}. Apps cache previews, so set your photos before sharing.</p>
     </div>
   );
 }

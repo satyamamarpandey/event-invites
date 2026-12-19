@@ -1,4 +1,5 @@
 import type { TemplateDef } from "../types";
+import DecorBand from "@/invite/DecorBand";
 import "./godh-bharai.css";
 
 /* Godh Bharai: a traditional Indian baby shower. A swinging jhula, mango-leaf toran, lotus and tiny footprints. */
@@ -99,9 +100,9 @@ const template: TemplateDef = {
     if (slot === "page") return <div className="gb-page" />;
     if (slot === "hero") return <Jhula className="gb-jhula-hero" />;
     if (slot === "card") {
-      if (section === "hero") return <Toran />;
-      if (section === "blessing") return (<><Toran /><Lotus className="gb-lotus-b" /></>);
-      return index % 2 ? <Toran /> : <Lotus className="gb-lotus-b gb-lotus-sm" />;
+      if (section === "hero") return <DecorBand><Toran /></DecorBand>;
+      if (section === "blessing") return (<><DecorBand><Toran /></DecorBand><Lotus className="gb-lotus-b" /></>);
+      return index % 2 ? <DecorBand><Toran /></DecorBand> : <Lotus className="gb-lotus-b gb-lotus-sm" />;
     }
     if (slot === "divider") return <Feet />;
     if (slot === "opener") return <Jhula className="gb-jhula-open" />;

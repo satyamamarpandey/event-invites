@@ -22,7 +22,8 @@ export default {
   fetch(req: Request, env: Env, ctx: ExecutionContext) {
     const e = { ...env, ASSETS };
     const path = new URL(req.url).pathname;
-    if (/^\/(api|i|media)\//.test(path)) return app.fetch(req, e, ctx);
+    const dynamic = /^\/(api|i|media|templates|demo|legal)(\/|$)/.test(path) || /^\/(custom-design|contact|robots\.txt|sitemap\.xml|llms?(-full)?\.txt|humans\.txt|\.well-known\/security\.txt)?$/.test(path);
+    if (dynamic) return app.fetch(req, e, ctx);
     return serve(path === "/" ? "/index.html" : path);
   },
 };

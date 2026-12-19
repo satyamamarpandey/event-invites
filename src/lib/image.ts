@@ -28,6 +28,26 @@ export async function makeShareImage(src: string): Promise<Blob> {
   return new Promise((r, j) => canvas.toBlob((b) => (b ? r(b) : j(new Error("preview failed"))), "image/jpeg", 0.45));
 }
 
+/** Like uploadBlob, reporting how much has been sent. */
+export function uploadWithProgress(url: string, blob: Blob, filename: string, onProgress: (percent: number) => void): Promise<{ id: string; url: string }> {
+  return new Promise((resolve, reject) => {
+    const fd = new FormData();
+    fd.append("file", blob, filename);
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", url);
+    xhr.withCredentials = true;
+    xhr.upload.onprogress = (e) => e.lengthComputable && onProgress(Math.round((e.loaded / e.total) * 100));
+    xhr.onerror = () => reject(new Error("Network problem. Please try again."));
+    xhr.onload = () => {
+      let j: { id?: string; url?: string; error?: string; code?: string } = {};
+      try { j = JSON.parse(xhr.responseText); } catch { /* reported below */ }
+      if (xhr.status < 300 && j.url) resolve({ id: j.id ?? "", url: j.url });
+      else reject(Object.assign(new Error(j.error || "Upload failed. Please try again."), { code: j.code }));
+    };
+    xhr.send(fd);
+  });
+}
+
 export async function uploadBlob(url: string, blob: Blob, filename: string, extra: Record<string, string> = {}) {
   const fd = new FormData();
   fd.append("file", blob, filename);
@@ -41,4 +61,24 @@ export async function uploadBlob(url: string, blob: Blob, filename: string, extr
 export async function uploadPhoto(url: string, file: File, extra: Record<string, string> = {}) {
   if (!file.type.startsWith("image/")) throw new Error("Please choose an image");
   return uploadBlob(url, await compressImage(file), "photo.jpg", extra);
+}
+
+export const WELCOME_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
+/** A photo becomes a light JPEG; a logo keeps its transparent background and is only made smaller when it is huge. */
+export async function prepareWelcomeImage(file: File, logo: boolean): Promise<{ blob: Blob; name: string }> {
+  if (!WELCOME_IMAGE_TYPES.includes(file.type)) throw new Error("Please choose a PNG, JPG or WebP image.");
+  if (file.size > 10 * 1024 * 1024) throw new Error("That image is larger than 10 MB. Please choose a smaller one.");
+  const bitmap = await createImageBitmap(file).catch(() => null);
+  if (!bitmap) throw new Error("We couldn't read that image. It may be damaged.");
+  if (!logo) return { blob: await compressImage(file, 1400, 0.86), name: "welcome-photo.jpg" };
+  const scale = Math.min(1, 1000 / Math.max(bitmap.width, bitmap.height));
+  if (scale === 1 && file.size < 1.5 * 1024 * 1024) return { blob: file, name: file.name || "welcome-logo.png" };
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/png"));
+  if (!blob) throw new Error("We couldn't process that logo.");
+  return { blob, name: "welcome-logo.png" };
 }

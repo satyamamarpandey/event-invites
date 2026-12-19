@@ -5,6 +5,7 @@ import Layout from "@/components/Layout";
 import { api, signIn, useMe } from "@/lib/api";
 import { displayTitle, type InviteData } from "@shared/model";
 import { formatDate } from "@/lib/datetime";
+import GuestActivity from "@/components/GuestActivity";
 
 type R = { id: string; name: string; contact: string | null; attending: boolean; guests: number; events: string[]; dietary: string | null; answer: string | null; note: string | null; created_at: number };
 type W = { id: string; name: string; message: string; hidden: boolean; created_at: number };
@@ -15,7 +16,7 @@ export default function Responses() {
   const { id } = useParams();
   const { me } = useMe();
   const [d, setD] = useState<Resp | null>(null);
-  const [tab, setTab] = useState<"rsvp" | "wishes" | "photos">("rsvp");
+  const [tab, setTab] = useState<"guests" | "rsvp" | "wishes" | "photos">("guests");
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<"all" | "yes" | "no">("all");
   const [zipping, setZipping] = useState("");
@@ -89,24 +90,27 @@ export default function Responses() {
           <div className="stat"><b>{headcount}</b>Guests attending</div>
           <div className="stat"><b>{yes.length}</b>Accepted</div>
           <div className="stat"><b>{rsvps.length - yes.length}</b>Declined</div>
-          <div className="stat no-print"><b>{d.views}</b>Invite views</div>
+          <div className="stat no-print"><b>{d.views}</b>Page views (not unique guests)</div>
         </div>
         {perEvent.length > 0 && <p className="muted">Per event: {perEvent.map(([e, n]) => `${e}: ${n}`).join(" · ")}</p>}
         <div className="tabs no-print">
+          <button className={tab === "guests" ? "on" : ""} onClick={() => setTab("guests")}>Guest activity</button>
           <button className={tab === "rsvp" ? "on" : ""} onClick={() => setTab("rsvp")}>RSVPs ({rsvps.length})</button>
           <button className={tab === "wishes" ? "on" : ""} onClick={() => setTab("wishes")}>Wishes ({d.wishes.length})</button>
           <button className={tab === "photos" ? "on" : ""} onClick={() => setTab("photos")}>Album ({album.length})</button>
         </div>
 
+        {tab === "guests" && <GuestActivity inviteId={d.invite.id} locale={d.invite.data.locale} published={d.invite.paid} />}
+
         {tab === "rsvp" && (
           <>
             <div className="inv-actions no-print" style={{ marginBottom: 12 }}>
               <input className="search" placeholder="Search name, contact, note" value={q} onChange={(e) => setQ(e.target.value)} />
-              <select className="search" style={{ minWidth: 0 }} value={filter} onChange={(e) => setFilter(e.target.value as typeof filter)}>
+              <select className="search" aria-label="Filter replies" style={{ minWidth: 0 }} value={filter} onChange={(e) => setFilter(e.target.value as typeof filter)}>
                 <option value="all">Everyone</option><option value="yes">Attending</option><option value="no">Declined</option>
               </select>
             </div>
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0} role="region" aria-label="Guest list">
               <table className="data">
                 <thead><tr><th>#</th><th>Name</th><th>Contact</th><th>Reply</th><th>Guests</th><th>Events</th><th>Dietary</th><th>Answer / note</th><th className="no-print"></th></tr></thead>
                 <tbody>
@@ -131,7 +135,7 @@ export default function Responses() {
         )}
 
         {tab === "wishes" && (
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Guest list">
             <table className="data"><tbody>
               {d.wishes.map((w) => (
                 <tr key={w.id} style={{ opacity: w.hidden ? 0.5 : 1 }}>

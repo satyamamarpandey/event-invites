@@ -15,10 +15,12 @@ export async function api<T = unknown>(path: string, init: RequestInit & { json?
 }
 
 export type Me = {
-  user: { id: string; email: string; name: string | null; image: string | null; driveConnected: boolean } | null;
+  user: { id: string; email: string; name: string | null; image: string | null; driveConnected: boolean; isAdmin?: boolean } | null;
   country: string | null;
   currency: Currency;
   appName: string;
+  /** The website's public address, used for invitation links. */
+  siteUrl?: string;
   supportEmail: string;
   razorpay: boolean;
 };
@@ -26,7 +28,7 @@ export type Me = {
 let meCache: Me | null = null;
 let mePromise: Promise<Me> | null = null;
 const listeners = new Set<() => void>();
-const FALLBACK: Me = { user: null, country: null, currency: Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Calcutta" || Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Kolkata" ? "INR" : "USD", appName: "Event Invites", supportEmail: "hello@example.com", razorpay: false };
+const FALLBACK: Me = { user: null, country: null, currency: Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Calcutta" || Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Kolkata" ? "INR" : "USD", appName: "Event Invites", supportEmail: "contact@brandsap.com", razorpay: false };
 
 export function refreshMe() {
   mePromise = api<Me>("/api/me").catch(() => FALLBACK).then((m) => {
@@ -47,7 +49,8 @@ export function useMe(): { me: Me | null; loading: boolean } {
 }
 
 export function signIn(next = location.pathname + location.search, drive = false) {
-  location.href = `/api/auth/google?next=${encodeURIComponent(next)}${drive ? "&drive=1" : ""}`;
+  const to = encodeURIComponent(next);
+  location.href = `/api/auth/google?next=${to}${drive ? "&drive=1" : ""}`;
 }
 
 export async function signOut() {

@@ -7,6 +7,9 @@ import { encrypt } from "./crypto";
 import { endSession, getUid, startSession } from "./session";
 import { accessToken, authUrl, createFolder, deleteFile, downloadFile, DriveNotConnected, exchangeCode, folderUrl, uploadFile } from "./google";
 import { createOrder, razorpayReady, verifyPayment, verifyWebhook } from "./razorpay";
+import { isAdminEmail, registerCustom } from "./custom";
+import { MAX_AUDIO_BYTES, parseRange, sniffAudio } from "../shared/audio";
+import { registerSeo } from "./seo";
 import {
   createInviteData,
   currencyForCountry,
@@ -21,6 +24,12 @@ import {
 } from "../shared/model";
 
 type C = Context<{ Bindings: Env }>;
+import { inviteUrl } from "../shared/links";
+import { keepAddress, linkRoutes, resolveAddress, slugClash, uniqueSlug } from "./links";
+import { guestRoutes, replyIdFor, sha256Hex, upsertGuest } from "./guests";
+import { isSessionKey } from "../shared/guests";
+import { cleanGuestName } from "../shared/fields";
+
 const app = new Hono<{ Bindings: Env }>();
 
 type UserRow = { id: string; email: string; name: string | null; image: string | null; drive_refresh_enc: string | null; drive_connected_at: number | null };
@@ -30,7 +39,6 @@ type InviteRow = {
 };
 type Folders = { root: string; photos: string; album: string; music: string; preview: string };
 
-const RESERVED = new Set(["admin", "api", "new", "edit", "dashboard", "templates", "demo", "signin", "pricing", "media", "i"]);
 const isLocal = (env: Env) => /localhost|127\.0\.0\.1/.test(env.APP_URL);
 const json = (c: C, body: unknown, status = 200) => c.json(body as object, status as 200);
 const err = (c: C, message: string, status = 400) => c.json({ error: message }, status as 400);
@@ -67,10 +75,12 @@ function limited(c: C, bucket: string, limit: number, windowMs = 10 * 60_000) {
   return arr.length > limit;
 }
 
+app.route("/", linkRoutes);
+app.route("/", guestRoutes);
+
 /* ---------------- DB helpers ---------------- */
 
 const getUser = (env: Env, id: string) => env.DB.prepare("SELECT * FROM users WHERE id = ?").bind(id).first<UserRow>();
-const getInviteBySlug = (env: Env, slug: string) => env.DB.prepare("SELECT * FROM invites WHERE slug = ?").bind(slug).first<InviteRow>();
 
 async function ownedInvite(c: C) {
   const uid = await getUid(c);
@@ -83,16 +93,6 @@ async function ownedInvite(c: C) {
 function parseData(inv: InviteRow): InviteData {
   const raw = JSON.parse(inv.data);
   return normalizeInviteData(raw, createInviteData(getOccasion(raw?.occasion || inv.occasion).id, raw));
-}
-
-async function uniqueSlug(env: Env, base: string, excludeId?: string) {
-  const root = slugify(base) || "our-celebration";
-  for (let i = 0; i < 8; i++) {
-    const candidate = i === 0 && !RESERVED.has(root) ? root : `${root}-${crypto.randomUUID().slice(0, 4)}`;
-    const hit = await env.DB.prepare("SELECT id FROM invites WHERE slug = ?").bind(candidate).first<{ id: string }>();
-    if (!hit || hit.id === excludeId) return candidate;
-  }
-  return `${root}-${newId().slice(0, 8)}`;
 }
 
 function publicInvite(inv: InviteRow, data: InviteData) {
@@ -114,20 +114,27 @@ app.get("/api/auth/google", async (c) => {
   return c.redirect(authUrl(c.env, state, withDrive, hint));
 });
 
+/** Find the account for a verified email, creating it on first sign-in, and refresh its name and picture. */
+async function upsertUser(env: Env, email: string, name: string | null, image: string | null): Promise<UserRow> {
+  const found = await env.DB.prepare("SELECT * FROM users WHERE lower(email) = lower(?)").bind(email).first<UserRow>();
+  if (found) {
+    await env.DB.prepare("UPDATE users SET name = coalesce(?, name), image = coalesce(?, image) WHERE id = ?").bind(name, image, found.id).run();
+    return found;
+  }
+  const id = newId();
+  await env.DB.prepare("INSERT INTO users (id, email, name, image, created_at) VALUES (?, ?, ?, ?, ?)").bind(id, email, name, image, now()).run();
+  return (await getUser(env, id))!;
+}
+
 app.get("/api/auth/google/callback", async (c) => {
   const saved = JSON.parse(getCookie(c, "oauth_state") || "{}") as { state?: string; next?: string };
   deleteCookie(c, "oauth_state", { path: "/" });
   if (c.req.query("error")) return c.redirect(`${saved.next || "/"}${(saved.next || "/").includes("?") ? "&" : "?"}auth_error=${encodeURIComponent(c.req.query("error")!)}`);
   if (!saved.state || saved.state !== c.req.query("state")) return c.text("Sign-in expired, please try again.", 400);
   const g = await exchangeCode(c.env, c.req.query("code") || "");
-  let user = await c.env.DB.prepare("SELECT * FROM users WHERE email = ?").bind(g.email).first<UserRow>();
-  if (!user) {
-    const id = newId();
-    await c.env.DB.prepare("INSERT INTO users (id, email, name, image, created_at) VALUES (?, ?, ?, ?, ?)").bind(id, g.email, g.name, g.picture, now()).run();
-    user = (await getUser(c.env, id))!;
-  } else {
-    await c.env.DB.prepare("UPDATE users SET name = ?, image = ? WHERE id = ?").bind(g.name, g.picture, user.id).run();
-  }
+  // someone already signed in is connecting Drive: it goes on their account, whichever Google address they pick
+  const uid = await getUid(c);
+  const user = (uid && (await getUser(c.env, uid))) || (await upsertUser(c.env, g.email, g.name, g.picture));
   if (g.hasDrive && g.refreshToken) {
     await c.env.DB.prepare("UPDATE users SET drive_refresh_enc = ?, drive_connected_at = ? WHERE id = ?").bind(await encrypt(c.env.TOKEN_ENC_KEY, g.refreshToken), now(), user.id).run();
   }
@@ -142,11 +149,11 @@ app.post("/api/auth/logout", (c) => {
 
 app.get("/api/me", async (c) => {
   const country = (c.req.raw as { cf?: { country?: string } }).cf?.country || c.req.header("cf-ipcountry") || null;
-  const base = { country, currency: currencyForCountry(country), appName: c.env.APP_NAME, supportEmail: c.env.SUPPORT_EMAIL, razorpay: razorpayReady(c.env) };
+  const base = { country, currency: currencyForCountry(country), appName: c.env.APP_NAME, siteUrl: c.env.APP_URL, supportEmail: c.env.SUPPORT_EMAIL, razorpay: razorpayReady(c.env) };
   const uid = await getUid(c);
   const user = uid ? await getUser(c.env, uid) : null;
   if (!user) return json(c, { ...base, user: null });
-  return json(c, { ...base, user: { id: user.id, email: user.email, name: user.name, image: user.image, driveConnected: !!user.drive_refresh_enc } });
+  return json(c, { ...base, user: { id: user.id, email: user.email, name: user.name, image: user.image, driveConnected: !!user.drive_refresh_enc, isAdmin: isAdminEmail(c.env, user.email) } });
 });
 
 app.post("/api/drive/disconnect", async (c) => {
@@ -182,7 +189,7 @@ app.post("/api/invites", async (c) => {
   const base = createInviteData(getOccasion(body.data.occasion).id, body.data);
   const data = normalizeInviteData(body.data, base);
   const id = newId();
-  const slug = await uniqueSlug(c.env, suggestedSlug(data));
+  const slug = await uniqueSlug(c.env, slugify(suggestedSlug(data)));
   await c.env.DB.prepare("INSERT INTO invites (id, user_id, slug, occasion, template, data, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
     .bind(id, uid, slug, data.occasion, String(body.template).slice(0, 60), JSON.stringify(data), now(), now())
     .run();
@@ -193,7 +200,7 @@ app.get("/api/invites/:id", async (c) => {
   const o = await ownedInvite(c);
   if ("error" in o) return o.error;
   const folders = o.inv.drive_folders ? (JSON.parse(o.inv.drive_folders) as Folders) : null;
-  return json(c, { invite: publicInvite(o.inv, parseData(o.inv)), driveFolderUrl: folders ? folderUrl(folders.root) : null });
+  return json(c, { invite: { ...publicInvite(o.inv, parseData(o.inv)), updatedAt: o.inv.updated_at }, driveFolderUrl: folders ? folderUrl(folders.root) : null });
 });
 
 app.patch("/api/invites/:id", async (c) => {
@@ -201,7 +208,9 @@ app.patch("/api/invites/:id", async (c) => {
   if ("error" in o) return o.error;
   const raw = await c.req.text();
   if (raw.length > 400_000) return err(c, "Invite is too large", 413);
-  const body = JSON.parse(raw || "{}") as { data?: InviteData; template?: string; slug?: string };
+  const body = JSON.parse(raw || "{}") as { data?: InviteData; template?: string; slug?: string; version?: number };
+  // an editor left open in another tab or device must not overwrite newer changes
+  if (body.data && body.version !== undefined && body.version !== o.inv.updated_at) return c.json({ error: "This invitation was changed somewhere else. Reload to get the latest version.", code: "STALE" }, 409);
   const prev = parseData(o.inv);
   let slug = o.inv.slug;
   let template = o.inv.template;
@@ -210,8 +219,8 @@ app.patch("/api/invites/:id", async (c) => {
   if (body.template) template = String(body.template).slice(0, 60);
   if (body.slug !== undefined && body.slug !== o.inv.slug) {
     const s = String(body.slug).toLowerCase();
-    if (!/^[a-z0-9](?:[a-z0-9-]{1,58}[a-z0-9])$/.test(s) || RESERVED.has(s)) return err(c, "Links can use 3–60 lowercase letters, numbers and dashes");
-    if (await getInviteBySlug(c.env, s)) return err(c, "That link is already taken", 409);
+    const problem = await slugClash(c.env, s, o.inv.id);
+    if (problem) return err(c, problem, problem.includes("taken") ? 409 : 400);
     slug = s;
   }
   if (body.data) {
@@ -223,8 +232,12 @@ app.patch("/api/invites/:id", async (c) => {
     const autoNext = suggestedSlug(data);
     if (!o.inv.paid && slug === o.inv.slug && autoPrev !== autoNext && o.inv.slug.startsWith(autoPrev)) slug = await uniqueSlug(c.env, autoNext, o.inv.id);
   }
-  await c.env.DB.prepare("UPDATE invites SET data = ?, template = ?, slug = ?, updated_at = ? WHERE id = ?").bind(JSON.stringify(data), template, slug, now(), o.inv.id).run();
-  return json(c, { invite: { id: o.inv.id, slug, template } });
+  const version = Math.max(now(), o.inv.updated_at + 1);
+  const update = c.env.DB.prepare("UPDATE invites SET data = ?, template = ?, slug = ?, updated_at = ? WHERE id = ?").bind(JSON.stringify(data), template, slug, version, o.inv.id);
+  // a published address may already be with guests: it keeps working after a change
+  if (o.inv.paid && slug !== o.inv.slug) await c.env.DB.batch([keepAddress(c.env, o.inv.slug, o.inv.id), update]);
+  else await update.run();
+  return json(c, { invite: { id: o.inv.id, slug, template, updatedAt: version } });
 });
 
 app.delete("/api/invites/:id", async (c) => {
@@ -232,8 +245,12 @@ app.delete("/api/invites/:id", async (c) => {
   if ("error" in o) return o.error;
   // Photos stay in the owner's Google Drive folder; only our records are removed.
   await c.env.DB.batch([
+    // a shared address stays reserved, so it can never open somebody else's invitation
+    ...(o.inv.paid ? [keepAddress(c.env, o.inv.slug, o.inv.id)] : []),
+    c.env.DB.prepare("DELETE FROM invite_groups WHERE invite_id = ?").bind(o.inv.id),
     c.env.DB.prepare("DELETE FROM media WHERE invite_id = ?").bind(o.inv.id),
     c.env.DB.prepare("DELETE FROM rsvps WHERE invite_id = ?").bind(o.inv.id),
+    c.env.DB.prepare("DELETE FROM guests WHERE invite_id = ?").bind(o.inv.id),
     c.env.DB.prepare("DELETE FROM wishes WHERE invite_id = ?").bind(o.inv.id),
     c.env.DB.prepare("DELETE FROM payments WHERE invite_id = ?").bind(o.inv.id),
     c.env.DB.prepare("DELETE FROM invites WHERE id = ?").bind(o.inv.id),
@@ -244,7 +261,13 @@ app.delete("/api/invites/:id", async (c) => {
 /* ---------------- Google Drive media ---------------- */
 
 const IMAGE = ["image/jpeg", "image/png", "image/webp"];
-const AUDIO = ["audio/mpeg", "audio/mp4", "audio/x-m4a", "audio/aac"];
+/** What an image really is, from its first bytes. */
+function sniffImage(b: Uint8Array): string {
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "image/jpeg";
+  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return "image/png";
+  if (String.fromCharCode(...b.slice(0, 4)) === "RIFF" && String.fromCharCode(...b.slice(8, 12)) === "WEBP") return "image/webp";
+  return "";
+}
 
 async function ensureFolders(env: Env, inv: InviteRow, token: string): Promise<Folders> {
   if (inv.drive_folders) return JSON.parse(inv.drive_folders);
@@ -262,11 +285,11 @@ async function ensureFolders(env: Env, inv: InviteRow, token: string): Promise<F
   return f;
 }
 
-async function storeInDrive(env: Env, inv: InviteRow, kind: "gallery" | "album" | "music" | "preview", file: File, uploaderName: string | null) {
+async function storeInDrive(env: Env, inv: InviteRow, kind: "gallery" | "album" | "music" | "preview" | "welcome", file: File, uploaderName: string | null) {
   const owner = await getUser(env, inv.user_id);
   const token = await accessToken(env, inv.user_id, owner?.drive_refresh_enc ?? null);
   const folders = await ensureFolders(env, inv, token);
-  const parent = { gallery: folders.photos, album: folders.album, music: folders.music, preview: folders.preview }[kind];
+  const parent = { gallery: folders.photos, welcome: folders.photos, album: folders.album, music: folders.music, preview: folders.preview }[kind];
   const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
   const ext = file.type.split("/")[1]?.replace("mpeg", "mp3").replace("jpeg", "jpg") || "bin";
   const name = kind === "album" ? `${stamp}${uploaderName ? ` - ${uploaderName.replace(/[\\/]/g, "")}` : ""}.${ext}` : file.name && file.name !== "blob" ? file.name : `${kind}-${stamp}.${ext}`;
@@ -281,14 +304,21 @@ async function storeInDrive(env: Env, inv: InviteRow, kind: "gallery" | "album" 
 app.post("/api/invites/:id/upload", async (c) => {
   const o = await ownedInvite(c);
   if ("error" in o) return o.error;
-  const kind = (c.req.query("kind") || "gallery") as "gallery" | "music" | "preview";
-  if (!["gallery", "music", "preview"].includes(kind)) return err(c, "Bad kind");
+  const kind = (c.req.query("kind") || "gallery") as "gallery" | "music" | "preview" | "welcome";
+  if (!["gallery", "music", "preview", "welcome"].includes(kind)) return err(c, "Bad kind");
   const form = await c.req.formData();
   const file = form.get("file");
   if (!(file instanceof File)) return err(c, "No file");
-  const okType = kind === "music" ? AUDIO.includes(file.type) : IMAGE.includes(file.type);
-  if (!okType) return err(c, kind === "music" ? "Use an MP3 or M4A file" : "Use a JPG, PNG or WebP image");
-  if (file.size > (kind === "music" ? 12 : 10) * 1024 * 1024) return err(c, "File is too large", 413);
+  if (kind === "music") {
+    if (file.size > MAX_AUDIO_BYTES) return err(c, "That song is larger than 12 MB", 413);
+    const type = sniffAudio(new Uint8Array(await file.slice(0, 16).arrayBuffer()));
+    if (!type) return err(c, "Use an MP3 or M4A file");
+    return json(c, await storeInDrive(c.env, o.inv, kind, new File([file], file.name, { type }), null));
+  }
+  const okType = IMAGE.includes(file.type);
+  if (!okType) return err(c, "Use a JPG, PNG or WebP image");
+  if (kind === "welcome" && sniffImage(new Uint8Array(await file.slice(0, 12).arrayBuffer())) !== file.type) return err(c, "That file is not a JPG, PNG or WebP image");
+  if (file.size > 10 * 1024 * 1024) return err(c, "File is too large", 413);
   return json(c, await storeInDrive(c.env, o.inv, kind, file, null));
 });
 
@@ -319,7 +349,12 @@ app.post("/api/invites/:id/moderate", async (c) => {
   if (type === "wish" && (action === "hide" || action === "show"))
     await c.env.DB.prepare("UPDATE wishes SET hidden = ? WHERE id = ? AND invite_id = ?").bind(action === "hide" ? 1 : 0, id, o.inv.id).run();
   else if (type === "wish" && action === "delete") await c.env.DB.prepare("DELETE FROM wishes WHERE id = ? AND invite_id = ?").bind(id, o.inv.id).run();
-  else if (type === "rsvp" && action === "delete") await c.env.DB.prepare("DELETE FROM rsvps WHERE id = ? AND invite_id = ?").bind(id, o.inv.id).run();
+  else if (type === "rsvp" && action === "delete")
+    await c.env.DB.batch([
+      c.env.DB.prepare("DELETE FROM rsvps WHERE id = ? AND invite_id = ?").bind(id, o.inv.id),
+      // the guest is back to awaiting a reply
+      c.env.DB.prepare("UPDATE guests SET rsvp_id = NULL WHERE rsvp_id = ? AND invite_id = ?").bind(id, o.inv.id),
+    ]);
   else if (type === "photo" && action === "delete") {
     const m = await c.env.DB.prepare("SELECT * FROM media WHERE id = ? AND invite_id = ?").bind(id, o.inv.id).first<{ drive_file_id: string }>();
     if (m) {
@@ -413,34 +448,37 @@ app.post("/api/webhooks/razorpay", async (c) => {
 /* ---------------- Public (guests) ---------------- */
 
 app.get("/api/public/:slug", async (c) => {
-  const inv = await getInviteBySlug(c.env, c.req.param("slug"));
-  if (!inv) return err(c, "Not found", 404);
+  const found = await resolveAddress(c.env, c.req.param("slug"));
+  if (!found) return err(c, "Not found", 404);
+  const { inv } = found;
   const uid = await getUid(c);
   const isOwner = uid === inv.user_id;
   if (!inv.paid && !isOwner) return json(c, { live: false });
-  if (inv.paid && !isOwner) c.executionCtx.waitUntil(c.env.DB.prepare("UPDATE invites SET views = views + 1 WHERE id = ?").bind(inv.id).run());
+  // one count per visit: the page says when this browser has already been counted
+  if (inv.paid && !isOwner && c.req.query("seen") !== "1") c.executionCtx.waitUntil(c.env.DB.prepare("UPDATE invites SET views = views + 1 WHERE id = ?").bind(inv.id).run());
   const [w, m] = await c.env.DB.batch([
     c.env.DB.prepare("SELECT id, name, message FROM wishes WHERE invite_id = ? AND hidden = 0 ORDER BY created_at DESC LIMIT 100").bind(inv.id),
     c.env.DB.prepare("SELECT id, uploader_name AS uploaderName FROM media WHERE invite_id = ? AND kind = 'album' ORDER BY created_at DESC LIMIT 60").bind(inv.id),
   ]);
+  const data = parseData(inv);
   return json(c, {
     live: !!inv.paid,
     isOwner,
-    invite: publicInvite(inv, parseData(inv)),
+    // a group link never receives the other functions, nor the invitation's main address
+    invite: { ...publicInvite(inv, found.events ? { ...data, events: data.events.filter((e) => found.events!.includes(e.id)) } : data), slug: found.address },
     wishes: w.results,
     photos: (m.results as { id: string; uploaderName: string | null }[]).map((p) => ({ ...p, url: `/media/${p.id}` })),
   });
 });
 
 async function liveInvite(c: C) {
-  const inv = await getInviteBySlug(c.env, c.req.param("slug") || "");
-  if (!inv || !inv.paid) return null;
-  return inv;
+  const found = await resolveAddress(c.env, c.req.param("slug") || "");
+  return found?.inv.paid ? found : null;
 }
 
 app.post("/api/public/:slug/wishes", async (c) => {
   if (limited(c, "wish", 8)) return err(c, "Too many messages, try again in a few minutes", 429);
-  const inv = await liveInvite(c);
+  const inv = (await liveInvite(c))?.inv;
   if (!inv) return err(c, "This invitation is not live", 404);
   const b = (await c.req.json().catch(() => ({}))) as { name?: string; message?: string };
   const name = String(b.name || "").trim().slice(0, 80);
@@ -452,23 +490,53 @@ app.post("/api/public/:slug/wishes", async (c) => {
 });
 
 app.post("/api/public/:slug/rsvp", async (c) => {
-  if (limited(c, "rsvp", 10)) return err(c, "Too many requests, try again in a few minutes", 429);
-  const inv = await liveInvite(c);
-  if (!inv) return err(c, "This invitation is not live", 404);
+  if (limited(c, "rsvp", 60)) return err(c, "Too many requests, try again in a few minutes", 429);
+  const found = await liveInvite(c);
+  if (!found) return err(c, "This invitation is not live", 404);
+  const { inv } = found;
   const b = (await c.req.json().catch(() => ({}))) as Record<string, unknown>;
   const name = String(b.name || "").trim().slice(0, 120);
   if (!name) return err(c, "Name is required");
   const s = (v: unknown, n: number) => (v ? String(v).trim().slice(0, n) : null);
-  const events = Array.isArray(b.events) ? (b.events as unknown[]).slice(0, 20).map((e) => String(e).slice(0, 80)) : [];
-  await c.env.DB.prepare("INSERT INTO rsvps (id, invite_id, name, contact, attending, guests, events, dietary, answer, note, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-    .bind(newId(), inv.id, name, s(b.contact, 120), b.attending ? 1 : 0, Math.min(50, Math.max(1, Number(b.guests) || 1)), JSON.stringify(events), s(b.dietary, 200), s(b.answer, 300), s(b.note, 500), now())
-    .run();
+  let events = Array.isArray(b.events) ? (b.events as unknown[]).slice(0, 20).map((e) => String(e).slice(0, 80)) : [];
+  if (found.events) {
+    const allowed = new Set(parseData(inv).events.filter((e) => found.events!.includes(e.id)).flatMap((e) => [e.id, e.name]));
+    events = events.filter((e) => allowed.has(e));
+  }
+  const values = [s(b.contact, 120), b.attending ? 1 : 0, Math.min(50, Math.max(1, Number(b.guests) || 1)), JSON.stringify(events), s(b.dietary, 200), s(b.answer, 300), s(b.note, 500), now()] as const;
+  // A guest session (a random key from the guest's browser) has exactly one reply: sending again, refreshing or a
+  // double tap updates it. Names alone never identify a guest.
+  // the host trying their own form is not a guest
+  if (isSessionKey(b.guestKey) && (await getUid(c)) !== inv.user_id) {
+    const hash = await sha256Hex(b.guestKey);
+    const guest = await c.env.DB.prepare("SELECT g.rsvp_id FROM guests g JOIN rsvps r ON r.id = g.rsvp_id WHERE g.invite_id = ? AND g.session_hash = ?").bind(inv.id, hash).first<{ rsvp_id: string }>();
+    // a reply sent before guest sessions existed kept the raw key
+    const legacy = guest ? null : await c.env.DB.prepare("SELECT id FROM rsvps WHERE invite_id = ? AND guest_key = ? AND lower(name) = lower(?)").bind(inv.id, b.guestKey, name).first<{ id: string }>();
+    const id = guest?.rsvp_id ?? legacy?.id ?? (await replyIdFor(inv.id, hash));
+    const t = now();
+    await c.env.DB.batch([
+      c.env.DB.prepare(
+        `INSERT INTO rsvps (id, invite_id, name, contact, attending, guests, events, dietary, answer, note, created_at, guest_key) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT (id) DO UPDATE SET name = excluded.name, contact = excluded.contact, attending = excluded.attending, guests = excluded.guests, events = excluded.events,
+           dietary = excluded.dietary, answer = excluded.answer, note = excluded.note, created_at = excluded.created_at, guest_key = excluded.guest_key`,
+      ).bind(id, inv.id, name, ...values, hash),
+      // a reply also stands for the visit, so a guest whose opening could not be saved still appears
+      upsertGuest(c.env, inv.id, hash, cleanGuestName(name) ?? name.slice(0, 80), found.events ? found.address : null, t, false),
+      c.env.DB.prepare("UPDATE guests SET rsvp_id = ? WHERE invite_id = ? AND session_hash = ?").bind(id, inv.id, hash),
+    ]);
+    return json(c, { ok: true });
+  }
+  const guestKey = s(b.guestKey, 40);
+  const mine = guestKey ? await c.env.DB.prepare("SELECT id FROM rsvps WHERE invite_id = ? AND guest_key = ? AND lower(name) = lower(?)").bind(inv.id, guestKey, name).first<{ id: string }>() : null;
+  if (mine) await c.env.DB.prepare("UPDATE rsvps SET contact = ?, attending = ?, guests = ?, events = ?, dietary = ?, answer = ?, note = ?, created_at = ? WHERE id = ?").bind(...values, mine.id).run();
+  else await c.env.DB.prepare("INSERT INTO rsvps (id, invite_id, name, contact, attending, guests, events, dietary, answer, note, created_at, guest_key) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(newId(), inv.id, name, ...values, guestKey).run();
   return json(c, { ok: true });
 });
 
 app.post("/api/public/:slug/album", async (c) => {
   if (limited(c, "album", 40)) return err(c, "Too many uploads, try again in a few minutes", 429);
-  const inv = await liveInvite(c);
+  const inv = (await liveInvite(c))?.inv;
   if (!inv) return err(c, "This invitation is not live", 404);
   const count = await c.env.DB.prepare("SELECT COUNT(*) AS n FROM media WHERE invite_id = ? AND kind = 'album'").bind(inv.id).first<{ n: number }>();
   if ((count?.n || 0) >= 3000) return err(c, "The album is full", 429);
@@ -487,10 +555,27 @@ app.post("/api/public/:slug/album", async (c) => {
 
 /* ---------------- Media proxy (files stay private in the owner's Drive) ---------------- */
 
+/** Songs are sent in the byte ranges the player asks for. */
+async function ranged(header: string | undefined, res: Response): Promise<Response> {
+  if (!res.headers.get("content-type")?.startsWith("audio/")) return res;
+  const headers = new Headers(res.headers);
+  headers.set("Accept-Ranges", "bytes");
+  if (!header) return new Response(res.body, { status: res.status, headers });
+  const bytes = await res.arrayBuffer();
+  const range = parseRange(header, bytes.byteLength);
+  if (range === "invalid") return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${bytes.byteLength}` } });
+  const { start, end } = range ?? { start: 0, end: bytes.byteLength - 1 };
+  if (range) headers.set("Content-Range", `bytes ${start}-${end}/${bytes.byteLength}`);
+  headers.set("Content-Length", String(end - start + 1));
+  return new Response(bytes.slice(start, end + 1), { status: range ? 206 : 200, headers });
+}
+
 app.get("/media/:id", async (c) => {
   const cache = (caches as unknown as { default: Cache }).default;
-  const hit = await cache.match(c.req.raw);
-  if (hit) return hit;
+  // cached by address only, so a Range request can be answered from the whole file
+  const key = new Request(c.req.url);
+  const hit = await cache.match(key);
+  if (hit) return ranged(c.req.header("range"), hit);
   const m = await c.env.DB.prepare(
     "SELECT m.drive_file_id, m.mime, i.paid, i.user_id, u.drive_refresh_enc FROM media m JOIN invites i ON i.id = m.invite_id JOIN users u ON u.id = i.user_id WHERE m.id = ?",
   ).bind(c.req.param("id")).first<{ drive_file_id: string; mime: string; paid: number; user_id: string; drive_refresh_enc: string | null }>();
@@ -511,8 +596,8 @@ app.get("/media/:id", async (c) => {
       "X-Content-Type-Options": "nosniff",
     },
   });
-  if (m.paid) c.executionCtx.waitUntil(cache.put(c.req.raw, out.clone()));
-  return out;
+  if (m.paid) c.executionCtx.waitUntil(cache.put(key, out.clone()));
+  return ranged(c.req.header("range"), out);
 });
 
 /* ---------------- Invite page with link-preview tags ---------------- */
@@ -521,15 +606,18 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").repl
 
 app.get("/i/:slug", async (c) => {
   const page = await c.env.ASSETS.fetch(new Request(new URL("/index.html", c.req.url)));
-  const inv = await getInviteBySlug(c.env, c.req.param("slug"));
-  if (!inv || !inv.paid) return new Response(page.body, page);
+  const found = await resolveAddress(c.env, c.req.param("slug"));
+  if (!found || !found.inv.paid) return new Response(page.body, page);
+  const { inv, address } = found;
+  // an address that was changed sends guests to the current one, keeping their personal details
+  if (address !== c.req.param("slug")) return c.redirect(`/i/${address}${new URL(c.req.url).search}`, 302);
   const d = parseData(inv);
   const occ = getOccasion(d.occasion);
   const title = `${displayTitle(d)} · ${occ.label}`;
   const when = d.date ? new Intl.DateTimeFormat(d.locale, { timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date(`${d.date}T12:00:00Z`)) : "";
   const desc = [when, d.venueName].filter(Boolean).join(" · ") + ". You're invited! Tap to open.";
   const image = d.shareImage || d.gallery.photos[0];
-  const url = `${c.env.APP_URL}/i/${inv.slug}`;
+  const url = inviteUrl(c.env.APP_URL, address);
   const tags = [
     `<meta property="og:type" content="website">`,
     `<meta property="og:site_name" content="${esc(c.env.APP_NAME)}">`,
@@ -543,21 +631,24 @@ app.get("/i/:slug", async (c) => {
   ].join("");
   return new HTMLRewriter()
     .on("title", { element: (e) => void e.setInnerContent(title) })
-    .on('link[rel="icon"]', { element: (e) => void e.setAttribute("href", `/i/${inv.slug}/logo.svg`).setAttribute("type", "image/svg+xml") })
+    .on('link[rel="icon"]', { element: (e) => void e.setAttribute("href", `/i/${address}/logo.svg`).setAttribute("type", "image/svg+xml") })
     .on("head", { element: (e) => void e.append(tags, { html: true }) })
     .transform(new Response(page.body, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } }));
 });
 
 /** The invite's personalised logo as its browser-tab icon (paid invites only; others get the site icon). */
 app.get("/i/:slug/logo.svg", async (c) => {
-  const inv = await c.env.DB.prepare("SELECT * FROM invites WHERE slug = ?").bind(c.req.param("slug")).first<InviteRow>();
-  if (!inv || !inv.paid) return c.redirect("/favicon.svg", 302);
+  const inv = (await resolveAddress(c.env, c.req.param("slug")))?.inv;
+  if (!inv || !inv.paid) return c.redirect("/favicon-32x32.png", 302);
   const d = parseData(inv);
   const style = d.logo?.style && d.logo.style !== "auto" && d.logo.style !== "text" ? d.logo.style : "botanical";
   const svg = logoSvg({ ...logoParts(d), style, ink: d.palette.primary, accent: d.palette.accent, bg: d.palette.surface, heading: `"${d.headingFont}", Georgia, serif`, script: "cursive", font: `"${d.logo?.font || "Playfair Display"}", Didot, Georgia, serif`, background: true, uid: "fav" });
   return new Response(svg, { headers: { "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
 });
 
+registerCustom(app, limited);
+
 app.all("/api/*", (c) => err(c, "Not found", 404));
 
+registerSeo(app);
 export default app;

@@ -9,7 +9,9 @@ const PALETTE: Palette = { primary: "#6e1a26", accent: "#b48a3c", background: "#
 
 export default function SignIn() {
   const [sp] = useSearchParams();
-  const next = sp.get("next") || "/dashboard";
+  const raw = sp.get("next") || "/dashboard";
+  // only paths on this site
+  const next = /^\/(?![\/\\])/.test(raw) ? raw : "/dashboard";
   const { me } = useMe();
   if (me?.user) return <Navigate to={next} replace />;
   return (

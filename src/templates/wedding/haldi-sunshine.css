@@ -31,7 +31,7 @@
 .tpl-haldi-sunshine .names .and { font-family: var(--f-script); font-size: 40px; letter-spacing: 0; text-transform: none; margin: -4px 0 -2px; color: color-mix(in srgb, var(--c-accent) 60%, var(--c-primary)); text-shadow: none; transform: rotate(-6deg); }
 .tpl-haldi-sunshine.invite .tagline { font-size: 27px; color: var(--c-primary); }
 .tpl-haldi-sunshine .hero-date { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 112px; height: 112px; border-radius: 50%; background: var(--c-primary); color: var(--c-surface); transform: rotate(8deg); margin: 6px 0; box-shadow: 0 0 0 4px var(--c-surface), 0 0 0 6px var(--c-primary), 0 10px 18px -6px color-mix(in srgb, var(--c-primary) 70%, transparent); animation: hsBob 3.6s ease-in-out infinite; }
-.tpl-haldi-sunshine .hd-weekday, .tpl-haldi-sunshine .hd-month { font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+.tpl-haldi-sunshine .hd-weekday, .tpl-haldi-sunshine .hd-month { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
 .tpl-haldi-sunshine .hd-day { font-family: var(--f-heading); font-size: 38px; line-height: 1; }
 .tpl-haldi-sunshine .hero-venue { font-family: var(--f-heading); color: var(--c-primary); }
 .tpl-haldi-sunshine .card-hero.in-view .names .name { animation: hsPop .8s cubic-bezier(.2,1.5,.4,1) both; }

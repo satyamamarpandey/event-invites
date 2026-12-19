@@ -13,7 +13,7 @@ function LegalPage({ title, children }: { title: string; children: ReactNode }) 
     </Layout>
   );
 }
-const useEmail = () => useMe().me?.supportEmail || "hello@example.com";
+const useEmail = () => useMe().me?.supportEmail || "contact@brandsap.com";
 
 export function Terms() {
   const email = useEmail();
@@ -39,6 +39,7 @@ export function Privacy() {
         <li>Hosts: name, email and profile photo from Google sign-in; invitation text; payment records (card and UPI details are handled by Razorpay and never reach us).</li>
         <li>Google Drive: if you connect Drive, we request the <code>drive.file</code> permission, which only lets us see files this app creates. We cannot read anything else in your Drive. We store an encrypted token so guests can add photos to your album.</li>
         <li>Guests: only what they submit (RSVP name, contact, dietary needs, wishes, photos). Guest photos go straight into the host&apos;s Google Drive.</li>
+        <li>Guest names on shared links: when a guest enters their name and accepts an invitation, we record that name with the time they first and last opened it, and their reply if they send one. Only that invitation&apos;s host can see this. Their browser keeps a random id so a repeat visit is not counted as a new guest; we store only a one-way hash of it, and no device fingerprint. Opening an invitation never confirms attendance. Hosts can remove a guest&apos;s record, and deleting an invitation deletes all of its guest records.</li>
       </ul>
       <h2>How we use it</h2><p>Only to run the service. We do not sell personal data or use it for advertising.</p>
       <h2>Processors</h2><p>Cloudflare (hosting, database), Google (sign-in, Drive), Razorpay (payments).</p>

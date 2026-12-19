@@ -30,7 +30,7 @@
 .tpl-black-tie .card-wide .card-inner { padding: 104px 16px 54px; }
 
 /* hero */
-.tpl-black-tie.hero-framed .card-hero .card-inner { margin: 15px; border: 1px solid var(--bt-line); border-radius: 0; padding: 62px 16px 140px; background: linear-gradient(color-mix(in srgb, var(--c-bg) 55%, transparent), transparent 40%); }
+.tpl-black-tie.hero-framed .card-hero .card-inner { margin: min(15px, 4%); border: 1px solid var(--bt-line); border-radius: 0; padding: 62px min(16px, 5%) 140px; background: linear-gradient(color-mix(in srgb, var(--c-bg) 55%, transparent), transparent 40%); }
 .tpl-black-tie .invite-logo-hero { width: 176px; margin-bottom: 22px; filter: drop-shadow(0 0 12px color-mix(in srgb, var(--c-primary) 35%, transparent)); }
 .tpl-black-tie .monogram-lg { height: 96px; display: flex; align-items: center; font-size: 26px; letter-spacing: .12em; margin: 0 0 30px; font-weight: 300; }
 .tpl-black-tie .eyebrow { font-size: 11px; letter-spacing: .34em; color: var(--c-accent); }

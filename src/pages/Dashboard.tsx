@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
+import { RequestList } from "./MyDesigns";
 import { api, signIn, useMe } from "@/lib/api";
 import { displayTitle, getOccasion, type InviteData } from "@shared/model";
 import { formatDate } from "@/lib/datetime";
@@ -22,12 +23,12 @@ export default function Dashboard() {
   };
   return (
     <Layout>
-      <div className="page">
+      <div className="page" style={{ minHeight: "100vh" }}>
         <div className="dash-head">
           <h1>My invites</h1>
           <Link className="btn" to="/#occasions">+ New invitation</Link>
         </div>
-        {me?.user && !me.user.driveConnected && (
+        {rows && me?.user && !me.user.driveConnected && (
           <div className="drive-banner">
             <div>
               <strong>Connect Google Drive for photos</strong>
@@ -36,7 +37,7 @@ export default function Dashboard() {
             <button className="btn btn-sm" onClick={() => signIn("/dashboard", true)}>Connect Drive</button>
           </div>
         )}
-        {!rows ? <p className="muted">Loading…</p> : rows.length === 0 ? (
+        {!rows || !me ? <p className="muted">Loading…</p> : rows.length === 0 ? (
           <div className="empty">
             <h2>No invitations yet</h2>
             <p className="muted">Pick what you&apos;re celebrating to begin. Designing is free.</p>
@@ -50,7 +51,7 @@ export default function Dashboard() {
                 <h3>{displayTitle(r.data)}</h3>
                 <p className="muted" style={{ margin: 0 }}>{formatDate(r.data.date, r.data.locale)} · {r.data.venueName}</p>
                 <p className="tiny muted" style={{ margin: 0 }}>/i/{r.slug}</p>
-                <div className="stat-row"><span>{r.views} views</span><span>{r.rsvpCount} RSVPs</span><span>{r.wishCount} wishes</span><span>{r.photoCount} photos</span></div>
+                <div className="stat-row"><span>{r.views} page views</span><span>{r.rsvpCount} RSVPs</span><span>{r.wishCount} wishes</span><span>{r.photoCount} photos</span></div>
                 <div className="inv-actions">
                   <Link className="btn btn-sm" to={`/edit/${r.id}`}>Edit</Link>
                   <Link className="btn btn-sm btn-ghost" to={`/dashboard/${r.id}`}>Guests & RSVPs</Link>
@@ -61,6 +62,10 @@ export default function Dashboard() {
             ))}
           </div>
         )}
+        {rows && me && <section aria-labelledby="custom-h" style={{ marginTop: 40 }}>
+          <h2 id="custom-h">My Custom Designs</h2>
+          <RequestList />
+        </section>}
       </div>
     </Layout>
   );
