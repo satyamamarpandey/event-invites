@@ -23,6 +23,8 @@ export type Me = {
   siteUrl?: string;
   supportEmail: string;
   razorpay: boolean;
+  /** True when the PDF and video add-on costs money. */
+  exportsPaid?: boolean;
 };
 
 let meCache: Me | null = null;

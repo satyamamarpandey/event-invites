@@ -22,6 +22,7 @@
     "test:template-editor": "node tests/templates/audit.mjs editor typing",
     "test:template-personalization": "node tests/templates/audit.mjs personalization",
     "test:flow": "node tests/flow/flow.mjs",
+    "test:export": "node tests/flow/export.mjs",
     "test:api": "node tests/flow/api.mjs",
     "test:publishing": "node tests/flow/flow.mjs",
     "test:guests": "node tests/flow/guests.mjs && node tests/flow/guests250.mjs",
@@ -34,6 +35,7 @@
     "audit:production": "npm run build && npm run test:api && npm run test:publishing && npm run test:templates-e2e && npm run test:welcome && npm run test:guests && npm run test:responsive && npm run test:site && npm run audit:templates && npm run qa:report"
   },
   "dependencies": {
+    "@cloudflare/puppeteer": "^3.0.0",
     "fflate": "^0.8.4",
     "hono": "^4.13.24",
     "jose": "^6.3.1",

@@ -10,6 +10,7 @@ import { createOrder, razorpayReady, verifyPayment, verifyWebhook } from "./razo
 import { isAdminEmail, registerCustom } from "./custom";
 import { MAX_AUDIO_BYTES, parseRange, sniffAudio } from "../shared/audio";
 import { registerSeo } from "./seo";
+import { renderPdf } from "./pdf";
 import {
   createInviteData,
   currencyForCountry,
@@ -18,6 +19,7 @@ import {
   isCurrency,
   normalizeInviteData,
   PRICES,
+  EXPORT_PRICES,
   slugify,
   suggestedSlug,
   type InviteData,
@@ -35,7 +37,7 @@ const app = new Hono<{ Bindings: Env }>();
 type UserRow = { id: string; email: string; name: string | null; image: string | null; drive_refresh_enc: string | null; drive_connected_at: number | null };
 type InviteRow = {
   id: string; user_id: string; slug: string; occasion: string; template: string; data: string; paid: number; paid_at: number | null;
-  views: number; drive_folders: string | null; created_at: number; updated_at: number;
+  exports_paid?: number; views: number; drive_folders: string | null; created_at: number; updated_at: number;
 };
 type Folders = { root: string; photos: string; album: string; music: string; preview: string };
 
@@ -149,7 +151,7 @@ app.post("/api/auth/logout", (c) => {
 
 app.get("/api/me", async (c) => {
   const country = (c.req.raw as { cf?: { country?: string } }).cf?.country || c.req.header("cf-ipcountry") || null;
-  const base = { country, currency: currencyForCountry(country), appName: c.env.APP_NAME, siteUrl: c.env.APP_URL, supportEmail: c.env.SUPPORT_EMAIL, razorpay: razorpayReady(c.env) };
+  const base = { country, currency: currencyForCountry(country), appName: c.env.APP_NAME, siteUrl: c.env.APP_URL, supportEmail: c.env.SUPPORT_EMAIL, razorpay: razorpayReady(c.env), exportsPaid: c.env.EXPORTS_PAID === "true" };
   const uid = await getUid(c);
   const user = uid ? await getUser(c.env, uid) : null;
   if (!user) return json(c, { ...base, user: null });
@@ -200,7 +202,7 @@ app.get("/api/invites/:id", async (c) => {
   const o = await ownedInvite(c);
   if ("error" in o) return o.error;
   const folders = o.inv.drive_folders ? (JSON.parse(o.inv.drive_folders) as Folders) : null;
-  return json(c, { invite: { ...publicInvite(o.inv, parseData(o.inv)), updatedAt: o.inv.updated_at }, driveFolderUrl: folders ? folderUrl(folders.root) : null });
+  return json(c, { invite: { ...publicInvite(o.inv, parseData(o.inv)), updatedAt: o.inv.updated_at, exportsPaid: !!o.inv.exports_paid }, driveFolderUrl: folders ? folderUrl(folders.root) : null });
 });
 
 app.patch("/api/invites/:id", async (c) => {
@@ -392,12 +394,12 @@ app.get("/api/invites/:id/rsvps.csv", async (c) => {
 /* ---------------- Payments ---------------- */
 
 async function markPaid(env: Env, orderId: string, paymentId: string | null) {
-  const p = await env.DB.prepare("SELECT * FROM payments WHERE order_id = ?").bind(orderId).first<{ invite_id: string; status: string }>();
+  const p = await env.DB.prepare("SELECT * FROM payments WHERE order_id = ?").bind(orderId).first<{ invite_id: string; status: string; exports: number }>();
   if (!p) return false;
   if (p.status !== "paid")
     await env.DB.batch([
       env.DB.prepare("UPDATE payments SET status = 'paid', payment_id = COALESCE(?, payment_id) WHERE order_id = ?").bind(paymentId, orderId),
-      env.DB.prepare("UPDATE invites SET paid = 1, paid_at = ? WHERE id = ?").bind(now(), p.invite_id),
+      env.DB.prepare("UPDATE invites SET paid = 1, paid_at = COALESCE(paid_at, ?), exports_paid = MAX(exports_paid, ?) WHERE id = ?").bind(now(), p.exports ? 1 : 0, p.invite_id),
     ]);
   return true;
 }
@@ -405,19 +407,21 @@ async function markPaid(env: Env, orderId: string, paymentId: string | null) {
 app.post("/api/checkout", async (c) => {
   const uid = await getUid(c);
   if (!uid) return err(c, "Please sign in", 401);
-  const { inviteId, currency } = (await c.req.json()) as { inviteId: string; currency: string };
+  const { inviteId, currency, exports } = (await c.req.json()) as { inviteId: string; currency: string; exports?: boolean };
   const inv = await c.env.DB.prepare("SELECT * FROM invites WHERE id = ? AND user_id = ?").bind(String(inviteId), uid).first<InviteRow>();
   if (!inv) return err(c, "Not found", 404);
-  if (inv.paid) return json(c, { alreadyPaid: true });
+  const addon = c.env.EXPORTS_PAID === "true" && !!exports && !inv.exports_paid;
+  if (inv.paid && !addon) return json(c, { alreadyPaid: true });
   if (c.env.DEV_BYPASS_PAYMENT === "true" && isLocal(c.env)) {
-    await c.env.DB.prepare("UPDATE invites SET paid = 1, paid_at = ? WHERE id = ?").bind(now(), inv.id).run();
+    await c.env.DB.prepare("UPDATE invites SET paid = 1, paid_at = COALESCE(paid_at, ?), exports_paid = MAX(exports_paid, ?) WHERE id = ?").bind(now(), addon ? 1 : 0, inv.id).run();
     return json(c, { alreadyPaid: true });
   }
   if (!razorpayReady(c.env)) return err(c, "Payments are not configured yet", 503);
   const cur = isCurrency(currency) ? currency : "USD";
-  const order = await createOrder(c.env, { amount: PRICES[cur].amount, currency: cur, receipt: `inv_${inv.id}`.slice(0, 40), notes: { inviteId: inv.id, userId: uid } });
-  await c.env.DB.prepare("INSERT INTO payments (id, invite_id, user_id, order_id, amount, currency, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
-    .bind(newId(), inv.id, uid, order.id, PRICES[cur].amount, cur, now())
+  const amount = (inv.paid ? 0 : PRICES[cur].amount) + (addon ? EXPORT_PRICES[cur].amount : 0);
+  const order = await createOrder(c.env, { amount, currency: cur, receipt: `inv_${inv.id}`.slice(0, 40), notes: { inviteId: inv.id, userId: uid } });
+  await c.env.DB.prepare("INSERT INTO payments (id, invite_id, user_id, order_id, amount, currency, created_at, exports) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(newId(), inv.id, uid, order.id, amount, cur, now(), addon ? 1 : 0)
     .run();
   const user = await getUser(c.env, uid);
   return json(c, { keyId: c.env.RAZORPAY_KEY_ID, orderId: order.id, amount: order.amount, currency: order.currency, prefill: { name: user?.name || "", email: user?.email || "" } });
@@ -443,6 +447,19 @@ app.post("/api/webhooks/razorpay", async (c) => {
   if (orderId && (evt.event === "payment.captured" || evt.event === "order.paid")) await markPaid(c.env, orderId, pay?.id ?? null);
   else if (orderId && evt.event === "payment.failed") await c.env.DB.prepare("UPDATE payments SET status = 'failed' WHERE order_id = ? AND status = 'created'").bind(orderId).run();
   return json(c, { ok: true });
+});
+
+/* ---------------- Downloads ---------------- */
+
+app.post("/api/invites/:id/export/pdf", async (c) => {
+  const o = await ownedInvite(c);
+  if ("error" in o) return o.error;
+  if (!o.inv.paid) return err(c, "Publish your invitation first", 402);
+  if (c.env.EXPORTS_PAID === "true" && !o.inv.exports_paid) return err(c, "Add PDF and video downloads first", 402);
+  if (!c.env.BROWSER) return err(c, "PDF downloads are not set up on this server", 503);
+  if (limited(c, "pdf", 5)) return err(c, "Too many downloads, try again in a few minutes", 429);
+  const pdf = await renderPdf(c.env, `${c.env.APP_URL.replace(/\/+$/, "")}/i/${o.inv.slug}?export=pdf`);
+  return new Response(pdf as BodyInit, { headers: { "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${o.inv.slug}.pdf"`, "Cache-Control": "private, no-store" } });
 });
 
 /* ---------------- Public (guests) ---------------- */

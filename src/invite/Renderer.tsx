@@ -49,7 +49,12 @@ export type RendererProps = {
   hideOpenerGuest?: boolean;
   /** True when a long name had to be drawn much smaller than the template's size. */
   onTightFit?: (tight: boolean) => void;
+  /** The PDF view: already open, still, without music, effects or forms. */
+  print?: boolean;
 };
+
+/** Sections that only make sense on the website, so the PDF leaves them out. */
+const ONLINE_ONLY = new Set<Section["key"]>(["countdown", "plan", "wishes", "album", "rsvp"]);
 
 const loadedFonts = new Set<string>();
 export function useGoogleFonts(fonts: string[]) {
@@ -87,20 +92,23 @@ export function isDark(hex: string) {
 }
 
 export default function Renderer(props: RendererProps) {
-  const { data: raw, template: tpl, mode, slug, eventIds, initialWishes = [], initialPhotos = [], showOpener = true, banner } = props;
+  const { data: raw, template: tpl, mode, slug, eventIds, initialWishes = [], initialPhotos = [], showOpener = true, banner, print = false } = props;
   const guestName = cleanGuestName(props.guestName);
   const data = useMemo(() => (eventIds?.length ? { ...raw, events: raw.events.filter((e) => eventIds.includes(e.id)) } : raw), [raw, eventIds]);
   const thumb = mode === "thumb";
   useGoogleFonts([data.headingFont, data.bodyFont, data.scriptFont, logoFontOf(data, tpl)]);
 
-  const [opened, setOpened] = useState(thumb || !showOpener || data.opener === "none");
+  const [opened, setOpened] = useState(thumb || print || !showOpener || data.opener === "none");
   const [opening, setOpening] = useState(false);
   const [burst, setBurst] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
   useAutoFitText(rootRef, props.onTightFit);
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
-  const song = data.music.off ? "" : data.music.url;
+  const song = data.music.off || print ? "" : data.music.url;
+  const songStart = data.music.start ?? 0;
+  // set before loading, this is where the song first starts playing
+  useEffect(() => { const a = audioRef.current; if (a) a.currentTime = songStart; }, [song, songStart]);
   const [unavailable, setUnavailable] = useState(false);
   // silence the song when it is replaced, removed or the invitation goes away
   useEffect(() => { setPlaying(false); setUnavailable(false); const a = audioRef.current; return () => a?.pause(); }, [song]);
@@ -147,7 +155,7 @@ export default function Renderer(props: RendererProps) {
     else a.pause();
   };
 
-  const sections = data.sections.filter((s) => s.enabled && (!thumb || s.key === "hero"));
+  const sections = data.sections.filter((s) => s.enabled && (!thumb || s.key === "hero") && !(print && ONLINE_ONLY.has(s.key)));
   const dark = isDark(data.palette.surface);
   const Decor = tpl.Decor;
 
@@ -161,7 +169,7 @@ export default function Renderer(props: RendererProps) {
       {banner}
       {!thumb && song && (
         <>
-          <audio ref={audioRef} src={song} loop preload="none" onPlay={(e) => { soloPlay(e.currentTarget); setPlaying(true); }} onPause={() => setPlaying(false)} onError={() => setUnavailable(true)} />
+          <audio ref={audioRef} src={song} loop={!songStart} preload="none" onEnded={(e) => { e.currentTarget.currentTime = songStart; e.currentTarget.play().catch(() => {}); }} onPlay={(e) => { soloPlay(e.currentTarget); setPlaying(true); }} onPause={() => setPlaying(false)} onError={() => setUnavailable(true)} />
           {opened && !unavailable && (
             <button type="button" className={`music-btn ${playing ? "is-playing" : ""}`} onClick={toggleMusic} aria-label={playing ? "Pause music" : "Play music"} title={playing ? "Pause music" : "Play music"}>
               {playing ? <span className="eq"><i /><i /><i /></span> : <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden><path d="M8 5.500v13l11-6.500z" /></svg>}
@@ -171,7 +179,7 @@ export default function Renderer(props: RendererProps) {
       )}
 
       {!opened && <Opener data={data} tpl={tpl} opening={opening} onOpen={open} guestName={props.hideOpenerGuest ? undefined : guestName} hideHint={props.hideOpenHint} />}
-      {!thumb && <Effects kind={data.effect} palette={data.palette} burstKey={burst} ambient={data.effectAlways} />}
+      {!thumb && !print && <Effects kind={data.effect} palette={data.palette} burstKey={burst} ambient={data.effectAlways} />}
 
       <div className={`invite-stack ${opened ? "is-open" : "is-closed"}`}>
         {guestName && opened && (
@@ -186,8 +194,8 @@ export default function Renderer(props: RendererProps) {
           </p>
         )}
         {sections.map((s, i) => (
-          <SectionCard key={s.key} section={s} index={i} data={data} tpl={tpl} instant={thumb}>
-            {renderSection(s, data, tpl, mode, slug, initialWishes, initialPhotos, i, guestName, props.guestKey)}
+          <SectionCard key={s.key} section={s} index={i} data={data} tpl={tpl} instant={thumb || print}>
+            {renderSection(s, data, tpl, print ? "thumb" : mode, slug, initialWishes, initialPhotos, i, guestName, props.guestKey)}
           </SectionCard>
         ))}
         {!thumb && (
@@ -444,6 +452,7 @@ function Hero({ d, tpl, mode }: { d: InviteData; tpl: TemplateDef; mode: Rendere
           <span className="hd-month">{parts.month} {parts.year}</span>
         </div>
         {mode !== "thumb" && <CalendarButton d={d} />}
+        <p className="print-date">{parts.weekday}, {parts.day} {parts.month} {parts.year} · {formatTime(d.time, d.locale, d.timeFormat)}</p>
       </Scratch>
       {d.venueName && <p className="hero-venue">{d.venueName}</p>}
     </div>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import Renderer, { type PublicPhoto, type PublicWish } from "@/invite/Renderer";
 import GuestWelcome from "@/components/GuestWelcome";
+import PrintInvite from "@/invite/PrintInvite";
 import WelcomeSplash, { hasWelcome, preloadWelcome } from "@/components/WelcomeSplash";
 import { api } from "@/lib/api";
 import { alreadySeen, guestSession, newGuestSession, recordGuest, saveGuest, savedGuest } from "@/lib/guest";
@@ -18,13 +19,20 @@ export default function PublicInvite() {
   const { slug } = useParams();
   const [r, setR] = useState<Resp | null>(null);
   const [missing, setMissing] = useState(false);
+  const exporting = useSearchParams()[0].get("export") === "pdf";
   useEffect(() => {
-    api<Resp>(`/api/public/${slug}${alreadySeen(slug!) ? "?seen=1" : ""}`).then(setR).catch(() => setMissing(true));
+    api<Resp>(`/api/public/${slug}${exporting || alreadySeen(slug!) ? "?seen=1" : ""}`).then(setR).catch(() => setMissing(true));
   }, [slug]);
   if (missing) return <Message title="Invitation not found" text="The link may be mistyped, or the invitation was removed." />;
   if (!r) return <div className="invite-loading"><span /></div>;
   if (!r.invite) return <Message title="This invitation isn't live yet" text="The hosts are still putting the finishing touches on it. Please check back soon." />;
+  if (exporting) return <Print r={r} invite={r.invite} />;
   return <Guest key={r.invite.id} r={r} invite={r.invite} />;
+}
+
+function Print({ r, invite }: { r: Resp; invite: NonNullable<Resp["invite"]> }) {
+  const tpl = getTemplate(invite.template) ?? fallbackTemplate(invite.data.occasion);
+  return <PrintInvite data={invite.data} template={tpl} url={`${location.origin}/i/${invite.slug}`} photos={r.photos} />;
 }
 
 function Guest({ r, invite }: { r: Resp; invite: NonNullable<Resp["invite"]> }) {

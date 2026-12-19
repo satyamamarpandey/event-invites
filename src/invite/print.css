@@ -1,0 +1,21 @@
+/* The A4 print view (PrintInvite). Page width and margins match worker/pdf.ts. */
+.print-invite, .print-invite * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.print-invite *, .print-invite *::before, .print-invite *::after {
+  animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  animation-fill-mode: both !important; transition: none !important;
+}
+.print-invite .invite { min-height: 0; }
+.print-invite .invite-page-decor { position: absolute; }
+.print-invite .card { break-inside: avoid; }
+.print-invite .card.card-split { break-inside: auto; }
+.print-invite .card-split :is(.event, .story li, .faq details, .card-head) { break-inside: avoid; }
+.print-invite .card-head { break-after: avoid; }
+.print-invite .invite-footer-credit { break-before: avoid; }
+.print-link { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 18px; background: #fff; color: #222; break-inside: avoid; font-size: 13px; }
+.print-link img { width: 110px; height: 110px; }
+.print-link a { color: inherit; overflow-wrap: anywhere; }
+.print-invite .btn-row button { display: none; }
+.print-invite .hero-date { display: none; }
+.print-invite .print-date { display: block; }
+/* gradient lettering can vanish on later PDF pages, so the logo prints in one colour */
+.print-invite .invite-logo text.lg-b { fill: var(--c-accent) !important; }
