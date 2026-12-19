@@ -7,6 +7,5 @@ export const FAQS = [
   { q: "How do I see who is coming?", a: "Your dashboard shows every reply with guest counts per function, dietary needs and notes. Download it as a CSV for the caterer or print a clean guest list." },
   { q: "Can each family get a personal invite?", a: "Yes. Create a personal link per guest or family. It greets them by name and shows only the functions they are invited to." },
   { q: "How long does the invitation stay online?", a: "For at least 12 months after the event date, so it doubles as a keepsake with all the wishes and photos." },
-  { q: "What if I am not happy with it?", a: "Write to us within 7 days of payment and we refund you in full. Your photos stay in your Drive either way." },
   { q: "I am outside India. Can I pay?", a: "Yes. In India you pay in rupees with UPI, cards, netbanking or wallets. Everywhere else, international cards are charged in US dollars." },
 ];

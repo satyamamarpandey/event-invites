@@ -79,7 +79,6 @@ export function SiteFooter() {
           <Link to="/#pricing">Pricing</Link>
           <Link to="/legal/terms">Terms</Link>
           <Link to="/legal/privacy">Privacy</Link>
-          <Link to="/legal/refunds">Refunds</Link>
           <Link to="/contact">Contact</Link>
           <a href={`mailto:${email}`}>{email}</a>
         </nav>

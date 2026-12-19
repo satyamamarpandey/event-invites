@@ -7,7 +7,7 @@ const has = (s) => !wanted.length || wanted.includes(s);
 const h = await start({ name: `site-${wanted[0] ?? "all"}`, port: 8794, extra: { SUPPORT_EMAIL: "support@test.local", ADMIN_EMAILS: "admin@test.local" } });
 const { call, check, base, sql } = h;
 
-const ROUTES = ["/", "/templates", "/templates/wedding", "/demo/rajwada", "/custom-design", "/legal/terms", "/legal/privacy", "/legal/refunds", "/contact", "/signin"];
+const ROUTES = ["/", "/templates", "/templates/wedding", "/demo/rajwada", "/custom-design", "/legal/terms", "/legal/privacy", "/contact", "/signin"];
 const overflow = (p) => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 const section = async (name, run) => {
   if (!has(name)) return;

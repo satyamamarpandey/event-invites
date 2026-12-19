@@ -22,6 +22,7 @@ export function Terms() {
       <p>Event Invites lets you design and publish an interactive invitation website (&ldquo;Invitation&rdquo;) and share it by link.</p>
       <h2>Accounts</h2><p>You sign in with Google. You are responsible for the content you publish, including names, photos and music, and confirm you have the right to use it.</p>
       <h2>Payment</h2><p>Designing and previewing is free. Publishing an Invitation is a one-time payment (₹199 in India or US$3 internationally), processed by Razorpay. There is no subscription.</p>
+      <h2>No refunds</h2><p>All payments are final. We do not offer refunds or cancellations once a payment is made, except where the law requires it.</p>
       <h2>Your photos</h2><p>Photos and music are stored in your own Google Drive, in a folder the app creates. You can view, download, edit or delete them in Drive at any time. If you delete a file in Drive, it disappears from your Invitation.</p>
       <h2>Service</h2><p>Published Invitations stay online for at least 12 months after the event date. You can edit your Invitation at any time. We may remove content that is unlawful or abusive.</p>
       <h2>Liability</h2><p>The service is provided as is. Our total liability is limited to the amount you paid for the Invitation concerned.</p>
@@ -44,19 +45,6 @@ export function Privacy() {
       <h2>How we use it</h2><p>Only to run the service. We do not sell personal data or use it for advertising.</p>
       <h2>Processors</h2><p>Cloudflare (hosting, database), Google (sign-in, Drive), Razorpay (payments).</p>
       <h2>Your rights</h2><p>Delete an invitation at any time. Disconnect Drive from your dashboard or at myaccount.google.com/permissions. For access or deletion requests, email {email}.</p>
-    </LegalPage>
-  );
-}
-export function Refunds() {
-  const email = useEmail();
-  return (
-    <LegalPage title="Refund & Cancellation Policy">
-      <p>Not happy? Email {email} from your account email within <b>7 days</b> of payment and we&apos;ll refund you in full.</p>
-      <ul>
-        <li>Refunds go back to the original payment method via Razorpay, usually within 5–7 business days.</li>
-        <li>A refunded invitation is unpublished. Your photos stay in your Google Drive.</li>
-        <li>This is a digital service delivered instantly; there is nothing to ship or return.</li>
-      </ul>
     </LegalPage>
   );
 }
