@@ -6,18 +6,27 @@ import "./print.css";
 
 type Props = { data: InviteData; template: TemplateDef; url: string; photos?: PublicPhoto[] };
 
-/** Printable height of an A4 page with 10 mm margins, less a little for rounding. */
-const PAGE_HEIGHT = 1040;
-/** Parts of a card that may move to the next page on their own. */
-const PARTS = ".event, .story li, .faq details";
+/** Height of one page in the print view's own pixels (see print.css). */
+const PAGE_HEIGHT = 701;
 
-/** Keeps every section whole on one page: a tall list splits between its items, anything else shrinks to fit. */
-function paginate(root: HTMLElement) {
-  for (const card of root.querySelectorAll<HTMLElement>(".card")) {
-    const height = card.getBoundingClientRect().height;
-    if (height <= PAGE_HEIGHT) continue;
-    if (card.querySelectorAll(PARTS).length > 1) card.classList.add("card-split");
-    else card.style.zoom = String(PAGE_HEIGHT / height);
+/** Gives every function a page of its own. */
+function onePerPage(root: HTMLElement) {
+  const card = root.querySelector<HTMLElement>(".card-events");
+  const count = card?.querySelectorAll(".event").length ?? 0;
+  if (!card || count < 2) return;
+  for (let keep = 0; keep < count; keep++) {
+    const page = card.cloneNode(true) as HTMLElement;
+    page.querySelectorAll(".event").forEach((e, i) => i !== keep && e.remove());
+    card.before(page);
+  }
+  card.remove();
+}
+
+/** Shrinks a section that is taller than its page, so nothing is cut off or runs onto the next one. */
+function fit(root: HTMLElement) {
+  for (const inner of root.querySelectorAll<HTMLElement>(".card-inner")) {
+    const height = inner.scrollHeight;
+    if (height > PAGE_HEIGHT) inner.style.zoom = String((PAGE_HEIGHT - 8) / height);
   }
 }
 
@@ -41,7 +50,8 @@ export default function PrintInvite({ data, template, url, photos }: Props) {
     if (!qr || !root.current) return;
     const el = root.current;
     void settle(el).then(() => {
-      paginate(el);
+      onePerPage(el);
+      fit(el);
       document.documentElement.dataset.exportReady = "1";
     });
   }, [qr]);
