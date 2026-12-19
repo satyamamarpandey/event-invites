@@ -23,6 +23,7 @@
     "test:template-personalization": "node tests/templates/audit.mjs personalization",
     "test:flow": "node tests/flow/flow.mjs",
     "test:export": "node tests/flow/export.mjs",
+    "test:video": "node tests/flow/video.mjs",
     "test:api": "node tests/flow/api.mjs",
     "test:publishing": "node tests/flow/flow.mjs",
     "test:guests": "node tests/flow/guests.mjs && node tests/flow/guests250.mjs",

@@ -705,3 +705,6 @@
 
 /* the full date, shown only in the PDF (print.css) */
 .print-date { display: none; }
+
+/* the recorded page (Film): no controls, and nothing to scratch off */
+.film .music-btn, .film .scratch-foil, .film .scratch-skip { display: none; }
