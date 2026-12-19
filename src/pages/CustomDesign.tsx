@@ -5,7 +5,7 @@ import TemplateThumb from "@/components/TemplateThumb";
 import Field from "@/components/custom/Field";
 import Attachments from "@/components/custom/Attachments";
 import DetailsSummary, { eventLabel, templateName } from "@/components/custom/DetailsSummary";
-import { api, signIn, useMe, CLERK_KEY } from "@/lib/api";
+import { api, signIn, useMe } from "@/lib/api";
 import { getTemplate, TEMPLATES, templatesFor } from "@/templates/registry";
 import { OCCASIONS } from "@shared/model";
 import { MUSIC_CHOICES, UPLOAD_SONG, WELCOME_CHOICES } from "@shared/custom";
@@ -239,7 +239,7 @@ export default function CustomDesign() {
                 {d.musicChoice === UPLOAD_SONG && (me?.user ? (
                   <Attachments song label="Upload your song" files={files.filter(isSong)} onAdded={(f) => setFiles((l) => [...l, f])} onRemove={remove} />
                 ) : (
-                  <p className="cf-note">Sign in to upload your song. Your answers stay saved. <button type="button" className="btn btn-sm" onClick={() => signIn("/custom-design")}>{CLERK_KEY ? "Sign in" : "Sign in with Google"}</button></p>
+                  <p className="cf-note">Sign in to upload your song. Your answers stay saved. <button type="button" className="btn btn-sm" onClick={() => signIn("/custom-design")}>Sign in with Google</button></p>
                 ))}
               </fieldset>
               {d.musicChoice !== "No music" && <Field label="Song title and artist (optional)" placeholder="For reference" {...field("music")} />}
@@ -263,7 +263,7 @@ export default function CustomDesign() {
               ) : (
                 <div className="cf-note cf-wide">
                   <p>Sign in to attach photos, old invitation cards or inspiration. Your answers stay saved.</p>
-                  <button type="button" className="btn btn-sm" onClick={() => signIn("/custom-design")}>{CLERK_KEY ? "Sign in" : "Sign in with Google"}</button>
+                  <button type="button" className="btn btn-sm" onClick={() => signIn("/custom-design")}>Sign in with Google</button>
                 </div>
               )}
               <Field label="Reference links (Pinterest, Instagram and so on)" multiline hint="One link per line" {...field("links")} />

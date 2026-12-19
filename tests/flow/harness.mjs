@@ -66,7 +66,7 @@ export async function start({ name, port = 8799, extra = {} }) {
     const page = await ctx.newPage();
     page.on("pageerror", (e) => errors.push(`${new URL(page.url()).pathname}: ${e.message}`.slice(0, 200)));
     // third parties stay out of the run
-    await page.route(/maps\.google\.com|checkout\.razorpay\.com|accounts\.google\.com|clerk\./, (r) => r.request().resourceType() === "script" ? r.fulfill({ contentType: "text/javascript", body: "" }) : r.fulfill({ contentType: "text/html", body: "<body></body>" }));
+    await page.route(/maps\.google\.com|checkout\.razorpay\.com|accounts\.google\.com/, (r) => r.request().resourceType() === "script" ? r.fulfill({ contentType: "text/javascript", body: "" }) : r.fulfill({ contentType: "text/html", body: "<body></body>" }));
     return page;
   };
 

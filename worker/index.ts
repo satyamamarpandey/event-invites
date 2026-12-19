@@ -1,4 +1,3 @@
-import { clerkIdentity } from "./clerk";
 import { logoParts, logoSvg } from "../shared/logo";
 import { Hono, type Context } from "hono";
 import { getCookie, setCookie, deleteCookie } from "hono/cookie";
@@ -126,16 +125,6 @@ async function upsertUser(env: Env, email: string, name: string | null, image: s
   await env.DB.prepare("INSERT INTO users (id, email, name, image, created_at) VALUES (?, ?, ?, ?, ?)").bind(id, email, name, image, now()).run();
   return (await getUser(env, id))!;
 }
-
-app.post("/api/auth/clerk", async (c) => {
-  if (!c.env.CLERK_SECRET_KEY) return err(c, "Clerk sign-in is not configured", 503);
-  const token = c.req.header("authorization")?.replace(/^Bearer /i, "");
-  const who = token ? await clerkIdentity(c.env, token) : null;
-  if (!who) return err(c, "Sign-in could not be verified. Please use a verified email.", 401);
-  const user = await upsertUser(c.env, who.email, who.name, who.image);
-  await startSession(c, user.id);
-  return json(c, { ok: true });
-});
 
 app.get("/api/auth/google/callback", async (c) => {
   const saved = JSON.parse(getCookie(c, "oauth_state") || "{}") as { state?: string; next?: string };

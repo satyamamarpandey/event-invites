@@ -23,7 +23,6 @@ try {
   check("Auth", "forged session refused", (await call("/api/invites", { cookie: h.session("host1", 3600, "wrong") })).status === 401);
   check("Auth", "logout clears the cookie", /sid=;/.test((await call("/api/auth/logout", { method: "POST", uid: "host1" })).headers.get("set-cookie") || ""));
   check("Auth", "cross-site write refused", (await call(`/api/invites/${id}`, { method: "PATCH", uid: "host1", body: {}, headers: { origin: "https://evil.example" } })).status === 403);
-  check("Auth", "Clerk endpoint closed when not configured", (await call("/api/auth/clerk", { method: "POST" })).status === 503);
   const oauth = await call("/api/auth/google?next=//evil.example");
   check("Auth", "Google sign-in redirect is built and ignores an outside return address", oauth.status === 302 && oauth.location.startsWith("https://accounts.google.com") && !decodeURIComponent(oauth.headers.get("set-cookie") || "").includes("evil.example"), oauth.status);
   for (const [m, u, body] of [["GET", `/api/invites/${id}`], ["PATCH", `/api/invites/${id}`, { data: { ...data, name1: "Stolen" } }], ["DELETE", `/api/invites/${id}`], ["GET", `/api/invites/${id}/responses`], ["GET", `/api/invites/${id}/rsvps.csv`], ["POST", "/api/checkout", { inviteId: id }], ["GET", `/api/invites/${id}/slug?value=abc`], ["GET", `/api/invites/${id}/groups`]]) {

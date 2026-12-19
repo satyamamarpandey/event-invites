@@ -17,7 +17,7 @@ Concise responses. No overengineering. No unrequested extras.
 - Invite text fitting: `src/invite/autofit.ts` (selector based, all templates). Occasion wording: `shared/fields.ts`. Template QA: `npm run audit:templates` (`tests/templates/`); this replaces "no test framework".
 - Vite + React 19 + Cloudflare Worker (Hono) + D1; `npm run build` (also generates SEO catalog), `npm run dev` / `dev:worker` (8787). No test framework.
 - Homepage phone demo: `HeroPhone.tsx` + `useAutoDemo.ts` + `lib/demoScroll.ts`, via opt-in Renderer props (published invites unaffected).
-- Sign-in: Clerk when VITE_CLERK_PUBLISHABLE_KEY + CLERK_SECRET_KEY are set (`/signin` -> `/api/auth/clerk` -> own session cookie); Drive connect stays on Google OAuth.
+- Sign-in: Google OAuth only (`/api/auth/google`); Drive connect uses the same flow with `drive=1`.
 - Links/guests: `worker/links.ts` + `shared/links.ts` (aliases, group links); guest name screen in `PublicInvite.tsx`; test with `npm run test:flow` (throwaway D1).
 - Welcome screen (splash after Accept): `data.welcome` (shared/model.ts, absent = old opening), `WelcomeSplash.tsx`, editor `WelcomePanel.tsx`, uploads `?kind=welcome`; test `npm run test:welcome`. Full QA: `npm run audit:production` (tests/flow harness, report in `qa/`).
 - Responsive invites: `src/invite/responsive.css` (container queries on `.invite-stack`), `DecorBand.tsx` repeats phone-size decor, editor `DevicePreview.tsx`; test `npm run test:responsive` (9 shards, `--before` = old 460px column).

@@ -48,18 +48,14 @@ export function useMe(): { me: Me | null; loading: boolean } {
   return { me, loading: !me };
 }
 
-/** When set, sign-in goes through Clerk. Connecting Google Drive always goes to Google. */
-export const CLERK_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY as string | undefined;
-
 export function signIn(next = location.pathname + location.search, drive = false) {
   const to = encodeURIComponent(next);
-  location.href = CLERK_KEY && !drive ? `/signin?next=${to}` : `/api/auth/google?next=${to}${drive ? "&drive=1" : ""}`;
+  location.href = `/api/auth/google?next=${to}${drive ? "&drive=1" : ""}`;
 }
 
 export async function signOut() {
   await api("/api/auth/logout", { method: "POST" });
-  // Clerk keeps its own session, which its page has to end too
-  location.href = CLERK_KEY ? "/signin?signout=1" : "/";
+  location.href = "/";
 }
 
 export const APP_NAME = "Event Invites";
