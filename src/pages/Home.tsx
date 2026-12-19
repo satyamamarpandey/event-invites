@@ -315,7 +315,6 @@ export default function Home() {
             <p className="price-note">per invitation · one-time</p>
             <p className="price-pay">{PRICES[currency].label}</p>
             <Link className="btn btn-gold btn-lg" to="/#occasions">Start designing free <Icon name="arrow" size={18} /></Link>
-            <p className="tiny price-refund">Full refund within 7 days if you are not happy.</p>
           </div>
           <ul className="price-list">
             {["Every template, colour and font", "Unlimited guests and RSVPs", "Unlimited edits, even after publishing", "Personal links for each guest or family", "Wishes wall and shared photo album", "Countdown, maps and add to calendar", "Your music and opening animation", "WhatsApp preview with your own photo", "RSVP export to CSV and print", "Online for 12 months after the event"].map((x) => (

@@ -130,7 +130,7 @@ try {
   check("Dashboard", "delete removes the invitation", (await call(`/api/invites/${spare.id}`, { method: "DELETE", uid: "host1" })).status === 200 && (await call(`/api/public/${spare.slug}`)).status === 404);
 
   /* ---- website routes ---- */
-  for (const u of ["/", "/templates", "/templates/wedding", "/demo/rajwada", "/custom-design", "/legal/terms", "/legal/privacy", "/legal/refunds", "/contact", "/robots.txt", "/sitemap.xml", "/llms.txt", "/humans.txt", "/.well-known/security.txt", "/site.webmanifest", "/favicon.ico", "/apple-touch-icon.png"]) {
+  for (const u of ["/", "/templates", "/templates/wedding", "/demo/rajwada", "/custom-design", "/legal/terms", "/legal/privacy", "/contact", "/robots.txt", "/sitemap.xml", "/llms.txt", "/humans.txt", "/.well-known/security.txt", "/site.webmanifest", "/favicon.ico", "/apple-touch-icon.png"]) {
     const r = await call(u);
     check("SEO/routes", `${u} answers 200`, r.status === 200, r.status);
   }

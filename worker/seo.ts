@@ -16,7 +16,6 @@ const PRIVATE_PATHS = ["/api/", "/i/", "/edit/", "/new/", "/dashboard", "/my-des
 const LEGAL: Record<string, { title: string; description: string }> = {
   "/legal/terms": { title: "Terms of Service", description: "The terms for designing and publishing invitations." },
   "/legal/privacy": { title: "Privacy Policy", description: "What is collected from hosts and guests, and where it is kept." },
-  "/legal/refunds": { title: "Refund & Cancellation Policy", description: "When and how a payment is refunded." },
   "/contact": { title: "Contact us", description: "How to reach support." },
 };
 
