@@ -19,13 +19,14 @@ export default function PublicInvite() {
   const { slug } = useParams();
   const [r, setR] = useState<Resp | null>(null);
   const [missing, setMissing] = useState(false);
-  const exporting = useSearchParams()[0].get("export") === "pdf";
+  const exporting = useSearchParams()[0].get("export");
   useEffect(() => {
-    api<Resp>(`/api/public/${slug}${exporting || alreadySeen(slug!) ? "?seen=1" : ""}`).then(setR).catch(() => setMissing(true));
+    api<Resp>(`/api/public/${slug}${!!exporting || alreadySeen(slug!) ? "?seen=1" : ""}`).then(setR).catch(() => setMissing(true));
   }, [slug]);
   if (missing) return <Message title="Invitation not found" text="The link may be mistyped, or the invitation was removed." />;
   if (!r) return <div className="invite-loading"><span /></div>;
   if (!r.invite) return <Message title="This invitation isn't live yet" text="The hosts are still putting the finishing touches on it. Please check back soon." />;
+  if (exporting === "video") return <Film r={r} invite={r.invite} />;
   if (exporting) return <Print r={r} invite={r.invite} />;
   return <Guest key={r.invite.id} r={r} invite={r.invite} />;
 }
@@ -33,6 +34,24 @@ export default function PublicInvite() {
 function Print({ r, invite }: { r: Resp; invite: NonNullable<Resp["invite"]> }) {
   const tpl = getTemplate(invite.template) ?? fallbackTemplate(invite.data.occasion);
   return <PrintInvite data={invite.data} template={tpl} url={`${location.origin}/i/${invite.slug}`} photos={r.photos} />;
+}
+
+/** The page the video is recorded from: the real website, opened by the recorder and without sound. */
+function Film({ r, invite }: { r: Resp; invite: NonNullable<Resp["invite"]> }) {
+  const tpl = getTemplate(invite.template) ?? fallbackTemplate(invite.data.occasion);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const go = () => setOpen(true);
+    window.addEventListener("export-open", go);
+    return () => window.removeEventListener("export-open", go);
+  }, []);
+  // a photo section with no photos only holds a note meant for the host
+  const data = { ...invite.data, sections: invite.data.sections.filter((s) => s.key !== "gallery" || invite.data.gallery.photos.length > 0) };
+  return (
+    <div className="film">
+      <Renderer data={data} template={tpl} mode="live" slug={invite.slug} autoOpen={open} silent hideOpenHint initialWishes={r.wishes} initialPhotos={r.photos} />
+    </div>
+  );
 }
 
 function Guest({ r, invite }: { r: Resp; invite: NonNullable<Resp["invite"]> }) {
